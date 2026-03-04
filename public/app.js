@@ -318,7 +318,22 @@
         const li = document.createElement('li');
         li.className = 'signature-item';
 
-        // Name with co-creator badge
+        // Signature image first (optional)
+        if (sig.signatureBlobUrl) {
+          const sigImgWrap = document.createElement('div');
+          sigImgWrap.className = 'sig-image-wrap';
+
+          const sigImg = document.createElement('img');
+          sigImg.src = sig.signatureBlobUrl;
+          sigImg.alt = `${sig.name}'s signature`;
+          sigImg.className = 'sig-image';
+          sigImg.loading = 'lazy';
+
+          sigImgWrap.appendChild(sigImg);
+          li.appendChild(sigImgWrap);
+        }
+
+        // Name with co-creator badge (after signature)
         const nameEl = document.createElement('p');
         nameEl.className = 'sig-name';
         nameEl.textContent = sig.name;
@@ -333,21 +348,6 @@
         }
 
         li.appendChild(nameEl);
-
-        // Signature image (optional)
-        if (sig.signatureBlobUrl) {
-          const sigImgWrap = document.createElement('div');
-          sigImgWrap.className = 'sig-image-wrap';
-
-          const sigImg = document.createElement('img');
-          sigImg.src = sig.signatureBlobUrl;
-          sigImg.alt = `${sig.name}'s signature`;
-          sigImg.className = 'sig-image';
-          sigImg.loading = 'lazy';
-
-          sigImgWrap.appendChild(sigImg);
-          li.appendChild(sigImgWrap);
-        }
 
         sigList.appendChild(li);
       });

@@ -788,15 +788,16 @@ input[type="email"]:focus {
    Signature images in wall
    --------------------------------------------------------- */
 .sig-image-wrap {
-  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .sig-image {
   max-width: 200px;
   height: auto;
   display: block;
-  border-bottom: 1px solid var(--border-light);
-  padding-bottom: 0.25rem;
+  /* Remove white background - make it transparent */
+  mix-blend-mode: multiply;
+  filter: contrast(1.1);
 }
 
 /* ---------------------------------------------------------
