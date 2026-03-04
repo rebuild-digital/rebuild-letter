@@ -6,6 +6,7 @@
 const sharp = require('sharp');
 const path = require('path');
 const fs = require('fs');
+const { Resvg } = require('@resvg/resvg-js');
 
 const TEMPLATES_DIR = path.join(process.cwd(), 'public', 'templates');
 
@@ -120,7 +121,7 @@ async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
  */
 async function generateTextSignature(name) {
   try {
-    // Load and embed Allura font as base64
+    // Load Allura font
     const fontPath = path.join(__dirname, '../fonts/Allura-Regular.ttf');
     const fontBuffer = fs.readFileSync(fontPath);
     const fontBase64 = fontBuffer.toString('base64');
@@ -148,9 +149,16 @@ async function generateTextSignature(name) {
       </svg>
     `;
 
-    const signatureBuffer = await sharp(Buffer.from(svgText))
-      .png()
-      .toBuffer();
+    // Use resvg-js to render SVG with embedded fonts
+    const resvg = new Resvg(svgText, {
+      font: {
+        loadSystemFonts: false,
+        fontFiles: [fontPath],
+      },
+    });
+
+    const pngData = resvg.render();
+    const signatureBuffer = pngData.asPng();
 
     return signatureBuffer;
   } catch (err) {

@@ -61,14 +61,6 @@ async function sendVerificationEmail(name, email, token) {
       padding: 40px;
       border-radius: 2px;
     }
-    .logo {
-      margin-bottom: 30px;
-    }
-    .logo img {
-      height: 40px;
-      width: auto;
-      display: block;
-    }
     h2 {
       color: #22223E;
       margin-bottom: 20px;
@@ -100,9 +92,6 @@ async function sendVerificationEmail(name, email, token) {
 </head>
 <body>
   <div class="container">
-    <div class="logo">
-      <img src="${SITE_URL}/rebuild-logo.svg" alt="Rebuild" />
-    </div>
     <h2>Hi ${escapeHtml(name)},</h2>
 
     <p>Thank you for signing <strong>the rebuild letter</strong>.</p>
@@ -168,13 +157,6 @@ async function sendDeletionEmail(name, email, deleteToken) {
       padding: 40px;
       border-radius: 2px;
     }
-    .logo {
-      margin-bottom: 30px;
-    }
-    .logo img {
-      height: 40px;
-      width: auto;
-    }
     h2 {
       color: #22223E;
       margin-bottom: 20px;
@@ -200,9 +182,6 @@ async function sendDeletionEmail(name, email, deleteToken) {
 </head>
 <body>
   <div class="container">
-    <div class="logo">
-      <img src="${SITE_URL}/rebuild-logo.svg" alt="Rebuild" />
-    </div>
     <h2>Hi ${escapeHtml(name)},</h2>
 
     <p>We received the request to remove your signature from the rebuild letter.</p>
