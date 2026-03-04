@@ -344,20 +344,19 @@
           li.appendChild(sigImgWrap);
         }
 
-        // Name with co-creator badge (after signature)
-        const nameEl = document.createElement('p');
-        nameEl.className = 'sig-name';
-        nameEl.textContent = sig.name;
-
+        // Co-creator badge (before name, if applicable)
         if (sig.coCreator) {
           const badge = document.createElement('span');
           badge.className = 'co-creator-badge';
           badge.textContent = 'Co-Creator';
           badge.setAttribute('aria-label', 'Co-creator of The Rebuild Letter');
-          nameEl.appendChild(document.createTextNode(' '));
-          nameEl.appendChild(badge);
+          li.appendChild(badge);
         }
 
+        // Name
+        const nameEl = document.createElement('p');
+        nameEl.className = 'sig-name';
+        nameEl.textContent = sig.name;
         li.appendChild(nameEl);
 
         sigList.appendChild(li);
