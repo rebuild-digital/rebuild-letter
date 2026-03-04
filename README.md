@@ -1,6 +1,6 @@
 # The Rebuild Letter (V2)
 
-A campaign signature page for _The Rebuild Letter_ — a manifesto from Europe's first Rebuild gathering.
+A campaign signature page for _The Rebuild Letter_ — a manifesto from Europe's first Rebuild gathering. Now.
 
 Hosted at [letter.rebuild.net](https://letter.rebuild.net). A companion to [rebuild.net](https://rebuild.net).
 
