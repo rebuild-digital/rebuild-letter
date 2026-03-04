@@ -31,7 +31,7 @@ async function emailExists(email) {
 }
 
 /**
- * Get verified signatures for public display (co-creators first)
+ * Get verified signatures for public display (pinned co-creators first, then others)
  */
 async function getVerifiedSignatures(limit = 20, offset = 0) {
   return await sql`
@@ -43,7 +43,11 @@ async function getVerifiedSignatures(limit = 20, offset = 0) {
       created_at
     FROM signatures
     WHERE verified_at IS NOT NULL
-    ORDER BY co_creator DESC, created_at DESC
+    ORDER BY
+      CASE WHEN display_order IS NOT NULL THEN 0 ELSE 1 END,
+      display_order ASC NULLS LAST,
+      co_creator DESC,
+      created_at DESC
     LIMIT ${limit} OFFSET ${offset}
   `;
 }

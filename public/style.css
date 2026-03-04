@@ -86,6 +86,9 @@ body {
    Site header
    --------------------------------------------------------- */
 .site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 1.5rem 0;
 }
 
@@ -100,6 +103,35 @@ body {
   color: var(--text-primary);
 }
 
+.cta-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: var(--radius);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cta-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(34, 34, 62, 0.15);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 599px) {
+  .cta-button {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.8125rem;
+  }
+}
+
 /* ---------------------------------------------------------
    Letter card
    --------------------------------------------------------- */
@@ -107,14 +139,13 @@ body {
   background: var(--bg-card);
   color: var(--text-primary);
   border-radius: var(--radius);
-  padding: 3rem 2rem 2.5rem;
   max-width: 100%;
   margin-bottom: 0;
 }
 
 @media (min-width: 600px) {
   .letter {
-    padding: 4rem 4rem 3rem;
+    padding: 3rem;
   }
 }
 
@@ -213,13 +244,13 @@ body {
   color: var(--text-primary);
   border-top: 1px solid var(--border);
   border-radius: 0 0 var(--radius) var(--radius);
-  padding: 2.5rem 2rem 3rem;
+  padding: 2.5rem 0rem;
   margin-bottom: 3rem;
 }
 
 @media (min-width: 600px) {
   .signing-area {
-    padding: 2.5rem 4rem 3rem;
+    padding: 3rem;
   }
 }
 
@@ -354,46 +385,36 @@ input[type="email"]:focus {
 }
 
 /* ---------------------------------------------------------
-   Signature pad
+   Signature preview (text-based)
    --------------------------------------------------------- */
-.signature-pad-wrapper {
-  position: relative;
-  display: inline-block;
-  width: 100%;
-  max-width: 500px;
-}
-
-#signature-canvas {
+.signature-preview-label {
   display: block;
-  width: 100%;
-  max-width: 500px;
-  height: 160px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: #fff;
-  cursor: crosshair;
-  touch-action: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
 }
 
-.clear-btn {
-  position: absolute;
-  bottom: 0.5rem;
-  right: 0.5rem;
-  background: rgba(255, 255, 255, 0.9);
+.signature-preview-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 500px;
+  min-height: 120px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0.25rem 0.6rem;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-family: var(--font-sans);
-  transition:
-    background var(--transition),
-    color var(--transition);
-}
-.clear-btn:hover {
   background: #fff;
+  padding: 1.5rem;
+}
+
+.signature-preview-text {
+  font-family: 'Brush Script MT', 'Brush Script Std', cursive;
+  font-size: 2.5rem;
   color: var(--text-primary);
+  font-style: italic;
+  text-align: center;
 }
 
 /* ---------------------------------------------------------
@@ -586,6 +607,7 @@ input[type="email"]:focus {
 .signatures-wall {
   color: var(--text-primary);
   padding: 2rem 0 1rem;
+  border-top: 1px solid var(--border);
 }
 
 .wall-header {
@@ -620,12 +642,11 @@ input[type="email"]:focus {
 
 .signature-item {
   padding: 0.75rem 0;
-  border-bottom: 1px solid var(--border-light);
 }
 
 .sig-name {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text-primary);
   line-height: 1.3;
 }
@@ -830,6 +851,13 @@ input[type="email"]:focus {
   margin-bottom: 0.5rem;
 }
 
+/* Hide signature images on mobile */
+@media (max-width: 599px) {
+  .sig-image-wrap {
+    display: none;
+  }
+}
+
 .sig-image {
   max-width: 200px;
   height: auto;
@@ -837,71 +865,6 @@ input[type="email"]:focus {
   /* Remove white background - make it transparent */
   mix-blend-mode: multiply;
   filter: contrast(1.1);
-}
-
-/* ---------------------------------------------------------
-   Deletion section
-   --------------------------------------------------------- */
-.deletion-section {
-  background: var(--bg-card);
-  border-top: 1px solid var(--border);
-  padding: 2rem;
-  margin: 3rem 0 2rem;
-  border-radius: var(--radius);
-}
-
-.deletion-inner {
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.deletion-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: var(--text-primary);
-}
-
-.deletion-intro {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  margin-bottom: 1.5rem;
-}
-
-.deletion-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.deletion-field-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.deletion-field-group input[type="email"] {
-  flex: 1;
-  min-width: 200px;
-}
-
-.deletion-message {
-  font-size: 0.875rem;
-  padding: 0.75rem;
-  border-radius: var(--radius);
-  margin-top: 0.5rem;
-}
-
-.deletion-success {
-  background: #e6f4ea;
-  color: #2a7a2a;
-  border: 1px solid #2a7a2a;
-}
-
-.deletion-error {
-  background: #fce4ec;
-  color: #b00020;
-  border: 1px solid #b00020;
 }
 
 /* ---------------------------------------------------------
@@ -936,6 +899,94 @@ input[type="email"]:focus {
 /* Smooth anchor target highlight */
 :target .section-heading .anchor-icon {
   opacity: 1;
+}
+
+/* ---------------------------------------------------------
+   Template selector styles
+   --------------------------------------------------------- */
+.template-selector {
+  margin-bottom: 1.5rem;
+}
+
+.template-selector-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.template-options {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.template-swatch {
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition);
+  padding: 0;
+  background: none;
+}
+
+.template-swatch:hover {
+  transform: scale(1.05);
+}
+
+.template-swatch.active {
+  border-color: var(--accent);
+  border-width: 3px;
+  box-shadow: 0 0 0 2px rgba(34, 34, 62, 0.2);
+}
+
+.template-swatch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.swatch-color {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+/* Preview container */
+.preview-container {
+  margin-bottom: 2rem;
+  background: #f5f5f5;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.share-preview-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin: 0 auto;
+}
+
+.preview-caption {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  text-align: center;
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+/* Mobile responsive */
+@media (max-width: 599px) {
+  .template-swatch {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 }
 
 /* ---------------------------------------------------------

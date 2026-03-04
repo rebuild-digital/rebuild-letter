@@ -7,29 +7,48 @@ const sharp = require('sharp');
 const path = require('path');
 const fs = require('fs');
 
-const TEMPLATE_PATH = path.join(process.cwd(), 'public', 'templates', 'share-template.png');
+const TEMPLATES_DIR = path.join(process.cwd(), 'public', 'templates');
+
+/**
+ * Get template file path for given template number
+ * @param {number} templateNumber - Template number 1-4
+ * @returns {string} Path to template file
+ */
+function getTemplatePath(templateNumber) {
+  const validTemplate = [1, 2, 3, 4].includes(templateNumber) ? templateNumber : 1;
+  return path.join(TEMPLATES_DIR, `share-template-${validTemplate}.png`);
+}
 
 /**
  * Generate shareable PNG image (1200x630) with signature
  * @param {string} signatureBlobUrl - Vercel Blob URL to signature image
+ * @param {number} templateNumber - Template number 1-4 (default: 1)
  * @returns {Buffer} PNG image buffer
  */
-async function generateShareImage(signatureBlobUrl) {
+async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
   try {
-    // Load base template
+    // Load selected template
+    const templatePath = getTemplatePath(templateNumber);
     let template;
-    if (fs.existsSync(TEMPLATE_PATH)) {
-      template = sharp(TEMPLATE_PATH);
+
+    if (fs.existsSync(templatePath)) {
+      template = sharp(templatePath);
     } else {
-      // Fallback: create a simple blue template if user hasn't provided one yet
-      template = sharp({
-        create: {
-          width: 1200,
-          height: 630,
-          channels: 4,
-          background: { r: 107, g: 161, b: 204, alpha: 1 } // #6BA1CC
-        }
-      }).png();
+      // Fallback to template-1 if selected template doesn't exist
+      const fallbackPath = path.join(TEMPLATES_DIR, 'share-template-1.png');
+      if (fs.existsSync(fallbackPath)) {
+        template = sharp(fallbackPath);
+      } else {
+        // Ultimate fallback: create a simple blue template
+        template = sharp({
+          create: {
+            width: 1200,
+            height: 630,
+            channels: 4,
+            background: { r: 107, g: 161, b: 204, alpha: 1 } // #6BA1CC
+          }
+        }).png();
+      }
     }
 
     // Fetch signature from Blob storage
@@ -68,13 +87,14 @@ async function generateShareImage(signatureBlobUrl) {
       .png()
       .toBuffer();
 
-    // Get dimensions for positioning (40px down from center)
+    // Get dimensions for positioning (60px down from center at 1.5x scale)
     const sigMetadata = await sharp(resizedSig).metadata();
     const templateMetadata = await template.metadata();
 
-    // Calculate center position with 40px downward offset
+    // Calculate center position with downward offset (scales with template height)
+    const verticalOffset = Math.floor(templateMetadata.height * 0.063); // ~40px at 630, ~60px at 945
     const left = Math.floor((templateMetadata.width - sigMetadata.width) / 2);
-    const top = Math.floor((templateMetadata.height - sigMetadata.height) / 2) + 40;
+    const top = Math.floor((templateMetadata.height - sigMetadata.height) / 2) + verticalOffset;
 
     // Composite signature onto template
     const output = await template
@@ -94,7 +114,55 @@ async function generateShareImage(signatureBlobUrl) {
 }
 
 /**
- * Validate signature image format
+ * Generate text-based signature image from name
+ * @param {string} name - User's name
+ * @returns {Buffer} PNG image buffer of signature
+ */
+async function generateTextSignature(name) {
+  try {
+    // Create SVG with handwriting-style text
+    const svgText = `
+      <svg width="800" height="200" xmlns="http://www.w3.org/2000/svg">
+        <style>
+          @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;display=swap');
+          .signature-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 72px;
+            font-weight: 700;
+            fill: #1A3A5C;
+          }
+        </style>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" class="signature-text">${escapeXml(name)}</text>
+      </svg>
+    `;
+
+    const signatureBuffer = await sharp(Buffer.from(svgText))
+      .png()
+      .toBuffer();
+
+    return signatureBuffer;
+  } catch (err) {
+    console.error('Text signature generation error:', err);
+    throw new Error('Failed to generate text signature');
+  }
+}
+
+/**
+ * Escape XML special characters for SVG
+ */
+function escapeXml(text) {
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&apos;'
+  };
+  return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+/**
+ * Validate signature image format (legacy, for backward compatibility)
  */
 function isValidSignatureDataUri(dataUri) {
   if (!dataUri || typeof dataUri !== 'string') {
@@ -104,7 +172,7 @@ function isValidSignatureDataUri(dataUri) {
 }
 
 /**
- * Extract buffer from data URI
+ * Extract buffer from data URI (legacy, for backward compatibility)
  */
 function dataUriToBuffer(dataUri) {
   const match = dataUri.match(/^data:image\/(png|jpeg);base64,(.+)$/);
@@ -116,6 +184,7 @@ function dataUriToBuffer(dataUri) {
 
 module.exports = {
   generateShareImage,
+  generateTextSignature,
   isValidSignatureDataUri,
   dataUriToBuffer
 };

@@ -7,12 +7,15 @@ const { getSignatureById } = require('./lib/db');
 const { generateShareImage } = require('./lib/image');
 
 module.exports = async function handler(req, res) {
-  const { id } = req.query;
+  const { id, template } = req.query;
 
   // Validate ID format
   if (!id || !/^[a-f0-9]{16}$/.test(id)) {
     return res.status(400).json({ error: 'Invalid signature ID' });
   }
+
+  // Parse and validate template number (default to 1)
+  const templateNumber = template ? parseInt(template, 10) : 1;
 
   try {
     // Fetch signature from database
@@ -22,8 +25,8 @@ module.exports = async function handler(req, res) {
       return res.status(404).json({ error: 'Signature not found' });
     }
 
-    // Generate share image
-    const imageBuffer = await generateShareImage(signature.signature_blob_url);
+    // Generate share image with selected template
+    const imageBuffer = await generateShareImage(signature.signature_blob_url, templateNumber);
 
     // Create safe filename
     const safeName = signature.name

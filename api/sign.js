@@ -14,9 +14,11 @@ const {
   sendVerificationEmail
 } = require('./lib/email');
 const {
-  isValidSignatureDataUri,
-  dataUriToBuffer
+  generateTextSignature
 } = require('./lib/image');
+const {
+  addSubscriber
+} = require('./lib/mailerlite');
 
 // Rate limiting store (in-memory, resets on cold start)
 const rateLimitStore = new Map();
@@ -61,9 +63,9 @@ function isValidEmail(email) {
 }
 
 function isValidName(name) {
-  // Allow letters (including accented), spaces, hyphens, apostrophes
+  // Allow letters (including accented), spaces, hyphens, apostrophes, dots
   // Block numbers, special characters, emojis
-  const nameRegex = /^[\p{L}\s'-]+$/u;
+  const nameRegex = /^[\p{L}\s'.-]+$/u;
 
   if (!nameRegex.test(name)) return false;
 
@@ -88,21 +90,16 @@ module.exports = async function handler(req, res) {
     return res.status(429).json({ error: 'Too many requests. Please wait a moment.' });
   }
 
-  const { name, email, signatureImage, consent } = req.body;
+  const { name, email, consent } = req.body;
 
   // Validation - all fields required
-  if (!name || !email || !signatureImage || !consent) {
+  if (!name || !email || !consent) {
     return res.status(400).json({ error: 'All fields are required' });
   }
 
   // Validate email format
   if (!isValidEmail(email)) {
     return res.status(400).json({ error: 'Please enter a valid email address' });
-  }
-
-  // Validate signature image
-  if (!isValidSignatureDataUri(signatureImage)) {
-    return res.status(400).json({ error: 'Invalid signature format' });
   }
 
   // Sanitize name and email
@@ -116,7 +113,7 @@ module.exports = async function handler(req, res) {
   // Validate name format
   if (!isValidName(cleanName)) {
     return res.status(400).json({
-      error: 'Please enter a valid name (letters, spaces, hyphens, and apostrophes only)'
+      error: 'Please enter a valid name (letters, spaces, hyphens, apostrophes, and dots only)'
     });
   }
 
@@ -132,9 +129,11 @@ module.exports = async function handler(req, res) {
     // Generate unique ID
     const id = crypto.randomBytes(8).toString('hex');
 
+    // Generate text-based signature from name
+    const signatureBuffer = await generateTextSignature(cleanName);
+
     // Upload signature to Vercel Blob
-    const buffer = dataUriToBuffer(signatureImage);
-    const { url } = await put(`signatures/${id}.png`, buffer, {
+    const { url } = await put(`signatures/${id}.png`, signatureBuffer, {
       access: 'public',
       contentType: 'image/png'
     });
@@ -153,6 +152,11 @@ module.exports = async function handler(req, res) {
 
     // Send verification email
     await sendVerificationEmail(cleanName, cleanEmail, verificationToken);
+
+    // Add to Mailerlite newsletter (non-blocking, consent already given)
+    addSubscriber(cleanEmail, cleanName).catch(err => {
+      console.error('Newsletter subscription failed:', err);
+    });
 
     // Return success
     return res.status(201).json({

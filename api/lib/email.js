@@ -2,22 +2,20 @@
  * email.js - Email service using Resend + JWT tokens
  */
 
-const { Resend } = require('resend');
-const jwt = require('jsonwebtoken');
+const { Resend } = require("resend");
+const jwt = require("jsonwebtoken");
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const JWT_SECRET = process.env.JWT_SECRET;
-const SITE_URL = process.env.SITE_URL || 'https://letter.rebuild.net';
+const SITE_URL = process.env.SITE_URL || "https://letter.rebuild.net";
 
 /**
  * Generate JWT verification token (expires in 48h)
  */
 function generateVerificationToken(signatureId, email) {
-  return jwt.sign(
-    { signatureId, email, type: 'verify' },
-    JWT_SECRET,
-    { expiresIn: '48h' }
-  );
+  return jwt.sign({ signatureId, email, type: "verify" }, JWT_SECRET, {
+    expiresIn: "48h",
+  });
 }
 
 /**
@@ -27,7 +25,7 @@ function verifyToken(token) {
   try {
     return jwt.verify(token, JWT_SECRET);
   } catch (err) {
-    throw new Error('Invalid or expired token');
+    throw new Error("Invalid or expired token");
   }
 }
 
@@ -39,9 +37,9 @@ async function sendVerificationEmail(name, email, token) {
 
   try {
     const result = await resend.emails.send({
-      from: 'The Rebuild Letter <letter@mail.rebuild.net>',
+      from: "The Rebuild Letter <letter@mail.rebuild.net>",
       to: email,
-      subject: 'Verify your signature on The Rebuild Letter',
+      subject: "Verify your signature on The Rebuild Letter",
       html: `
 <!DOCTYPE html>
 <html lang="en">
@@ -62,6 +60,13 @@ async function sendVerificationEmail(name, email, token) {
       background: white;
       padding: 40px;
       border-radius: 2px;
+    }
+    .logo {
+      margin-bottom: 30px;
+    }
+    .logo img {
+      height: 40px;
+      width: auto;
     }
     h2 {
       color: #22223E;
@@ -84,38 +89,48 @@ async function sendVerificationEmail(name, email, token) {
       padding-top: 20px;
       border-top: 1px solid #eee;
     }
+    .link-text {
+      font-size: 0.75rem;
+      word-break: break-all;
+      color: #666;
+    }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="logo">
+      <img src="https://rebuild.net/assets/images/logo.svg" alt="Rebuild" />
+    </div>
     <h2>Hi ${escapeHtml(name)},</h2>
 
-    <p>Thank you for signing <strong>The Rebuild Letter</strong>.</p>
+    <p>Thank you for signing <strong>the rebuild letter</strong>.</p>
 
     <p>Click the button below to verify your email address and publish your signature:</p>
 
-    <a href="${verifyUrl}" class="button">Verify My Signature</a>
+    <a href="${verifyUrl}" class="button">Verify my signature</a>
 
     <p>Or copy this link into your browser:<br>
-    <a href="${verifyUrl}">${verifyUrl}</a></p>
+    <a href="${verifyUrl}" class="link-text">${verifyUrl}</a></p>
 
     <div class="footer">
       <p><strong>This link expires in 48 hours.</strong></p>
-      <p>If you didn't sign The Rebuild Letter, you can safely ignore this email.</p>
+      <p>If you didn't sign the rebuild letter, you can safely ignore this email.</p>
+      <p><strong>Need to remove your signature?</strong><br>
+      To request deletion of your data and signature, simply reply to this email with your request and we'll process it promptly.</p>
       <p>—<br>
-      The Rebuild<br>
+      The Rebuild Team<br>
       <a href="https://rebuild.net">rebuild.net</a></p>
     </div>
   </div>
 </body>
 </html>
-      `
+      `,
     });
 
     return result;
   } catch (err) {
-    console.error('Email send error:', err);
-    throw new Error('Failed to send verification email');
+    console.error("Email send error:", err);
+    throw new Error("Failed to send verification email");
   }
 }
 
@@ -127,9 +142,9 @@ async function sendDeletionEmail(name, email, deleteToken) {
 
   try {
     const result = await resend.emails.send({
-      from: 'The Rebuild Letter <letter@mail.rebuild.net>',
+      from: "The Rebuild Letter <letter@mail.rebuild.net>",
       to: email,
-      subject: 'Confirm deletion of your signature',
+      subject: "Confirm deletion of your signature",
       html: `
 <!DOCTYPE html>
 <html lang="en">
@@ -150,6 +165,13 @@ async function sendDeletionEmail(name, email, deleteToken) {
       background: white;
       padding: 40px;
       border-radius: 2px;
+    }
+    .logo {
+      margin-bottom: 30px;
+    }
+    .logo img {
+      height: 40px;
+      width: auto;
     }
     h2 {
       color: #22223E;
@@ -176,15 +198,18 @@ async function sendDeletionEmail(name, email, deleteToken) {
 </head>
 <body>
   <div class="container">
+    <div class="logo">
+      <img src="https://rebuild.net/assets/images/logo.svg" alt="Rebuild" />
+    </div>
     <h2>Hi ${escapeHtml(name)},</h2>
 
-    <p>We received a request to delete your signature from The Rebuild Letter.</p>
+    <p>We received the request to remove your signature from the rebuild letter.</p>
 
-    <p>If you want to proceed with deletion, click the button below:</p>
+    <p>If you want to proceed with the removal, click the button below:</p>
 
-    <a href="${deleteUrl}" class="button">Confirm Deletion</a>
+    <a href="${deleteUrl}" class="button">Confirm removal</a>
 
-    <p><strong>This will permanently delete:</strong></p>
+    <p><strong>This will permanently remove and delete:</strong></p>
     <ul>
       <li>Your name</li>
       <li>Your email address</li>
@@ -193,18 +218,18 @@ async function sendDeletionEmail(name, email, deleteToken) {
 
     <div class="footer">
       <p><strong>This link expires in 24 hours.</strong></p>
-      <p>If you didn't request this deletion, you can safely ignore this email. Your signature will remain on the letter.</p>
+      <p>If you didn't request this email, you can safely ignore it. Your signature will remain on the letter.</p>
     </div>
   </div>
 </body>
 </html>
-      `
+      `,
     });
 
     return result;
   } catch (err) {
-    console.error('Deletion email error:', err);
-    throw new Error('Failed to send deletion confirmation email');
+    console.error("Deletion email error:", err);
+    throw new Error("Failed to send deletion confirmation email");
   }
 }
 
@@ -212,11 +237,7 @@ async function sendDeletionEmail(name, email, deleteToken) {
  * Generate deletion confirmation token (expires in 24h)
  */
 function generateDeletionToken(email) {
-  return jwt.sign(
-    { email, type: 'delete' },
-    JWT_SECRET,
-    { expiresIn: '24h' }
-  );
+  return jwt.sign({ email, type: "delete" }, JWT_SECRET, { expiresIn: "24h" });
 }
 
 /**
@@ -224,13 +245,13 @@ function generateDeletionToken(email) {
  */
 function escapeHtml(text) {
   const map = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;'
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;",
   };
-  return text.replace(/[&<>"']/g, m => map[m]);
+  return text.replace(/[&<>"']/g, (m) => map[m]);
 }
 
 module.exports = {
@@ -238,5 +259,5 @@ module.exports = {
   verifyToken,
   sendVerificationEmail,
   sendDeletionEmail,
-  generateDeletionToken
+  generateDeletionToken,
 };

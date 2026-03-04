@@ -49,38 +49,15 @@
   }
 
   // -------------------------------------------------------
-  // 3. Signature pad
+  // 3. Signature preview (text-based)
   // -------------------------------------------------------
-  const canvas = document.getElementById('signature-canvas');
-  const clearBtn = document.getElementById('clear-signature');
-  let signaturePad = null;
+  const nameInput = document.getElementById('field-name');
+  const signaturePreview = document.getElementById('signature-preview-text');
 
-  if (canvas && typeof SignaturePad !== 'undefined') {
-    signaturePad = new SignaturePad(canvas, {
-      backgroundColor: 'rgb(255,255,255)',
-      penColor: 'rgb(26,58,92)',
-      minWidth: 0.8,
-      maxWidth: 2.4,
-    });
-
-    function resizeCanvas() {
-      const ratio = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      const w = Math.floor(rect.width);
-      const h = canvas.offsetHeight || 160;
-      if (canvas.width !== w * ratio || canvas.height !== h * ratio) {
-        canvas.width = w * ratio;
-        canvas.height = h * ratio;
-        canvas.getContext('2d').scale(ratio, ratio);
-        signaturePad.clear();
-      }
-    }
-
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    clearBtn.addEventListener('click', () => {
-      signaturePad.clear();
+  if (nameInput && signaturePreview) {
+    nameInput.addEventListener('input', () => {
+      const name = nameInput.value.trim();
+      signaturePreview.textContent = name || 'Your Name';
     });
   }
 
@@ -122,9 +99,9 @@
         return;
       }
 
-      // Validate name format (letters, spaces, hyphens, apostrophes only)
-      if (!/^[\p{L}\s'-]+$/u.test(name)) {
-        showError('Please enter a valid name (letters, spaces, hyphens, and apostrophes only).');
+      // Validate name format (letters, spaces, hyphens, apostrophes, dots)
+      if (!/^[\p{L}\s'.-]+$/u.test(name)) {
+        showError('Please enter a valid name (letters, spaces, hyphens, apostrophes, and dots only).');
         return;
       }
 
@@ -145,21 +122,12 @@
         return;
       }
 
-      // Check signature pad
-      if (!signaturePad || signaturePad.isEmpty()) {
-        showError('Please draw your signature.');
-        return;
-      }
-
       submitBtn.disabled = true;
       submitBtn.textContent = 'Signing…';
-
-      const signatureImage = signaturePad.toDataURL('image/png');
 
       const payload = {
         name,
         email,
-        signatureImage,
         consent: true,
       };
 
@@ -200,11 +168,42 @@
     document.getElementById('confirm-name').textContent = sig.name;
     document.getElementById('confirm-email').textContent = email;
 
-    // Set download link
+    // Template state management
+    let currentTemplate = 1; // Default template 1
+    const signatureId = sig.id;
+
+    function updatePreviewAndDownload(templateNumber) {
+      currentTemplate = templateNumber;
+
+      // Update preview image
+      const previewImg = document.getElementById('share-preview');
+      previewImg.src = `${API_BASE}/share-image?id=${signatureId}&template=${templateNumber}`;
+
+      // Update download button href
+      const downloadBtn = document.getElementById('download-share-image');
+      downloadBtn.href = `${API_BASE}/share-image?id=${signatureId}&template=${templateNumber}`;
+
+      // Update active state on swatches
+      document.querySelectorAll('.template-swatch').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.template) === templateNumber);
+      });
+    }
+
+    // Initialize template selector event handlers
+    const templateSwatches = document.querySelectorAll('.template-swatch');
+    templateSwatches.forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        updatePreviewAndDownload(parseInt(swatch.dataset.template));
+      });
+    });
+
+    // Set download link filename
     const downloadBtn = document.getElementById('download-share-image');
-    downloadBtn.href = `${API_BASE}/share-image?id=${sig.id}`;
     const safeName = sig.name.replace(/[^a-z0-9]/gi, '-').toLowerCase();
     downloadBtn.download = `rebuild-letter-${safeName}.png`;
+
+    // Set initial preview and active state
+    updatePreviewAndDownload(currentTemplate);
 
     // Copy share URL button
     const copyBtn = document.getElementById('copy-share-url');
@@ -298,6 +297,7 @@
   // 7. Signatures wall
   // -------------------------------------------------------
   const sigCountEl = document.getElementById('sig-count');
+  const sigLabelEl = document.getElementById('sig-label');
   const sigList = document.getElementById('signatures-list');
   const loadMoreBtn = document.getElementById('load-more-btn');
   const wallEmpty = document.getElementById('wall-empty');
@@ -323,7 +323,15 @@
       wallLoading.hidden = true;
 
       totalCount = data.total || 0;
-      sigCountEl.textContent = totalCount.toLocaleString('en-GB');
+
+      // Only show count if 500+ signatures
+      if (totalCount >= 500) {
+        sigCountEl.textContent = totalCount.toLocaleString('en-GB') + ' ';
+        sigLabelEl.textContent = 'signatures';
+      } else {
+        sigCountEl.textContent = '';
+        sigLabelEl.textContent = 'Signatures';
+      }
 
       const sigs = data.signatures || [];
 
@@ -395,52 +403,5 @@
 
   // Load on page init
   loadSignatures(0);
-
-  // -------------------------------------------------------
-  // 8. GDPR Deletion form
-  // -------------------------------------------------------
-  const deletionForm = document.getElementById('deletion-form');
-  const deletionMessage = document.getElementById('deletion-message');
-
-  if (deletionForm) {
-    deletionForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const email = document.getElementById('deletion-email').value.trim();
-
-      if (!email) {
-        showDeletionMessage('Please enter your email address.', 'error');
-        return;
-      }
-
-      try {
-        const res = await fetch(`${API_BASE}/delete`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
-        });
-        const data = await res.json();
-
-        if (res.ok) {
-          showDeletionMessage(data.message || 'Check your email for confirmation.', 'success');
-          deletionForm.reset();
-        } else {
-          showDeletionMessage(data.error || 'Failed to process request.', 'error');
-        }
-      } catch (err) {
-        showDeletionMessage('Network error. Please try again.', 'error');
-      }
-    });
-  }
-
-  function showDeletionMessage(msg, type) {
-    deletionMessage.textContent = msg;
-    deletionMessage.className = `deletion-message deletion-${type}`;
-    deletionMessage.hidden = false;
-
-    setTimeout(() => {
-      deletionMessage.hidden = true;
-    }, 5000);
-  }
 
 })();
