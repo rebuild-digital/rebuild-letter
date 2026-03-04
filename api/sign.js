@@ -93,9 +93,10 @@ module.exports = async function handler(req, res) {
     // Generate unique ID
     const id = crypto.randomBytes(8).toString('hex');
 
-    // Upload signature to Vercel Blob (using private access since store is private)
+    // Upload signature to Vercel Blob
     const buffer = dataUriToBuffer(signatureImage);
     const { url } = await put(`signatures/${id}.png`, buffer, {
+      access: 'public',
       contentType: 'image/png'
     });
 
