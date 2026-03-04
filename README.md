@@ -1,6 +1,6 @@
-# The Rebuild Letter
+# The Rebuild Letter (V2)
 
-A campaign signature page for *The Rebuild Letter* — a manifesto from Europe's first Rebuild gathering.
+A campaign signature page for _The Rebuild Letter_ — a manifesto from Europe's first Rebuild gathering.
 
 Hosted at [letter.rebuild.net](https://letter.rebuild.net). A companion to [rebuild.net](https://rebuild.net).
 
@@ -45,13 +45,14 @@ The full letter text is in [`index.html`](index.html), inside `<article class="l
 
 Each section corresponds to an anchor:
 
-| Section | Element | Anchor |
-|---------|---------|--------|
-| Context | `<section id="context">` | `#context` |
-| Today | `<section id="today">` | `#today` |
+| Section    | Element                     | Anchor        |
+| ---------- | --------------------------- | ------------- |
+| Context    | `<section id="context">`    | `#context`    |
+| Today      | `<section id="today">`      | `#today`      |
 | Commitment | `<section id="commitment">` | `#commitment` |
 
 To add or rename a section:
+
 1. Add a new `<section id="your-id">` inside `.letter-body` in `index.html`
 2. The anchor-copy behaviour is automatic for any `.anchor-link` element
 
@@ -60,6 +61,7 @@ To add or rename a section:
 ## Deploying the API to a VPS
 
 ### Prerequisites
+
 - Ubuntu/Debian VPS with Node.js 18+ installed
 - nginx (recommended as reverse proxy)
 
@@ -164,11 +166,11 @@ In `api/server.js`, when serving `index.html`, inject the host:
 
 ```js
 // Simple approach: add a <script> tag before </head>
-app.get('/', (req, res) => {
-  const html = fs.readFileSync(path.join(STATIC_ROOT, 'index.html'), 'utf8');
+app.get("/", (req, res) => {
+  const html = fs.readFileSync(path.join(STATIC_ROOT, "index.html"), "utf8");
   const injected = html.replace(
-    '</head>',
-    `<script>window.__PARTYKIT_HOST__ = "${process.env.PARTYKIT_HOST}";</script></head>`
+    "</head>",
+    `<script>window.__PARTYKIT_HOST__ = "${process.env.PARTYKIT_HOST}";</script></head>`,
   );
   res.send(injected);
 });
@@ -180,14 +182,14 @@ app.get('/', (req, res) => {
 
 ### What is stored
 
-| Data | Table | Visibility | Notes |
-|------|-------|------------|-------|
-| Name | `signatures` | Public (if consent given) | Displayed on signatures wall |
-| Organisation | `signatures` | Public (if consent given) | Displayed on signatures wall |
-| Email | `signature_emails` | Never public | Stored in separate table, linked by ID only |
-| Drawn signature image | `data/sig-images/{id}.png` | Public only if named | Only saved for named signatories |
-| IP address | — | Never stored | Rate limiting is in-memory only |
-| Cookies | — | None | No cookies are set |
+| Data                  | Table                      | Visibility                | Notes                                       |
+| --------------------- | -------------------------- | ------------------------- | ------------------------------------------- |
+| Name                  | `signatures`               | Public (if consent given) | Displayed on signatures wall                |
+| Organisation          | `signatures`               | Public (if consent given) | Displayed on signatures wall                |
+| Email                 | `signature_emails`         | Never public              | Stored in separate table, linked by ID only |
+| Drawn signature image | `data/sig-images/{id}.png` | Public only if named      | Only saved for named signatories            |
+| IP address            | —                          | Never stored              | Rate limiting is in-memory only             |
+| Cookies               | —                          | None                      | No cookies are set                          |
 
 ### Where it is stored
 
@@ -195,6 +197,7 @@ app.get('/', (req, res) => {
 - Signature images: `data/sig-images/` (path set by `SIG_IMG_DIR` in `.env`)
 
 **IMPORTANT**: All data must be stored on European infrastructure to comply with GDPR. Do not host this on US-based infrastructure (AWS us-east, Vercel, etc.). Use:
+
 - Hetzner (Germany/Finland)
 - OVHcloud (France)
 - Scaleway (France)
@@ -247,6 +250,7 @@ sqlite3 data/signatures.db "DELETE FROM signatures WHERE created_at < datetime('
 **This project must be hosted on EU infrastructure.** GDPR Article 44 restricts transferring personal data to non-EU countries unless specific safeguards are in place. Running on US-based infrastructure (Vercel, AWS us-east, GCP us-central, etc.) without explicit Standard Contractual Clauses creates GDPR liability.
 
 Recommended hosts:
+
 - [Hetzner Cloud](https://www.hetzner.com/cloud) — Germany, Finland
 - [OVHcloud](https://www.ovhcloud.com) — France
 - [Scaleway](https://www.scaleway.com) — France
