@@ -76,11 +76,11 @@ async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
       }
     }
 
-    // Create processed signature and resize (doubled size: 1600x400)
+    // Create processed signature and resize (quadrupled size: 3200x800)
     const resizedSig = await sharp(data, {
       raw: { width: info.width, height: info.height, channels: 4 }
     })
-      .resize(1600, 400, {
+      .resize(3200, 800, {
         fit: 'inside',
         withoutEnlargement: true,
         background: { r: 0, g: 0, b: 0, alpha: 0 }
