@@ -1,0 +1,131 @@
+/**
+ * POST /api/sign
+ * Submit a new signature with email verification
+ */
+
+const crypto = require('crypto');
+const { put } = require('@vercel/blob');
+const {
+  insertSignature,
+  emailExists
+} = require('./lib/db');
+const {
+  generateVerificationToken,
+  sendVerificationEmail
+} = require('./lib/email');
+const {
+  isValidSignatureDataUri,
+  dataUriToBuffer
+} = require('./lib/image');
+
+// Rate limiting store (in-memory, resets on cold start)
+const rateLimitStore = new Map();
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+const RATE_LIMIT_MAX = 3; // max submissions per IP per window
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const entry = rateLimitStore.get(ip);
+
+  if (!entry || now - entry.startedAt > RATE_LIMIT_WINDOW_MS) {
+    rateLimitStore.set(ip, { startedAt: now, count: 1 });
+    return true;
+  }
+
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return false;
+  }
+
+  entry.count += 1;
+  return true;
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+module.exports = async function handler(req, res) {
+  // Only POST allowed
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  // Rate limiting
+  const ip = req.headers['x-forwarded-for'] || req.connection?.remoteAddress || 'unknown';
+  if (!checkRateLimit(ip)) {
+    return res.status(429).json({ error: 'Too many requests. Please wait a moment.' });
+  }
+
+  const { name, email, signatureImage, consent } = req.body;
+
+  // Validation - all fields required
+  if (!name || !email || !signatureImage || !consent) {
+    return res.status(400).json({ error: 'All fields are required' });
+  }
+
+  // Validate email format
+  if (!isValidEmail(email)) {
+    return res.status(400).json({ error: 'Please enter a valid email address' });
+  }
+
+  // Validate signature image
+  if (!isValidSignatureDataUri(signatureImage)) {
+    return res.status(400).json({ error: 'Invalid signature format' });
+  }
+
+  // Sanitize name
+  const cleanName = name.trim().slice(0, 120);
+  const cleanEmail = email.trim().toLowerCase().slice(0, 254);
+
+  if (!cleanName) {
+    return res.status(400).json({ error: 'Please enter your name' });
+  }
+
+  try {
+    // Check for duplicate email
+    const exists = await emailExists(cleanEmail);
+    if (exists) {
+      return res.status(400).json({
+        error: 'This email has already been used to sign the letter.'
+      });
+    }
+
+    // Generate unique ID
+    const id = crypto.randomBytes(8).toString('hex');
+
+    // Upload signature to Vercel Blob
+    const buffer = dataUriToBuffer(signatureImage);
+    const { url } = await put(`signatures/${id}.png`, buffer, {
+      access: 'public',
+      contentType: 'image/png',
+      token: process.env.BLOB_READ_WRITE_TOKEN
+    });
+
+    // Generate verification token
+    const verificationToken = generateVerificationToken(id, cleanEmail);
+
+    // Insert into database (unverified)
+    await insertSignature({
+      id,
+      name: cleanName,
+      email: cleanEmail,
+      blobUrl: url,
+      verificationToken
+    });
+
+    // Send verification email
+    await sendVerificationEmail(cleanName, cleanEmail, verificationToken);
+
+    // Return success
+    return res.status(201).json({
+      id,
+      name: cleanName,
+      message: 'Signature submitted. Please check your email to verify.'
+    });
+  } catch (err) {
+    console.error('Sign error:', err);
+    return res.status(500).json({
+      error: 'Failed to save signature. Please try again.'
+    });
+  }
+};

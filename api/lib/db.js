@@ -1,0 +1,136 @@
+/**
+ * db.js - Database layer using Neon Postgres
+ * Serverless-compatible Postgres client for Vercel
+ */
+
+const { neon } = require('@neondatabase/serverless');
+
+// Initialize database client
+const sql = neon(process.env.DATABASE_URL);
+
+/**
+ * Insert a new signature (unverified)
+ */
+async function insertSignature({ id, name, email, blobUrl, verificationToken }) {
+  const result = await sql`
+    INSERT INTO signatures (id, name, email, signature_blob_url, verification_token, verified_at, consented)
+    VALUES (${id}, ${name}, ${email}, ${blobUrl}, ${verificationToken}, NULL, TRUE)
+    RETURNING id, name, email, created_at
+  `;
+  return result[0];
+}
+
+/**
+ * Check if email already exists
+ */
+async function emailExists(email) {
+  const result = await sql`
+    SELECT id FROM signatures WHERE LOWER(email) = LOWER(${email}) LIMIT 1
+  `;
+  return result.length > 0;
+}
+
+/**
+ * Get verified signatures for public display (co-creators first)
+ */
+async function getVerifiedSignatures(limit = 20, offset = 0) {
+  return await sql`
+    SELECT
+      id,
+      name,
+      signature_blob_url,
+      co_creator,
+      created_at
+    FROM signatures
+    WHERE verified_at IS NOT NULL
+    ORDER BY co_creator DESC, created_at DESC
+    LIMIT ${limit} OFFSET ${offset}
+  `;
+}
+
+/**
+ * Get total count of verified signatures
+ */
+async function getVerifiedCount() {
+  const result = await sql`
+    SELECT COUNT(*) as count FROM signatures WHERE verified_at IS NOT NULL
+  `;
+  return parseInt(result[0].count, 10);
+}
+
+/**
+ * Get signature by ID (including unverified)
+ */
+async function getSignatureById(id) {
+  const result = await sql`
+    SELECT id, name, email, signature_blob_url, verified_at, co_creator, created_at
+    FROM signatures
+    WHERE id = ${id}
+    LIMIT 1
+  `;
+  return result[0] || null;
+}
+
+/**
+ * Verify signature by token
+ */
+async function verifySignature(token) {
+  const result = await sql`
+    UPDATE signatures
+    SET verified_at = NOW()
+    WHERE verification_token = ${token} AND verified_at IS NULL
+    RETURNING id, name, email
+  `;
+  return result[0] || null;
+}
+
+/**
+ * Get signature by email for resending verification
+ */
+async function getSignatureByEmail(email) {
+  const result = await sql`
+    SELECT id, name, email, verification_token, verified_at
+    FROM signatures
+    WHERE LOWER(email) = LOWER(${email})
+    ORDER BY created_at DESC
+    LIMIT 1
+  `;
+  return result[0] || null;
+}
+
+/**
+ * Update verification token (for resend)
+ */
+async function updateVerificationToken(id, newToken) {
+  const result = await sql`
+    UPDATE signatures
+    SET verification_token = ${newToken}
+    WHERE id = ${id}
+    RETURNING id
+  `;
+  return result[0] || null;
+}
+
+/**
+ * Delete signature by email (GDPR deletion)
+ */
+async function deleteByEmail(email) {
+  const result = await sql`
+    DELETE FROM signatures
+    WHERE LOWER(email) = LOWER(${email})
+    RETURNING id, signature_blob_url
+  `;
+  return result;
+}
+
+module.exports = {
+  insertSignature,
+  emailExists,
+  getVerifiedSignatures,
+  getVerifiedCount,
+  getSignatureById,
+  verifySignature,
+  getSignatureByEmail,
+  updateVerificationToken,
+  deleteByEmail
+};

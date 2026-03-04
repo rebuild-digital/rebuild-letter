@@ -1,0 +1,24 @@
+{
+  "name": "rebuild-letter",
+  "version": "2.0.0",
+  "description": "The Rebuild Letter — a manifesto from Europe's first Rebuild gathering",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build step required'",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.1",
+    "@vercel/blob": "^0.24.0",
+    "sharp": "^0.33.5",
+    "resend": "^4.0.0",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "vercel": "^37.0.0"
+  }
+}

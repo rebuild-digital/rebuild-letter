@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Rebuild Letter</title>
+  <meta name="description" content="A manifesto from Europe's first Rebuild gathering. Sign and stand with Europe's independent digital future.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="The Rebuild Letter">
+  <meta property="og:description" content="A manifesto from Europe's first Rebuild gathering. Sign and stand with Europe's independent digital future.">
+  <meta property="og:url" content="https://letter.rebuild.net">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://letter.rebuild.net/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Rebuild Letter">
+  <meta name="twitter:description" content="A manifesto from Europe's first Rebuild gathering. Sign and stand with Europe's independent digital future.">
+  <meta name="twitter:image" content="https://letter.rebuild.net/og-image.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Verification/Deletion Banner (hidden by default, shown via JS) -->
+  <div id="banner" class="banner" hidden role="alert" aria-live="assertive"></div>
+
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <a href="https://rebuild.net" class="back-link" rel="noopener">← rebuild.net</a>
+    </header>
+
+    <!-- Letter -->
+    <main>
+      <article class="letter" id="letter">
+        <header class="letter-header">
+          <p class="letter-kicker">A manifesto from Europe's first Rebuild gathering</p>
+          <h1 class="letter-title">The Rebuild Letter</h1>
+        </header>
+
+        <div class="letter-body">
+
+          <section id="context" class="letter-section">
+            <h2 class="section-heading">
+              <a href="#context" class="anchor-link" aria-label="Link to this section">
+                Context
+                <span class="anchor-icon" aria-hidden="true">#</span>
+              </a>
+            </h2>
+            <p>More than 20 years ago, Europe was buzzing. People were coming together from across the continent to build our social digital future — to make the internet social rather than transactional through innovation. A new type of platform emerged, pioneered by entrepreneurs also in European countries: social platforms. Creating new design patterns, new behaviours, new cultures, new concepts — the world we live in today.</p>
+          </section>
+
+          <section id="today" class="letter-section">
+            <h2 class="section-heading">
+              <a href="#today" class="anchor-link" aria-label="Link to this section">
+                Today
+                <span class="anchor-icon" aria-hidden="true">#</span>
+              </a>
+            </h2>
+            <p>Today, social platforms are how we connect with new people, how we keep our families updated, how we socialise, how we organise, how we share, how we build relationships, how we find love, and how we exchange goods. Digital social groups are the fabric of our relationships, our neighbourhoods, our cities, our sports clubs, our communities of interest — our societies.</p>
+            <p>They are critical infrastructure and an important industry that should employ hundreds of thousands of people in Europe. But in the 2000s, Europe lost the battle to a few centralised foreign platforms. We lost our social platform industry and our capacity to innovate.</p>
+          </section>
+
+          <section id="commitment" class="letter-section">
+            <h2 class="section-heading">
+              <a href="#commitment" class="anchor-link" aria-label="Link to this section">
+                Commitment
+                <span class="anchor-icon" aria-hidden="true">#</span>
+              </a>
+            </h2>
+            <p>We commit to rebuilding Europe's capacity to create, sustain, and govern our own social digital infrastructure. Not through protectionism, but through ambition. Not through imitation, but through distinctly European values: openness, interoperability, democratic accountability, and respect for the people who use these platforms.</p>
+            <p>Europe has done it before. We can do it again.</p>
+          </section>
+
+        </div>
+
+        <footer class="letter-footer">
+          <p class="letter-author">Authored by <strong>Margrethe Vestager</strong> — Copenhagen, 2026</p>
+        </footer>
+      </article>
+
+      <!-- Signature Form -->
+      <section class="signing-area" id="sign" aria-label="Sign the letter">
+        <div class="signing-document-line" aria-hidden="true"></div>
+
+        <div id="form-container">
+          <h2 class="signing-title">Sign the letter</h2>
+          <p class="signing-intro">Add your name to stand with Europe's independent digital future.</p>
+
+          <form id="signature-form" novalidate>
+
+            <div class="field-group">
+              <label for="field-name">Full name <span class="required-label">required</span></label>
+              <input
+                type="text"
+                id="field-name"
+                name="name"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+              >
+              <p class="field-hint">Your name will appear in the public signatures list after verification</p>
+            </div>
+
+            <div class="field-group">
+              <label for="field-email">Email <span class="required-label">required</span></label>
+              <input
+                type="email"
+                id="field-email"
+                name="email"
+                autocomplete="email"
+                placeholder="your@email.com"
+                required
+              >
+              <p class="field-hint gdpr-note">We'll send you a verification email. Your email is never displayed publicly. <button type="button" class="inline-button" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-details">Privacy details</button></p>
+            </div>
+
+            <!-- Privacy expandable -->
+            <div id="privacy-details" class="privacy-panel" hidden aria-hidden="true">
+              <h3>What we store and why</h3>
+              <ul>
+                <li><strong>Name</strong>: displayed publicly after you verify your email.</li>
+                <li><strong>Email</strong>: used only for verification and deletion requests. Never displayed publicly.</li>
+                <li><strong>Drawn signature</strong>: displayed publicly and available for download as a shareable image.</li>
+                <li><strong>No cookies</strong>, no tracking, no third-party analytics.</li>
+                <li>To delete your data, use the deletion form at the bottom of this page.</li>
+              </ul>
+            </div>
+
+            <div class="field-group">
+              <label>Drawn signature <span class="required-label">required</span></label>
+              <div class="signature-pad-wrapper">
+                <canvas
+                  id="signature-canvas"
+                  width="500"
+                  height="160"
+                  aria-label="Signature drawing area"
+                  role="img"
+                ></canvas>
+                <button type="button" id="clear-signature" class="clear-btn">Clear</button>
+              </div>
+              <p class="field-hint">Draw your signature above. Required to complete signing.</p>
+            </div>
+
+            <div class="field-group consent-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="field-consent" name="consent" required>
+                <span class="checkbox-text">I agree that my name and signature may be shown publicly after email verification. My email will never be shared.</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-btn" class="submit-btn">Sign the letter</button>
+              <p class="form-error" id="form-error" role="alert" aria-live="assertive" hidden></p>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Post-signature confirmation (hidden until signed) -->
+        <div id="confirmation" hidden aria-live="polite">
+          <div class="confirmation-inner">
+            <h2 class="confirmation-title">Thank you for signing, <span id="confirm-name"></span>!</h2>
+            <p class="confirmation-notice">
+              📧 We've sent a verification email to <strong id="confirm-email"></strong>.<br>
+              <strong>Click the link in the email to publish your signature.</strong>
+            </p>
+
+            <div class="confirmation-actions">
+              <a id="download-share-image" href="#" class="btn btn-primary" download>
+                ↓ Download Your Share Image
+              </a>
+              <button id="copy-share-url" class="btn btn-secondary" type="button">
+                🔗 Copy Share Link
+              </button>
+            </div>
+
+            <p class="share-help">
+              Download the image and share it on social media to spread the word!
+            </p>
+
+            <p class="resend-verification-notice">
+              Didn't receive the email? <button type="button" id="resend-verification-btn" class="inline-button">Resend verification email</button>
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Signatures Wall -->
+      <section class="signatures-wall" id="signatures-wall" aria-label="Public signatories">
+        <div class="wall-header">
+          <h2 class="wall-title">
+            <span id="sig-count">—</span> people have signed
+          </h2>
+        </div>
+
+        <ol class="signatures-list" id="signatures-list" aria-label="List of signatories">
+          <!-- Populated by JS -->
+        </ol>
+
+        <div class="wall-footer">
+          <button id="load-more-btn" class="load-more-btn" type="button" hidden>Load more</button>
+          <p id="wall-empty" class="wall-empty" hidden>No named signatories yet. Be the first.</p>
+          <p id="wall-loading" class="wall-loading" aria-live="polite">Loading signatures…</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- GDPR Deletion Section -->
+    <section class="deletion-section" id="deletion-section">
+      <div class="deletion-inner">
+        <h3 class="deletion-title">Request Data Deletion</h3>
+        <p class="deletion-intro">If you signed the letter and want to remove your data, enter your email below. We'll send you a confirmation link.</p>
+
+        <form id="deletion-form" class="deletion-form">
+          <div class="deletion-field-group">
+            <label for="deletion-email" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="deletion-email"
+              name="email"
+              placeholder="your@email.com"
+              autocomplete="email"
+              required
+            >
+            <button type="submit" class="btn btn-delete">Request Deletion</button>
+          </div>
+          <p id="deletion-message" class="deletion-message" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>A companion to <a href="https://rebuild.net" rel="noopener">rebuild.net</a>.</p>
+    </footer>
+
+  </div><!-- /.page-wrapper -->
+
+  <!-- signature_pad via CDN (no American frameworks — this is a standalone JS lib) -->
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.2.0/dist/signature_pad.umd.min.js"></script>
+
+  <script src="public/app.js"></script>
+</body>
+</html>
