@@ -10,7 +10,8 @@
    --------------------------------------------------------- */
 @font-face {
   font-family: "ABC Social Mono";
-  src: url("https://rebuild.net/fonts/ABCSocialMono-Regular.woff2") format("woff2");
+  src: url("https://rebuild.net/fonts/ABCSocialMono-Regular.woff2")
+    format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -28,19 +29,19 @@
    Custom properties — Rebuild brand
    --------------------------------------------------------- */
 :root {
-  --bg:           #e8e8e8;   /* Rebuild light */
-  --bg-card:      #ffffff;
-  --text-primary: #22223E;   /* Rebuild dark */
-  --text-muted:   #5a5a78;
-  --text-faint:   #8686a0;
-  --accent:       #22223E;
+  --bg: #e8e8e8; /* Rebuild light */
+  --bg-card: #e8e8e8;
+  --text-primary: #22223e; /* Rebuild dark */
+  --text-muted: #5a5a78;
+  --text-faint: #8686a0;
+  --accent: #22223e;
   --accent-hover: #3a3a5e;
-  --border:       #d0d0d8;
+  --border: #d0d0d8;
   --border-light: #e0e0e8;
-  --error:        #b00020;
-  --page-max:     900px;
-  --letter-max:   65ch;
-  --radius:       2px;
+  --error: #b00020;
+  --page-max: 900px;
+  --letter-max: 65ch;
+  --radius: 2px;
 
   --font-mono: "ABC Social Mono", ui-monospace, "Courier New", monospace;
 
@@ -50,7 +51,9 @@
 /* ---------------------------------------------------------
    Reset & base
    --------------------------------------------------------- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -275,7 +278,9 @@ input[type="email"] {
   font-family: var(--font-mono);
   font-size: 0.875rem;
   color: var(--text-primary);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
   appearance: none;
 }
 
@@ -283,7 +288,7 @@ input[type="text"]:focus,
 input[type="email"]:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(34,34,62,0.12);
+  box-shadow: 0 0 0 3px rgba(34, 34, 62, 0.12);
 }
 
 .field-hint {
@@ -374,7 +379,7 @@ input[type="email"]:focus {
   position: absolute;
   bottom: 0.5rem;
   right: 0.5rem;
-  background: rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.9);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.25rem 0.6rem;
@@ -382,7 +387,9 @@ input[type="email"]:focus {
   color: var(--text-muted);
   cursor: pointer;
   font-family: var(--font-sans);
-  transition: background var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition);
 }
 .clear-btn:hover {
   background: #fff;
@@ -438,7 +445,9 @@ input[type="email"]:focus {
   border: none;
   border-radius: var(--radius);
   cursor: pointer;
-  transition: background var(--transition), transform 80ms ease;
+  transition:
+    background var(--transition),
+    transform 80ms ease;
 }
 .submit-btn:hover:not(:disabled) {
   background: var(--accent-hover);
@@ -517,7 +526,9 @@ input[type="email"]:focus {
   border-radius: var(--radius);
   text-decoration: none;
   cursor: pointer;
-  transition: opacity var(--transition), transform 80ms ease;
+  transition:
+    opacity var(--transition),
+    transform 80ms ease;
   border: 1px solid transparent;
 }
 .share-btn:hover {
@@ -527,13 +538,37 @@ input[type="email"]:focus {
   transform: translateY(1px);
 }
 
-.share-linkedin  { background: #0077b5; color: #fff; }
-.share-twitter   { background: #000;    color: #fff; }
-.share-bluesky   { background: #0085ff; color: #fff; }
-.share-whatsapp  { background: #25d366; color: #fff; }
-.share-email     { background: transparent; color: var(--accent); border-color: var(--border); }
-.share-copy      { background: transparent; color: var(--text-muted); border-color: var(--border); font-family: var(--font-sans); }
-.share-copy.copied { color: #2a7a2a; border-color: #2a7a2a; }
+.share-linkedin {
+  background: #0077b5;
+  color: #fff;
+}
+.share-twitter {
+  background: #000;
+  color: #fff;
+}
+.share-bluesky {
+  background: #0085ff;
+  color: #fff;
+}
+.share-whatsapp {
+  background: #25d366;
+  color: #fff;
+}
+.share-email {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--border);
+}
+.share-copy {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+  font-family: var(--font-sans);
+}
+.share-copy.copied {
+  color: #2a7a2a;
+  border-color: #2a7a2a;
+}
 
 /* WhatsApp: show only on mobile via media query */
 .whatsapp-only {
@@ -616,7 +651,9 @@ input[type="email"]:focus {
   padding: 0.5rem 1.5rem;
   border-radius: var(--radius);
   cursor: pointer;
-  transition: border-color var(--transition), color var(--transition);
+  transition:
+    border-color var(--transition),
+    color var(--transition);
 }
 .load-more-btn:hover {
   border-color: var(--text-muted);
@@ -670,7 +707,7 @@ input[type="email"]:focus {
   text-align: center;
   font-size: 0.875rem;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .banner-success {
@@ -689,7 +726,7 @@ input[type="email"]:focus {
 .co-creator-badge {
   display: inline-block;
   padding: 0.15rem 0.5rem;
-  background: #6BA1CC;
+  background: #6ba1cc;
   color: white;
   font-size: 0.625rem;
   font-weight: 700;
@@ -734,7 +771,9 @@ input[type="email"]:focus {
   border: none;
   border-radius: var(--radius);
   cursor: pointer;
-  transition: background var(--transition), transform 80ms ease;
+  transition:
+    background var(--transition),
+    transform 80ms ease;
   text-align: center;
 }
 
@@ -903,7 +942,9 @@ input[type="email"]:focus {
    Reduced motion
    --------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }
