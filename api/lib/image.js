@@ -76,11 +76,11 @@ async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
       }
     }
 
-    // Create processed signature and resize (quadrupled size: 3200x800)
+    // Create processed signature and resize (very large: 1000x250 scaled to fit template width)
     const resizedSig = await sharp(data, {
       raw: { width: info.width, height: info.height, channels: 4 }
     })
-      .resize(3200, 800, {
+      .resize(1000, 250, {
         fit: 'inside',
         withoutEnlargement: true,
         background: { r: 0, g: 0, b: 0, alpha: 0 }
@@ -92,8 +92,8 @@ async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
     const sigMetadata = await sharp(resizedSig).metadata();
     const templateMetadata = await template.metadata();
 
-    // Calculate center position with larger downward offset to move towards line
-    const verticalOffset = Math.floor(templateMetadata.height * 0.15); // ~95px at 630 - moves signature down towards line
+    // Calculate center position with larger downward offset to position on the line
+    const verticalOffset = Math.floor(templateMetadata.height * 0.18); // ~113px at 630 - positions signature on the line
     const left = Math.floor((templateMetadata.width - sigMetadata.width) / 2);
     const top = Math.floor((templateMetadata.height - sigMetadata.height) / 2) + verticalOffset;
 
