@@ -2,13 +2,11 @@
  * app.js — The Rebuild Letter
  * Client-side logic:
  *   1. Deep-linkable section anchors
- *   2. Signature pad setup
- *   3. Privacy panel toggle
- *   4. Form submission with email verification
- *   5. Post-signature confirmation + download share image
- *   6. Verification banner
- *   7. Signatures wall (paginated, verified only)
- *   8. GDPR deletion form
+ *   2. Privacy panel toggle
+ *   3. Form submission with email verification
+ *   4. Post-signature confirmation + download share image
+ *   5. Verification banner
+ *   6. Signatures wall (paginated, verified only)
  */
 
 (function () {
@@ -49,20 +47,7 @@
   }
 
   // -------------------------------------------------------
-  // 3. Signature preview (text-based)
-  // -------------------------------------------------------
-  const nameInput = document.getElementById('field-name');
-  const signaturePreview = document.getElementById('signature-preview-text');
-
-  if (nameInput && signaturePreview) {
-    nameInput.addEventListener('input', () => {
-      const name = nameInput.value.trim();
-      signaturePreview.textContent = name || 'Your Name';
-    });
-  }
-
-  // -------------------------------------------------------
-  // 4. Form submission with validation
+  // 3. Form submission with validation
   // -------------------------------------------------------
   const form = document.getElementById('signature-form');
   const submitBtn = document.getElementById('submit-btn');
@@ -158,7 +143,7 @@
   }
 
   // -------------------------------------------------------
-  // 5. Post-signature confirmation
+  // 4. Post-signature confirmation
   // -------------------------------------------------------
   function showConfirmation(sig, email) {
     const formContainer = document.getElementById('form-container');
@@ -252,7 +237,7 @@
   }
 
   // -------------------------------------------------------
-  // 6. Verification banner (check URL params on load)
+  // 5. Verification banner (check URL params on load)
   // -------------------------------------------------------
   const urlParams = new URLSearchParams(window.location.search);
 
@@ -294,7 +279,7 @@
   }
 
   // -------------------------------------------------------
-  // 7. Signatures wall
+  // 6. Signatures wall
   // -------------------------------------------------------
   const sigCountEl = document.getElementById('sig-count');
   const sigLabelEl = document.getElementById('sig-label');

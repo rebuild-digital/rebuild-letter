@@ -120,18 +120,30 @@ async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
  */
 async function generateTextSignature(name) {
   try {
-    // Create SVG with handwriting-style text
+    // Load and embed Allura font as base64
+    const fontPath = path.join(__dirname, '../fonts/Allura-Regular.ttf');
+    const fontBuffer = fs.readFileSync(fontPath);
+    const fontBase64 = fontBuffer.toString('base64');
+
+    // Create SVG with embedded Allura font
     const svgText = `
       <svg width="800" height="200" xmlns="http://www.w3.org/2000/svg">
-        <style>
-          @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;display=swap');
-          .signature-text {
-            font-family: 'Dancing Script', cursive;
-            font-size: 72px;
-            font-weight: 700;
-            fill: #1A3A5C;
-          }
-        </style>
+        <defs>
+          <style type="text/css">
+            @font-face {
+              font-family: 'Allura';
+              src: url('data:font/truetype;charset=utf-8;base64,${fontBase64}') format('truetype');
+              font-weight: normal;
+              font-style: normal;
+            }
+            .signature-text {
+              font-family: 'Allura', cursive;
+              font-size: 72px;
+              font-weight: 400;
+              fill: #1A3A5C;
+            }
+          </style>
+        </defs>
         <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" class="signature-text">${escapeXml(name)}</text>
       </svg>
     `;

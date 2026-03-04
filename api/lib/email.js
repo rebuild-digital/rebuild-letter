@@ -67,6 +67,7 @@ async function sendVerificationEmail(name, email, token) {
     .logo img {
       height: 40px;
       width: auto;
+      display: block;
     }
     h2 {
       color: #22223E;
@@ -74,10 +75,11 @@ async function sendVerificationEmail(name, email, token) {
     }
     .button {
       display: inline-block;
-      padding: 14px 32px;
-      background: #22223E;
-      color: white;
+      padding: 12px 28px;
+      background: #ffffff;
+      color: #22223E;
       text-decoration: none;
+      border: 2px solid #22223E;
       border-radius: 2px;
       margin: 20px 0;
       font-weight: 600;
@@ -99,7 +101,7 @@ async function sendVerificationEmail(name, email, token) {
 <body>
   <div class="container">
     <div class="logo">
-      <img src="https://rebuild.net/assets/images/logo.svg" alt="Rebuild" />
+      <img src="${SITE_URL}/rebuild-logo.svg" alt="Rebuild" />
     </div>
     <h2>Hi ${escapeHtml(name)},</h2>
 
@@ -199,7 +201,7 @@ async function sendDeletionEmail(name, email, deleteToken) {
 <body>
   <div class="container">
     <div class="logo">
-      <img src="https://rebuild.net/assets/images/logo.svg" alt="Rebuild" />
+      <img src="${SITE_URL}/rebuild-logo.svg" alt="Rebuild" />
     </div>
     <h2>Hi ${escapeHtml(name)},</h2>
 
