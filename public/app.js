@@ -122,8 +122,26 @@
         return;
       }
 
+      // Validate name format (letters, spaces, hyphens, apostrophes only)
+      if (!/^[\p{L}\s'-]+$/u.test(name)) {
+        showError('Please enter a valid name (letters, spaces, hyphens, and apostrophes only).');
+        return;
+      }
+
+      if (name.length < 2) {
+        showError('Name must be at least 2 characters.');
+        return;
+      }
+
       if (!email) {
         showError('Please enter your email address.');
+        return;
+      }
+
+      // Validate email format
+      const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+      if (!emailRegex.test(email) || email.includes('..')) {
+        showError('Please enter a valid email address.');
         return;
       }
 

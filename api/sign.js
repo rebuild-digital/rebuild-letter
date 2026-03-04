@@ -41,7 +41,39 @@ function checkRateLimit(ip) {
 }
 
 function isValidEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  // RFC 5322 compliant email regex (strict)
+  const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
+  // Additional checks
+  if (!emailRegex.test(email)) return false;
+
+  // No consecutive dots
+  if (email.includes('..')) return false;
+
+  // No dots at start or end of local part
+  const [local, domain] = email.split('@');
+  if (local.startsWith('.') || local.endsWith('.')) return false;
+
+  // Domain must have at least one dot and valid TLD
+  if (!domain.includes('.')) return false;
+
+  return true;
+}
+
+function isValidName(name) {
+  // Allow letters (including accented), spaces, hyphens, apostrophes
+  // Block numbers, special characters, emojis
+  const nameRegex = /^[\p{L}\s'-]+$/u;
+
+  if (!nameRegex.test(name)) return false;
+
+  // Must be at least 2 characters
+  if (name.trim().length < 2) return false;
+
+  // No more than 3 consecutive same characters
+  if (/(.)\1{3,}/.test(name)) return false;
+
+  return true;
 }
 
 module.exports = async function handler(req, res) {
@@ -73,12 +105,19 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid signature format' });
   }
 
-  // Sanitize name
+  // Sanitize name and email
   const cleanName = name.trim().slice(0, 120);
   const cleanEmail = email.trim().toLowerCase().slice(0, 254);
 
   if (!cleanName) {
     return res.status(400).json({ error: 'Please enter your name' });
+  }
+
+  // Validate name format
+  if (!isValidName(cleanName)) {
+    return res.status(400).json({
+      error: 'Please enter a valid name (letters, spaces, hyphens, and apostrophes only)'
+    });
   }
 
   try {
