@@ -39,23 +39,42 @@ async function generateShareImage(signatureBlobUrl) {
     }
     const sigBuffer = Buffer.from(await sigResponse.arrayBuffer());
 
-    // Resize signature to fit (max width 800px, max height 200px, maintain aspect ratio)
-    const resizedSig = await sharp(sigBuffer)
+    // Process signature: remove white background and resize
+    const { data, info } = await sharp(sigBuffer)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    // Replace white/near-white pixels with transparency
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      // If pixel is white or near-white (threshold 240), make it transparent
+      if (r > 240 && g > 240 && b > 240) {
+        data[i + 3] = 0; // Set alpha to 0 (fully transparent)
+      }
+    }
+
+    // Create processed signature and resize
+    const resizedSig = await sharp(data, {
+      raw: { width: info.width, height: info.height, channels: 4 }
+    })
       .resize(800, 200, {
         fit: 'inside',
         withoutEnlargement: true,
-        background: { r: 0, g: 0, b: 0, alpha: 0 } // transparent background
+        background: { r: 0, g: 0, b: 0, alpha: 0 }
       })
       .png()
       .toBuffer();
 
-    // Get dimensions for centering
+    // Get dimensions for positioning (40px down from center)
     const sigMetadata = await sharp(resizedSig).metadata();
     const templateMetadata = await template.metadata();
 
-    // Calculate center position
+    // Calculate center position with 40px downward offset
     const left = Math.floor((templateMetadata.width - sigMetadata.width) / 2);
-    const top = Math.floor((templateMetadata.height - sigMetadata.height) / 2);
+    const top = Math.floor((templateMetadata.height - sigMetadata.height) / 2) + 40;
 
     // Composite signature onto template
     const output = await template
