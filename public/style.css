@@ -66,7 +66,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 body {
@@ -283,7 +283,7 @@ body {
 /* Paragraph text */
 .letter-body p {
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.65;
   color: var(--text-primary);
   margin-bottom: 1.25em;
