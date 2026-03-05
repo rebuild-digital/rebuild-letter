@@ -108,7 +108,7 @@ body {
 @media (max-width: 599px) {
   .site-header {
     flex-direction: row;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   /* Hide CTA button in header on mobile */
@@ -142,12 +142,13 @@ body {
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  border: 1px var(--border-dark);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+  transition: transform var(--transition);
 }
 
 .cta-button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(34, 34, 62, 0.15);
 }
 
 .cta-button:active {
@@ -208,6 +209,7 @@ body {
   .letter-header {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 1.5rem;
   }
 
