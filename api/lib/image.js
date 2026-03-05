@@ -101,7 +101,7 @@ async function generateShareImage(signatureBlobUrl, signingDate) {
         {
           input: dateBuffer,
           top: Math.floor(templateMeta.height * 0.82), // Position date near bottom (82% down)
-          left: Math.floor((templateMeta.width - 400) / 2) // Center 400px width
+          left: Math.floor(templateMeta.width * 0.1) // Left-aligned at 10% from left edge
         }
       ])
       .png({ quality: 90 })
