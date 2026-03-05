@@ -94,12 +94,21 @@ body {
   justify-content: space-between;
   align-items: center;
   max-width: 100%;
-  padding: 1.5rem 1.25rem;
+  padding: 1.5rem 0;
 }
 
 @media (min-width: 600px) {
   .site-header {
     padding: 1.5rem 3rem;
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 599px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
 }
 
