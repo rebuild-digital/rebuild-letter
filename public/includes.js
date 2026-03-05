@@ -18,7 +18,17 @@
         const headerHTML = await response.text();
         const placeholder = document.getElementById('rebuild-header-placeholder');
         if (placeholder) {
+          // Inject raw HTML - rebuild.net includes come with their own Tailwind styles
           placeholder.innerHTML = headerHTML;
+
+          // Load rebuild.net's CSS dynamically
+          if (!document.getElementById('rebuild-net-styles')) {
+            const link = document.createElement('link');
+            link.id = 'rebuild-net-styles';
+            link.rel = 'stylesheet';
+            link.href = 'https://www.rebuild.net/styles/main.css';
+            document.head.appendChild(link);
+          }
         }
       } else {
         console.warn('Failed to load rebuild.net header:', response.status);
