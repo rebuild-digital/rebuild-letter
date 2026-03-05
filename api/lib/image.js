@@ -174,6 +174,8 @@ async function generateTextSignature(name) {
  */
 async function generateDateOverlay(signingDate) {
   try {
+    console.log('generateDateOverlay called with:', signingDate);
+
     // Format date as "DD.MM.YYYY"
     const date = new Date(signingDate);
     const day = String(date.getDate()).padStart(2, '0');
@@ -181,10 +183,12 @@ async function generateDateOverlay(signingDate) {
     const year = date.getFullYear();
     const formattedDate = `${day}.${month}.${year}`;
 
+    console.log('Formatted date:', formattedDate);
+
     // Create SVG with date text (simple sans-serif, no custom font needed)
     const svgText = `
       <svg width="400" height="60" xmlns="http://www.w3.org/2000/svg">
-        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+        <text x="0" y="50%" dominant-baseline="middle" text-anchor="start"
               font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#1A3A5C">
           ${escapeXml(formattedDate)}
         </text>
