@@ -14,9 +14,10 @@ const TEMPLATE_PATH = path.join(TEMPLATES_DIR, 'share-template.png');
 /**
  * Generate shareable PNG image (1200x900, 4:3 ratio) with signature
  * @param {string} signatureBlobUrl - Vercel Blob URL to signature image
+ * @param {Date|string} signingDate - Date when the signature was created
  * @returns {Buffer} PNG image buffer
  */
-async function generateShareImage(signatureBlobUrl) {
+async function generateShareImage(signatureBlobUrl, signingDate) {
   try {
     // Load template
     let template;
@@ -80,19 +81,29 @@ async function generateShareImage(signatureBlobUrl) {
     const sigMetadata = await sharp(resizedSig).metadata();
     const templateMeta = await sharp(TEMPLATE_PATH).metadata();
 
-    // Calculate center position with offset to position signature higher up
-    // For 1200x900, move signature up significantly (0.05 = ~45px down from center)
-    const verticalOffset = Math.floor(templateMeta.height * 0.05); // ~45px at 900 - positions signature higher
+    // Calculate center position with offset to position signature above the line
+    // For 1200x900, move signature down slightly to hover just above the line (0.15 = ~135px down from center)
+    const verticalOffset = Math.floor(templateMeta.height * 0.15); // ~135px at 900 - positions signature above the line
     const left = Math.floor((templateMeta.width - sigMetadata.width) / 2);
     const top = Math.floor((templateMeta.height - sigMetadata.height) / 2) + verticalOffset;
 
-    // Composite signature onto template
+    // Generate date text overlay
+    const dateBuffer = await generateDateOverlay(signingDate);
+
+    // Composite signature and date onto template
     const output = await template
-      .composite([{
-        input: resizedSig,
-        top,
-        left
-      }])
+      .composite([
+        {
+          input: resizedSig,
+          top,
+          left
+        },
+        {
+          input: dateBuffer,
+          top: Math.floor(templateMeta.height * 0.82), // Position date near bottom (82% down)
+          left: Math.floor((templateMeta.width - 400) / 2) // Center 400px width
+        }
+      ])
       .png({ quality: 90 })
       .toBuffer();
 
@@ -153,6 +164,45 @@ async function generateTextSignature(name) {
   } catch (err) {
     console.error('Text signature generation error:', err);
     throw new Error('Failed to generate text signature');
+  }
+}
+
+/**
+ * Generate date overlay as PNG
+ * @param {Date|string} signingDate - Date when signature was created
+ * @returns {Buffer} PNG buffer with date text
+ */
+async function generateDateOverlay(signingDate) {
+  try {
+    // Format date as "DD.MM.YYYY"
+    const date = new Date(signingDate);
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    const formattedDate = `${day}.${month}.${year}`;
+
+    // Create SVG with date text (simple sans-serif, no custom font needed)
+    const svgText = `
+      <svg width="400" height="60" xmlns="http://www.w3.org/2000/svg">
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
+              font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#1A3A5C">
+          ${escapeXml(formattedDate)}
+        </text>
+      </svg>
+    `;
+
+    // Use resvg-js to render SVG to PNG
+    const resvg = new Resvg(svgText, {
+      font: {
+        loadSystemFonts: true, // Use system fonts for simple date rendering
+      },
+    });
+
+    const pngData = resvg.render();
+    return pngData.asPng();
+  } catch (err) {
+    console.error('Date overlay generation error:', err);
+    throw new Error('Failed to generate date overlay');
   }
 }
 

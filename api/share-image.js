@@ -22,8 +22,8 @@ module.exports = async function handler(req, res) {
       return res.status(404).json({ error: 'Signature not found' });
     }
 
-    // Generate share image
-    const imageBuffer = await generateShareImage(signature.signature_blob_url);
+    // Generate share image with signing date
+    const imageBuffer = await generateShareImage(signature.signature_blob_url, signature.created_at);
 
     // Create safe filename
     const safeName = signature.name
