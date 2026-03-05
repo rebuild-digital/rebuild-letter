@@ -81,10 +81,10 @@ async function generateShareImage(signatureBlobUrl, signingDate) {
     const sigMetadata = await sharp(resizedSig).metadata();
     const templateMeta = await sharp(TEMPLATE_PATH).metadata();
 
-    // Calculate center position with offset to position signature above the line
-    // For 1200x900, move signature down slightly to hover just above the line (0.15 = ~135px down from center)
+    // Position signature above the line, left-aligned
+    // For 1200x900, move signature down to hover just above the line (0.15 = ~135px down from center)
     const verticalOffset = Math.floor(templateMeta.height * 0.15); // ~135px at 900 - positions signature above the line
-    const left = Math.floor((templateMeta.width - sigMetadata.width) / 2);
+    const left = Math.floor(templateMeta.width * 0.15); // Start at 15% from left edge (180px at 1200px width)
     const top = Math.floor((templateMeta.height - sigMetadata.height) / 2) + verticalOffset;
 
     // Generate date text overlay
