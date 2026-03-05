@@ -95,12 +95,12 @@ async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
 
     // Get dimensions for positioning
     const sigMetadata = await sharp(resizedSig).metadata();
-    const template = await sharp(templatePath).metadata();
+    const templateMeta = await sharp(templatePath).metadata();
 
     // Calculate center position with larger downward offset to position on the line
-    const verticalOffset = Math.floor(template.height * 0.18); // ~113px at 630 - positions signature on the line
-    const left = Math.floor((template.width - sigMetadata.width) / 2);
-    const top = Math.floor((template.height - sigMetadata.height) / 2) + verticalOffset;
+    const verticalOffset = Math.floor(templateMeta.height * 0.18); // ~113px at 630 - positions signature on the line
+    const left = Math.floor((templateMeta.width - sigMetadata.width) / 2);
+    const top = Math.floor((templateMeta.height - sigMetadata.height) / 2) + verticalOffset;
 
     // Composite signature onto template
     const output = await template
