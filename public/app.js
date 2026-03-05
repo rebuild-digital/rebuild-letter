@@ -153,42 +153,19 @@
     document.getElementById('confirm-name').textContent = sig.name;
     document.getElementById('confirm-email').textContent = email;
 
-    // Template state management
-    let currentTemplate = 1; // Default template 1
+    // Set up share image preview and download
     const signatureId = sig.id;
+    const shareImageUrl = `${API_BASE}/share-image?id=${signatureId}`;
 
-    function updatePreviewAndDownload(templateNumber) {
-      currentTemplate = templateNumber;
+    // Update preview image
+    const previewImg = document.getElementById('share-preview');
+    previewImg.src = shareImageUrl;
 
-      // Update preview image
-      const previewImg = document.getElementById('share-preview');
-      previewImg.src = `${API_BASE}/share-image?id=${signatureId}&template=${templateNumber}`;
-
-      // Update download button href
-      const downloadBtn = document.getElementById('download-share-image');
-      downloadBtn.href = `${API_BASE}/share-image?id=${signatureId}&template=${templateNumber}`;
-
-      // Update active state on swatches
-      document.querySelectorAll('.template-swatch').forEach(btn => {
-        btn.classList.toggle('active', parseInt(btn.dataset.template) === templateNumber);
-      });
-    }
-
-    // Initialize template selector event handlers
-    const templateSwatches = document.querySelectorAll('.template-swatch');
-    templateSwatches.forEach(swatch => {
-      swatch.addEventListener('click', () => {
-        updatePreviewAndDownload(parseInt(swatch.dataset.template));
-      });
-    });
-
-    // Set download link filename
+    // Set download button
     const downloadBtn = document.getElementById('download-share-image');
+    downloadBtn.href = shareImageUrl;
     const safeName = sig.name.replace(/[^a-z0-9]/gi, '-').toLowerCase();
     downloadBtn.download = `rebuild-letter-${safeName}.png`;
-
-    // Set initial preview and active state
-    updatePreviewAndDownload(currentTemplate);
 
     // Copy share URL button
     const copyBtn = document.getElementById('copy-share-url');

@@ -9,47 +9,30 @@ const fs = require('fs');
 const { Resvg } = require('@resvg/resvg-js');
 
 const TEMPLATES_DIR = path.join(process.cwd(), 'public', 'templates');
+const TEMPLATE_PATH = path.join(TEMPLATES_DIR, 'share-template.png');
 
 /**
- * Get template file path for given template number
- * @param {number} templateNumber - Template number 1-4
- * @returns {string} Path to template file
- */
-function getTemplatePath(templateNumber) {
-  const validTemplate = [1, 2, 3, 4].includes(templateNumber) ? templateNumber : 1;
-  return path.join(TEMPLATES_DIR, `share-template-${validTemplate}.png`);
-}
-
-/**
- * Generate shareable PNG image (1200x630) with signature
+ * Generate shareable PNG image (1200x900, 4:3 ratio) with signature
  * @param {string} signatureBlobUrl - Vercel Blob URL to signature image
- * @param {number} templateNumber - Template number 1-4 (default: 1)
  * @returns {Buffer} PNG image buffer
  */
-async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
+async function generateShareImage(signatureBlobUrl) {
   try {
-    // Load selected template
-    const templatePath = getTemplatePath(templateNumber);
+    // Load template
     let template;
 
-    if (fs.existsSync(templatePath)) {
-      template = sharp(templatePath);
+    if (fs.existsSync(TEMPLATE_PATH)) {
+      template = sharp(TEMPLATE_PATH);
     } else {
-      // Fallback to template-1 if selected template doesn't exist
-      const fallbackPath = path.join(TEMPLATES_DIR, 'share-template-1.png');
-      if (fs.existsSync(fallbackPath)) {
-        template = sharp(fallbackPath);
-      } else {
-        // Ultimate fallback: create a simple blue template
-        template = sharp({
-          create: {
-            width: 1200,
-            height: 630,
-            channels: 4,
-            background: { r: 107, g: 161, b: 204, alpha: 1 } // #6BA1CC
-          }
-        }).png();
-      }
+      // Fallback: create a simple template
+      template = sharp({
+        create: {
+          width: 1200,
+          height: 900,
+          channels: 4,
+          background: { r: 107, g: 161, b: 204, alpha: 1 } // #6BA1CC
+        }
+      }).png();
     }
 
     // Fetch signature from Blob storage
@@ -81,11 +64,11 @@ async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
       raw: { width: info.width, height: info.height, channels: 4 }
     }).metadata();
 
-    // Create processed signature - scale to nearly full template width, max 550px height
+    // Create processed signature - scale to nearly full template width, max 400px height for 4:3 template
     const resizedSig = await sharp(data, {
       raw: { width: info.width, height: info.height, channels: 4 }
     })
-      .resize(1180, 550, {  // 98% of 1200 = 1180px width, 550px max height
+      .resize(1100, 400, {  // ~92% of 1200 = 1100px width, 400px max height
         fit: 'inside',
         withoutEnlargement: false,  // Allow enlargement for small signatures
         background: { r: 0, g: 0, b: 0, alpha: 0 }
@@ -95,10 +78,11 @@ async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
 
     // Get dimensions for positioning
     const sigMetadata = await sharp(resizedSig).metadata();
-    const templateMeta = await sharp(templatePath).metadata();
+    const templateMeta = await sharp(TEMPLATE_PATH).metadata();
 
-    // Calculate center position with larger downward offset to position on the line
-    const verticalOffset = Math.floor(templateMeta.height * 0.18); // ~113px at 630 - positions signature on the line
+    // Calculate center position with offset to position signature on the line
+    // For 1200x900, position in lower third to align with signature line
+    const verticalOffset = Math.floor(templateMeta.height * 0.22); // ~198px at 900 - positions signature on the line
     const left = Math.floor((templateMeta.width - sigMetadata.width) / 2);
     const top = Math.floor((templateMeta.height - sigMetadata.height) / 2) + verticalOffset;
 
@@ -126,24 +110,24 @@ async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
  */
 async function generateTextSignature(name) {
   try {
-    // Load Allura font
-    const fontPath = path.join(__dirname, '../fonts/Allura-Regular.ttf');
+    // Load Knewave font
+    const fontPath = path.join(__dirname, '../fonts/Knewave-Regular.ttf');
     const fontBuffer = fs.readFileSync(fontPath);
     const fontBase64 = fontBuffer.toString('base64');
 
-    // Create SVG with embedded Allura font
+    // Create SVG with embedded Knewave font
     const svgText = `
       <svg width="800" height="200" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <style type="text/css">
             @font-face {
-              font-family: 'Allura';
+              font-family: 'Knewave';
               src: url('data:font/truetype;charset=utf-8;base64,${fontBase64}') format('truetype');
               font-weight: normal;
               font-style: normal;
             }
             .signature-text {
-              font-family: 'Allura', cursive;
+              font-family: 'Knewave', cursive;
               font-size: 72px;
               font-weight: 400;
               fill: #1A3A5C;
