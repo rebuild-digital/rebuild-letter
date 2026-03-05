@@ -81,11 +81,11 @@ async function generateShareImage(signatureBlobUrl, templateNumber = 1) {
       raw: { width: info.width, height: info.height, channels: 4 }
     }).metadata();
 
-    // Create processed signature - scale to 80% of template width, max 350px height
+    // Create processed signature - scale to nearly full template width, max 550px height
     const resizedSig = await sharp(data, {
       raw: { width: info.width, height: info.height, channels: 4 }
     })
-      .resize(960, 350, {  // 80% of 1200 = 960px width
+      .resize(1180, 550, {  // 98% of 1200 = 1180px width, 550px max height
         fit: 'inside',
         withoutEnlargement: false,  // Allow enlargement for small signatures
         background: { r: 0, g: 0, b: 0, alpha: 0 }
