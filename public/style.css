@@ -79,6 +79,27 @@ body {
 }
 
 /* ---------------------------------------------------------
+   Rebuild.net header and footer styling fixes
+   --------------------------------------------------------- */
+#rebuild-header-placeholder,
+#rebuild-footer-placeholder {
+  width: 100%;
+  /* Ensure rebuild.net Tailwind classes work */
+}
+
+/* Header centering - the inner container should center */
+#rebuild-header-placeholder header .container {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Footer centering - footer element needs auto margins */
+#rebuild-footer-placeholder footer {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ---------------------------------------------------------
    Page wrapper
    --------------------------------------------------------- */
 .page-wrapper {
