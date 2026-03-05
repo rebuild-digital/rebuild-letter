@@ -105,15 +105,15 @@ body {
   }
 }
 
+/* Hide CTA button in header on all screen sizes */
+.site-header .cta-button {
+  display: none;
+}
+
 @media (max-width: 599px) {
   .site-header {
     flex-direction: row;
     justify-content: flex-start;
-  }
-
-  /* Hide CTA button in header on mobile */
-  .site-header .cta-button {
-    display: none;
   }
 }
 
@@ -200,28 +200,21 @@ body {
   letter-spacing: 0;
 }
 
-/* Mobile CTA button - hidden by default */
-.cta-button-mobile {
-  display: none;
+/* CTA button below title - shown on all screen sizes */
+.letter-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-bottom: 3rem;
 }
 
-@media (max-width: 599px) {
-  .letter-header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.5rem;
-    padding-bottom: 3rem;
-  }
+.letter-title {
+  margin-bottom: 0;
+}
 
-  .letter-title {
-    margin-bottom: 0;
-  }
-
-  /* Show mobile CTA button below title */
-  .cta-button-mobile {
-    display: inline-block;
-  }
+.cta-button-mobile {
+  display: inline-block;
 }
 
 /* Letter body — constrained width for readability */
