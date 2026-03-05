@@ -9,6 +9,43 @@
   const REBUILD_BASE_URL = 'https://www.rebuild.net';
 
   /**
+   * Initialize mobile menu functionality
+   */
+  function initMobileMenu() {
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const menuClose = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (!menuToggle || !menuClose || !mobileMenu) return;
+
+    // Open menu
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.remove('hidden');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling
+    });
+
+    // Close menu
+    menuClose.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = ''; // Restore scrolling
+    });
+
+    // Close on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+    });
+  }
+
+  /**
    * Fetch and inject header from rebuild.net
    */
   async function loadHeader() {
@@ -29,6 +66,9 @@
             link.href = 'https://www.rebuild.net/styles/main.css';
             document.head.appendChild(link);
           }
+
+          // Initialize mobile menu after header is loaded
+          initMobileMenu();
         }
       } else {
         console.warn('Failed to load rebuild.net header:', response.status);
