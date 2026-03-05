@@ -6,7 +6,7 @@
 (async function () {
   'use strict';
 
-  const REBUILD_BASE_URL = 'https://rebuild.net';
+  const REBUILD_BASE_URL = 'https://www.rebuild.net';
 
   /**
    * Fetch and inject header from rebuild.net
