@@ -1066,6 +1066,126 @@ input[type="email"]:focus {
 }
 
 /* ---------------------------------------------------------
+   Rebuild.net Header & Footer Styles
+   --------------------------------------------------------- */
+
+/* Rebuild Header */
+.rebuild-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.rebuild-header img {
+  height: 2rem;
+  width: auto;
+}
+
+.rebuild-nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2rem;
+}
+
+.rebuild-nav li {
+  margin: 0;
+}
+
+.rebuild-nav a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: color var(--transition);
+}
+
+.rebuild-nav a:hover {
+  color: var(--accent-hover);
+}
+
+/* Mobile nav */
+@media (max-width: 768px) {
+  .rebuild-header {
+    padding: 1rem 1.5rem;
+  }
+
+  .rebuild-nav {
+    display: none; /* Hide navigation on mobile - could be enhanced with mobile menu */
+  }
+}
+
+/* Rebuild Footer */
+.rebuild-footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem 2rem;
+  margin-top: 4rem;
+}
+
+.rebuild-footer img {
+  height: 2rem;
+  width: auto;
+  margin-bottom: 1rem;
+}
+
+.rebuild-footer > p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  max-width: 40ch;
+}
+
+.rebuild-footer-nav ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  list-style: none;
+  margin: 0 0 2rem 0;
+  padding: 0;
+  gap: 1rem 2rem;
+}
+
+.rebuild-footer-nav li {
+  margin: 0;
+}
+
+.rebuild-footer-nav a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 400;
+  transition: color var(--transition);
+}
+
+.rebuild-footer-nav a:hover {
+  color: var(--accent-hover);
+}
+
+.rebuild-footer-copyright {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+@media (max-width: 599px) {
+  .rebuild-footer {
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .rebuild-footer-nav ul {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+/* ---------------------------------------------------------
    Reduced motion
    --------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
