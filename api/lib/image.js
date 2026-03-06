@@ -203,9 +203,9 @@ async function generateDateOverlay(signingDate) {
 
     // Create SVG with date text (simple sans-serif, no custom font needed)
     const svgText = `
-      <svg width="400" height="80" xmlns="http://www.w3.org/2000/svg">
+      <svg width="400" height="60" xmlns="http://www.w3.org/2000/svg">
         <text x="0" y="50%" dominant-baseline="middle" text-anchor="start"
-              font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#000000">
+              font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#22223E">
           ${escapeXml(formattedDate)}
         </text>
       </svg>
