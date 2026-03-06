@@ -112,7 +112,7 @@ async function generateShareImage(signatureBlobUrl, signingDate) {
     // Add date overlay if it was generated successfully
     if (dateBuffer) {
       const dateMetadata = await sharp(dateBuffer).metadata();
-      const dateTop = Math.floor(templateMeta.height * 0.82);
+      const dateTop = Math.floor(templateMeta.height * 0.06); // Top-left positioning - 6% from top edge
       const dateLeft = Math.floor(templateMeta.width * 0.06); // Same as signature - 6% from left edge
       console.log('Date overlay dimensions:', dateMetadata.width, 'x', dateMetadata.height);
       console.log('Adding date overlay at top:', dateTop, 'left:', dateLeft);
