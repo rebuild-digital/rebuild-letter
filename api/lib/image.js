@@ -84,7 +84,7 @@ async function generateShareImage(signatureBlobUrl, signingDate) {
     // Position signature above the line, left-aligned
     // For 1200x900, move signature down to hover just above the line (0.15 = ~135px down from center)
     const verticalOffset = Math.floor(templateMeta.height * 0.15); // ~135px at 900 - positions signature above the line
-    const left = Math.floor(templateMeta.width * 0.08); // Start at 8% from left edge (~96px at 1200px width)
+    const left = Math.floor(templateMeta.width * 0.06); // Start at 6% from left edge (~72px at 1200px width)
     const top = Math.floor((templateMeta.height - sigMetadata.height) / 2) + verticalOffset;
 
     // Generate date text overlay
@@ -203,9 +203,9 @@ async function generateDateOverlay(signingDate) {
 
     // Create SVG with date text (simple sans-serif, no custom font needed)
     const svgText = `
-      <svg width="400" height="60" xmlns="http://www.w3.org/2000/svg">
+      <svg width="400" height="80" xmlns="http://www.w3.org/2000/svg">
         <text x="0" y="50%" dominant-baseline="middle" text-anchor="start"
-              font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#1A3A5C">
+              font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#000000">
           ${escapeXml(formattedDate)}
         </text>
       </svg>
