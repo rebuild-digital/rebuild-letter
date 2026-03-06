@@ -210,29 +210,22 @@ async function generateDateOverlay(signingDate) {
 
     console.log('Formatted date:', formattedDate);
 
-    // Create SVG with date text (simple sans-serif, no custom font needed)
-    // Using explicit background to ensure SVG renders properly
-    const svgText = `
-      <svg width="400" height="60" xmlns="http://www.w3.org/2000/svg">
-        <text x="5" y="30" dominant-baseline="middle" text-anchor="start"
-              font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#22223E" opacity="1">
-          ${escapeXml(formattedDate)}
-        </text>
+    // Create SVG with date text using Sharp's text rendering instead
+    // This ensures the text is actually visible
+    const textSvg = Buffer.from(`
+      <svg width="200" height="40">
+        <text x="0" y="28" font-family="Arial, sans-serif" font-size="18" fill="#22223E">${escapeXml(formattedDate)}</text>
       </svg>
-    `;
+    `);
 
-    console.log('SVG text created, length:', svgText.length);
+    console.log('SVG text created for date:', formattedDate);
 
-    // Use resvg-js to render SVG to PNG
-    const resvg = new Resvg(svgText, {
-      font: {
-        loadSystemFonts: true, // Use system fonts for simple date rendering
-      },
-    });
+    // Convert SVG to PNG using Sharp directly
+    const buffer = await sharp(textSvg)
+      .resize(200, 40)
+      .png()
+      .toBuffer();
 
-    console.log('Resvg instance created, rendering...');
-    const pngData = resvg.render();
-    const buffer = pngData.asPng();
     console.log('PNG rendered successfully, buffer size:', buffer.length);
 
     // Debug: log the actual dimensions of the rendered PNG
