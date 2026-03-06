@@ -112,7 +112,7 @@ async function generateShareImage(signatureBlobUrl, signingDate) {
     // Add date overlay if it was generated successfully
     if (dateBuffer) {
       const dateMetadata = await sharp(dateBuffer).metadata();
-      const dateTop = Math.floor(templateMeta.height * 0.10); // Top-left positioning - 10% from top edge
+      const dateTop = Math.floor(templateMeta.height * 0.12); // Top-left positioning - 12% from top edge
       const dateLeft = Math.floor(templateMeta.width * 0.06); // Same as signature - 6% from left edge
       console.log('Date overlay dimensions:', dateMetadata.width, 'x', dateMetadata.height);
       console.log('Adding date overlay at top:', dateTop, 'left:', dateLeft);
@@ -210,23 +210,40 @@ async function generateDateOverlay(signingDate) {
 
     console.log('Formatted date:', formattedDate);
 
-    // TEMPORARY DEBUG: Create a simple solid colored rectangle to test compositing
-    // If this shows up, then the issue is with text rendering, not compositing
-    const testBuffer = await sharp({
-      create: {
-        width: 200,
-        height: 40,
-        channels: 4,
-        background: { r: 34, g: 34, b: 62, alpha: 1 } // Solid #22223E rectangle
-      }
-    }).png().toBuffer();
+    // Create SVG with explicit font fallback chain and proper sizing
+    const svgText = `
+      <svg width="200" height="40" xmlns="http://www.w3.org/2000/svg">
+        <style>
+          .date-text {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+            fill: #22223E;
+          }
+        </style>
+        <text x="0" y="28" class="date-text">${escapeXml(formattedDate)}</text>
+      </svg>
+    `;
 
-    console.log('DEBUG: Created solid color test rectangle, buffer size:', testBuffer.length);
+    console.log('SVG created for date:', formattedDate);
 
-    const metadata = await sharp(testBuffer).metadata();
-    console.log('DEBUG: Test rectangle metadata:', metadata);
+    // Use resvg-js with system fonts enabled
+    const resvg = new Resvg(svgText, {
+      font: {
+        loadSystemFonts: true,
+        defaultFontFamily: 'Arial',
+      },
+    });
 
-    return testBuffer;
+    const pngData = resvg.render();
+    const buffer = pngData.asPng();
+
+    console.log('PNG rendered successfully, buffer size:', buffer.length);
+
+    const metadata = await sharp(buffer).metadata();
+    console.log('Date overlay metadata:', metadata);
+
+    return buffer;
   } catch (err) {
     console.error('Date overlay generation error:', err);
     console.error('Error stack:', err.stack);
