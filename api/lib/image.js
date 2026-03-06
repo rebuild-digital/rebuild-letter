@@ -112,7 +112,7 @@ async function generateShareImage(signatureBlobUrl, signingDate) {
     // Add date overlay if it was generated successfully
     if (dateBuffer) {
       const dateMetadata = await sharp(dateBuffer).metadata();
-      const dateTop = Math.floor(templateMeta.height * 0.06); // Top-left positioning - 6% from top edge
+      const dateTop = Math.floor(templateMeta.height * 0.10); // Top-left positioning - 10% from top edge
       const dateLeft = Math.floor(templateMeta.width * 0.06); // Same as signature - 6% from left edge
       console.log('Date overlay dimensions:', dateMetadata.width, 'x', dateMetadata.height);
       console.log('Adding date overlay at top:', dateTop, 'left:', dateLeft);
@@ -210,32 +210,23 @@ async function generateDateOverlay(signingDate) {
 
     console.log('Formatted date:', formattedDate);
 
-    // Use resvg-js (same as signature text) which has proven to work
-    const svgText = `
-      <svg width="200" height="40" xmlns="http://www.w3.org/2000/svg">
-        <text x="0" y="28" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#22223E">${escapeXml(formattedDate)}</text>
-      </svg>
-    `;
+    // TEMPORARY DEBUG: Create a simple solid colored rectangle to test compositing
+    // If this shows up, then the issue is with text rendering, not compositing
+    const testBuffer = await sharp({
+      create: {
+        width: 200,
+        height: 40,
+        channels: 4,
+        background: { r: 34, g: 34, b: 62, alpha: 1 } // Solid #22223E rectangle
+      }
+    }).png().toBuffer();
 
-    console.log('SVG created for date:', formattedDate);
+    console.log('DEBUG: Created solid color test rectangle, buffer size:', testBuffer.length);
 
-    // Use resvg-js to render SVG to PNG (same library that works for signatures)
-    const resvg = new Resvg(svgText, {
-      font: {
-        loadSystemFonts: true,
-      },
-    });
+    const metadata = await sharp(testBuffer).metadata();
+    console.log('DEBUG: Test rectangle metadata:', metadata);
 
-    const pngData = resvg.render();
-    const buffer = pngData.asPng();
-
-    console.log('PNG rendered successfully, buffer size:', buffer.length);
-
-    // Debug: log the actual dimensions of the rendered PNG
-    const metadata = await sharp(buffer).metadata();
-    console.log('Date overlay metadata:', metadata);
-
-    return buffer;
+    return testBuffer;
   } catch (err) {
     console.error('Date overlay generation error:', err);
     console.error('Error stack:', err.stack);
