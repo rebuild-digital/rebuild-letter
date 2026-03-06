@@ -88,22 +88,36 @@ async function generateShareImage(signatureBlobUrl, signingDate) {
     const top = Math.floor((templateMeta.height - sigMetadata.height) / 2) + verticalOffset;
 
     // Generate date text overlay
-    const dateBuffer = await generateDateOverlay(signingDate);
+    let dateBuffer;
+    try {
+      dateBuffer = await generateDateOverlay(signingDate);
+      console.log('Date buffer generated successfully, size:', dateBuffer.length);
+    } catch (dateErr) {
+      console.error('Failed to generate date overlay:', dateErr);
+      // Continue without date overlay if it fails
+      dateBuffer = null;
+    }
 
     // Composite signature and date onto template
+    const compositeInputs = [
+      {
+        input: resizedSig,
+        top,
+        left
+      }
+    ];
+
+    // Add date overlay if it was generated successfully
+    if (dateBuffer) {
+      compositeInputs.push({
+        input: dateBuffer,
+        top: Math.floor(templateMeta.height * 0.82), // Position date near bottom (82% down)
+        left: Math.floor(templateMeta.width * 0.1) // Left-aligned at 10% from left edge
+      });
+    }
+
     const output = await template
-      .composite([
-        {
-          input: resizedSig,
-          top,
-          left
-        },
-        {
-          input: dateBuffer,
-          top: Math.floor(templateMeta.height * 0.82), // Position date near bottom (82% down)
-          left: Math.floor(templateMeta.width * 0.1) // Left-aligned at 10% from left edge
-        }
-      ])
+      .composite(compositeInputs)
       .png({ quality: 90 })
       .toBuffer();
 
@@ -174,10 +188,12 @@ async function generateTextSignature(name) {
  */
 async function generateDateOverlay(signingDate) {
   try {
-    console.log('generateDateOverlay called with:', signingDate);
+    console.log('generateDateOverlay called with:', signingDate, 'type:', typeof signingDate);
 
     // Format date as "DD.MM.YYYY"
     const date = new Date(signingDate);
+    console.log('Date object created:', date, 'valid:', !isNaN(date.getTime()));
+
     const day = String(date.getDate()).padStart(2, '0');
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const year = date.getFullYear();
@@ -195,6 +211,8 @@ async function generateDateOverlay(signingDate) {
       </svg>
     `;
 
+    console.log('SVG text created, length:', svgText.length);
+
     // Use resvg-js to render SVG to PNG
     const resvg = new Resvg(svgText, {
       font: {
@@ -202,11 +220,16 @@ async function generateDateOverlay(signingDate) {
       },
     });
 
+    console.log('Resvg instance created, rendering...');
     const pngData = resvg.render();
-    return pngData.asPng();
+    const buffer = pngData.asPng();
+    console.log('PNG rendered successfully, buffer size:', buffer.length);
+
+    return buffer;
   } catch (err) {
     console.error('Date overlay generation error:', err);
-    throw new Error('Failed to generate date overlay');
+    console.error('Error stack:', err.stack);
+    throw new Error('Failed to generate date overlay: ' + err.message);
   }
 }
 
