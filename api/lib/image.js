@@ -210,21 +210,29 @@ async function generateDateOverlay(signingDate) {
 
     console.log('Formatted date:', formattedDate);
 
-    // Create SVG with date text using Sharp's text rendering instead
-    // This ensures the text is actually visible
-    const textSvg = Buffer.from(`
-      <svg width="200" height="40">
-        <text x="0" y="28" font-family="Arial, sans-serif" font-size="18" fill="#22223E">${escapeXml(formattedDate)}</text>
-      </svg>
-    `);
+    // Create a simple transparent canvas and composite text using Sharp's text() method
+    const width = 200;
+    const height = 40;
 
-    console.log('SVG text created for date:', formattedDate);
-
-    // Convert SVG to PNG using Sharp directly
-    const buffer = await sharp(textSvg)
-      .resize(200, 40)
-      .png()
-      .toBuffer();
+    const buffer = await sharp({
+      create: {
+        width,
+        height,
+        channels: 4,
+        background: { r: 0, g: 0, b: 0, alpha: 0 }
+      }
+    })
+    .composite([{
+      input: Buffer.from(`
+        <svg width="${width}" height="${height}">
+          <text x="0" y="28" font-family="sans-serif" font-size="18" fill="rgb(34,34,62)">${escapeXml(formattedDate)}</text>
+        </svg>
+      `),
+      top: 0,
+      left: 0
+    }])
+    .png()
+    .toBuffer();
 
     console.log('PNG rendered successfully, buffer size:', buffer.length);
 
