@@ -109,10 +109,14 @@ async function generateShareImage(signatureBlobUrl, signingDate) {
 
     // Add date overlay if it was generated successfully
     if (dateBuffer) {
+      const dateTop = Math.floor(templateMeta.height * 0.82);
+      const dateLeft = Math.floor(templateMeta.width * 0.06); // Same as signature - 6% from left edge
+      console.log('Adding date overlay at top:', dateTop, 'left:', dateLeft);
       compositeInputs.push({
         input: dateBuffer,
-        top: Math.floor(templateMeta.height * 0.82), // Position date near bottom (82% down)
-        left: Math.floor(templateMeta.width * 0.1) // Left-aligned at 10% from left edge
+        top: dateTop,
+        left: dateLeft,
+        blend: 'over' // Explicitly set blend mode to ensure it's on top
       });
     }
 
