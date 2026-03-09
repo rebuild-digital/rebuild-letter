@@ -210,35 +210,44 @@ async function generateDateOverlay(signingDate) {
 
     console.log('Formatted date:', formattedDate);
 
-    // Create SVG with explicit font fallback chain and proper sizing
+    // Use embedded font file (same approach as signature text)
+    const fontPath = path.join(__dirname, '../fonts/Roboto-Regular.ttf');
+
+    if (!fs.existsSync(fontPath)) {
+      throw new Error(`Font file not found: ${fontPath}`);
+    }
+
+    // Create SVG with Roboto font
     const svgText = `
       <svg width="200" height="40" xmlns="http://www.w3.org/2000/svg">
-        <style>
-          .date-text {
-            font-family: 'Helvetica', 'Arial', sans-serif;
-            font-size: 18px;
-            font-weight: 400;
-            fill: #22223E;
-          }
-        </style>
+        <defs>
+          <style>
+            .date-text {
+              font-family: 'Roboto', sans-serif;
+              font-size: 18px;
+              font-weight: 400;
+              fill: #22223E;
+            }
+          </style>
+        </defs>
         <text x="0" y="28" class="date-text">${escapeXml(formattedDate)}</text>
       </svg>
     `;
 
     console.log('SVG created for date:', formattedDate);
 
-    // Use resvg-js with system fonts enabled
+    // Use resvg-js with embedded font file (same as signature rendering)
     const resvg = new Resvg(svgText, {
       font: {
-        loadSystemFonts: true,
-        defaultFontFamily: 'Arial',
+        loadSystemFonts: false, // Don't rely on system fonts
+        fontFiles: [fontPath],   // Use embedded Roboto font
       },
     });
 
     const pngData = resvg.render();
     const buffer = pngData.asPng();
 
-    console.log('PNG rendered successfully, buffer size:', buffer.length);
+    console.log('PNG rendered successfully with embedded font, buffer size:', buffer.length);
 
     const metadata = await sharp(buffer).metadata();
     console.log('Date overlay metadata:', metadata);
