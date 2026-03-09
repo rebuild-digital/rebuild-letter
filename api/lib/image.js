@@ -149,6 +149,18 @@ async function generateTextSignature(name) {
     const fontBuffer = fs.readFileSync(fontPath);
     const fontBase64 = fontBuffer.toString('base64');
 
+    // Dynamic font sizing based on name length
+    const nameLength = name.length;
+    let fontSize = 72; // Default size
+
+    if (nameLength > 32) {
+      fontSize = 48; // Extra long names
+    } else if (nameLength > 24) {
+      fontSize = 56; // Long names
+    }
+
+    console.log(`Signature for "${name}" (${nameLength} chars): using font-size ${fontSize}px`);
+
     // Create SVG with embedded Knewave font
     const svgText = `
       <svg width="800" height="200" xmlns="http://www.w3.org/2000/svg">
@@ -162,7 +174,7 @@ async function generateTextSignature(name) {
             }
             .signature-text {
               font-family: 'Knewave', cursive;
-              font-size: 72px;
+              font-size: ${fontSize}px;
               font-weight: 400;
               fill: #1A3A5C;
             }
