@@ -51,6 +51,15 @@
   --font-mono: "ABC Social Mono", ui-monospace, "Courier New", monospace;
 
   --transition: 200ms ease;
+
+  /* Rebuild.net header compatibility variables */
+  --color-dark: #22223e;
+  --color-light: #e8e8e8;
+  --color-muted: #9c9cb4;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
 }
 
 /* ---------------------------------------------------------
@@ -91,8 +100,8 @@ body {
 #rebuild-header-placeholder header .container {
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 2rem !important;
-  padding-right: 2rem !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
 }
 
 /* Footer centering - footer element needs auto margins */
@@ -103,8 +112,8 @@ body {
 
 /* Footer inner container padding */
 #rebuild-footer-placeholder footer > div {
-  padding-left: 2rem !important;
-  padding-right: 2rem !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
 }
 
 /* Mobile adjustments */
