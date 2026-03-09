@@ -101,6 +101,10 @@ body {
 @media (min-width: 768px) {
   #rebuild-header-placeholder header {
     padding-top: 24px !important;
+  }
+
+  /* Apply bottom padding to the inner div with border to push border down */
+  #rebuild-header-placeholder header .container > div {
     padding-bottom: 24px !important;
   }
 }
