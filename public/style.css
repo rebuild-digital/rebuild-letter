@@ -96,6 +96,25 @@ body {
   /* Ensure rebuild.net Tailwind classes work */
 }
 
+/* Ensure rebuild.net Tailwind utilities apply correctly */
+#rebuild-header-placeholder .px-sm {
+  padding-left: var(--spacing-sm) !important;
+  padding-right: var(--spacing-sm) !important;
+}
+
+#rebuild-header-placeholder .pl-0 {
+  padding-left: 0 !important;
+}
+
+#rebuild-header-placeholder .last\:pl-0:last-child {
+  padding-left: 0 !important;
+}
+
+#rebuild-header-placeholder .py-xs {
+  padding-top: var(--spacing-xs) !important;
+  padding-bottom: var(--spacing-xs) !important;
+}
+
 /* Header centering - the inner container should center */
 #rebuild-header-placeholder header .container {
   margin-left: auto !important;
