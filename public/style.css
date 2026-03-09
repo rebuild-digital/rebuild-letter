@@ -96,6 +96,14 @@ body {
   /* Ensure rebuild.net Tailwind classes work */
 }
 
+/* Add padding to header on desktop to match rebuild.net */
+@media (min-width: 768px) {
+  #rebuild-header-placeholder header {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+}
+
 /* Ensure rebuild.net Tailwind utilities apply correctly */
 #rebuild-header-placeholder .px-sm {
   padding-left: var(--spacing-sm) !important;
