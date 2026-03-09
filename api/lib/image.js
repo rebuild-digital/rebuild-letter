@@ -113,7 +113,7 @@ async function generateShareImage(signatureBlobUrl, signingDate) {
     if (dateBuffer) {
       const dateMetadata = await sharp(dateBuffer).metadata();
       const dateTop = Math.floor(templateMeta.height * 0.12); // Top-left positioning - 12% from top edge
-      const dateLeft = Math.floor(templateMeta.width * 0.06); // Same as signature - 6% from left edge
+      const dateLeft = Math.floor(templateMeta.width * 0.07); // 7% from left edge (1% right of signature)
       console.log('Date overlay dimensions:', dateMetadata.width, 'x', dateMetadata.height);
       console.log('Adding date overlay at top:', dateTop, 'left:', dateLeft);
       console.log('Template bounds check - within width:', (dateLeft + dateMetadata.width) <= templateMeta.width, 'within height:', (dateTop + dateMetadata.height) <= templateMeta.height);
@@ -199,14 +199,28 @@ async function generateDateOverlay(signingDate) {
   try {
     console.log('generateDateOverlay called with:', signingDate, 'type:', typeof signingDate);
 
-    // Format date as "DD.MM.YYYY"
+    // Format date as "9th March, 2026"
     const date = new Date(signingDate);
     console.log('Date object created:', date, 'valid:', !isNaN(date.getTime()));
 
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = date.getDate();
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                        'July', 'August', 'September', 'October', 'November', 'December'];
+    const monthName = monthNames[date.getMonth()];
     const year = date.getFullYear();
-    const formattedDate = `${day}.${month}.${year}`;
+
+    // Add ordinal suffix (st, nd, rd, th)
+    const getOrdinalSuffix = (day) => {
+      if (day > 3 && day < 21) return 'th';
+      switch (day % 10) {
+        case 1: return 'st';
+        case 2: return 'nd';
+        case 3: return 'rd';
+        default: return 'th';
+      }
+    };
+
+    const formattedDate = `${day}${getOrdinalSuffix(day)} ${monthName}, ${year}`;
 
     console.log('Formatted date:', formattedDate);
 
@@ -219,7 +233,7 @@ async function generateDateOverlay(signingDate) {
 
     // Create SVG with Roboto font
     const svgText = `
-      <svg width="200" height="40" xmlns="http://www.w3.org/2000/svg">
+      <svg width="300" height="40" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <style>
             .date-text {
