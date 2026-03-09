@@ -154,9 +154,9 @@ async function generateTextSignature(name) {
     let fontSize = 72; // Default size
 
     if (nameLength > 32) {
-      fontSize = 48; // Extra long names
+      fontSize = 40; // Extra long names
     } else if (nameLength > 24) {
-      fontSize = 56; // Long names
+      fontSize = 48; // Long names
     }
 
     console.log(`Signature for "${name}" (${nameLength} chars): using font-size ${fontSize}px`);
