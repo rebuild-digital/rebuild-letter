@@ -60,6 +60,7 @@
   --spacing-sm: 1rem;
   --spacing-md: 1.5rem;
   --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
 }
 
 /* ---------------------------------------------------------
@@ -141,6 +142,66 @@ body {
 #rebuild-footer-placeholder footer > div {
   padding-left: 1.5rem !important;
   padding-right: 1.5rem !important;
+}
+
+/* Footer Tailwind utility classes */
+#rebuild-footer-placeholder .px-md {
+  padding-left: var(--spacing-md) !important;
+  padding-right: var(--spacing-md) !important;
+}
+
+#rebuild-footer-placeholder .pb-md {
+  padding-bottom: var(--spacing-md) !important;
+}
+
+#rebuild-footer-placeholder .pt-md {
+  padding-top: var(--spacing-md) !important;
+}
+
+#rebuild-footer-placeholder .px-sm {
+  padding-left: var(--spacing-sm) !important;
+  padding-right: var(--spacing-sm) !important;
+}
+
+#rebuild-footer-placeholder .py-xs {
+  padding-top: var(--spacing-xs) !important;
+  padding-bottom: var(--spacing-xs) !important;
+}
+
+#rebuild-footer-placeholder .p-xs {
+  padding: var(--spacing-xs) !important;
+}
+
+#rebuild-footer-placeholder .mt-lg {
+  margin-top: var(--spacing-lg) !important;
+}
+
+#rebuild-footer-placeholder .mb-xs {
+  margin-bottom: var(--spacing-xs) !important;
+}
+
+#rebuild-footer-placeholder .mb-md {
+  margin-bottom: var(--spacing-md) !important;
+}
+
+#rebuild-footer-placeholder .mt-xl {
+  margin-top: var(--spacing-xl) !important;
+}
+
+#rebuild-footer-placeholder .gap-xs {
+  gap: var(--spacing-xs) !important;
+}
+
+#rebuild-footer-placeholder .gap-sm {
+  gap: var(--spacing-sm) !important;
+}
+
+#rebuild-footer-placeholder .gap-md {
+  gap: var(--spacing-md) !important;
+}
+
+#rebuild-footer-placeholder .gap-xl {
+  gap: var(--spacing-xl) !important;
 }
 
 /* Mobile adjustments */
