@@ -154,7 +154,13 @@ body {
 .page-wrapper {
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: 0 1.25rem 4rem;
+  padding: 6rem 1.25rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .page-wrapper {
+    padding-top: 8rem;
+  }
 }
 
 /* ---------------------------------------------------------
