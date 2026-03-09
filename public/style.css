@@ -277,6 +277,9 @@ body {
   align-items: flex-start;
   gap: 1.5rem;
   padding-bottom: 3rem;
+  max-width: var(--letter-max);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .letter-title {
@@ -290,6 +293,8 @@ body {
 /* Letter body — constrained width for readability */
 .letter-body {
   max-width: var(--letter-max);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Section headings */
