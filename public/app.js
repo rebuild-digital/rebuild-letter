@@ -266,7 +266,10 @@
   const wallLoading = document.getElementById('wall-loading');
 
   let wallOffset = 0;
-  const WALL_LIMIT = 20;
+  // Desktop: load all signatures at once (500 covers current + growth)
+  // Mobile: paginate with 20 at a time for performance and data savings
+  const isMobile = window.innerWidth < 768;
+  const WALL_LIMIT = isMobile ? 20 : 500;
   let totalCount = 0;
 
   function resetWall() {
