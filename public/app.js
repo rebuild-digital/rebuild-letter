@@ -266,7 +266,10 @@
   const wallLoading = document.getElementById('wall-loading');
 
   let wallOffset = 0;
-  const WALL_LIMIT = 20;
+  // Desktop: load 100 signatures at a time (~6 requests for all 517)
+  // Mobile: load 20 at a time for performance and data savings
+  const isMobile = window.innerWidth < 768;
+  const WALL_LIMIT = isMobile ? 20 : 100;
   let totalCount = 0;
 
   function resetWall() {
@@ -342,8 +345,18 @@
       wallOffset = offset + sigs.length;
 
       // Show "load more" if there are more signatures
-      if (sigs.length === WALL_LIMIT) {
-        loadMoreBtn.hidden = false;
+      const hasMore = sigs.length === WALL_LIMIT;
+
+      if (hasMore) {
+        // Desktop: auto-load all signatures without showing "load more" button
+        // Mobile: show "load more" button for user control
+        if (!isMobile) {
+          loadMoreBtn.hidden = true;
+          // Automatically load next batch on desktop
+          loadSignatures(wallOffset);
+        } else {
+          loadMoreBtn.hidden = false;
+        }
       } else {
         loadMoreBtn.hidden = true;
       }

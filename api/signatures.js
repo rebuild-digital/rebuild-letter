@@ -9,7 +9,7 @@ const {
 } = require('./lib/db');
 
 module.exports = async function handler(req, res) {
-  const limit = Math.min(parseInt(req.query.limit || '20', 10), 50);
+  const limit = Math.min(parseInt(req.query.limit || '20', 10), 100);
   const offset = Math.max(parseInt(req.query.offset || '0', 10), 0);
 
   try {
