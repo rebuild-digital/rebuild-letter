@@ -10,11 +10,11 @@ const JWT_SECRET = process.env.JWT_SECRET;
 const SITE_URL = process.env.SITE_URL || "https://letter.rebuild.net";
 
 /**
- * Generate JWT verification token (expires in 48h)
+ * Generate JWT verification token (expires in 7 days)
  */
 function generateVerificationToken(signatureId, email) {
   return jwt.sign({ signatureId, email, type: "verify" }, JWT_SECRET, {
-    expiresIn: "48h",
+    expiresIn: "7d",
   });
 }
 
@@ -104,7 +104,7 @@ async function sendVerificationEmail(name, email, token) {
     <a href="${verifyUrl}" class="link-text">${verifyUrl}</a></p>
 
     <div class="footer">
-      <p><strong>This link expires in 48 hours.</strong></p>
+      <p><strong>This link expires in 7 days.</strong></p>
       <p>If you didn't sign the rebuild letter, you can safely ignore this email.</p>
       <p><strong>Need to remove your signature?</strong><br>
       To request deletion of your data and signature, simply reply to this email with your request and we'll process it promptly.</p>
@@ -215,6 +215,67 @@ async function sendDeletionEmail(name, email, deleteToken) {
 }
 
 /**
+ * Send verification reminder email (for unverified signatures after 24h)
+ */
+async function sendVerificationReminder(name, email, verificationToken) {
+  const SITE_URL = process.env.SITE_URL || "https://letter.rebuild.net";
+  const verifyUrl = `${SITE_URL}/api/verify?token=${verificationToken}`;
+
+  try {
+    const result = await resend.emails.send({
+      from: "The Rebuild Letter <mail@rebuild.net>",
+      to: email,
+      subject: "Reminder: Verify your signature on the rebuild letter",
+      html: `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; color: #22223e; background: #e8e8e8; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 40px auto; background: #ffffff; padding: 40px; border-radius: 4px; }
+    h1 { font-size: 24px; margin: 0 0 24px 0; color: #22223e; font-weight: 700; }
+    p { margin: 0 0 16px 0; color: #22223e; }
+    .button { display: inline-block; padding: 14px 32px; background: #22223e; color: #ffffff !important; text-decoration: none; border-radius: 2px; font-weight: 600; margin: 24px 0; }
+    .footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid #d0d0d8; font-size: 14px; color: #5a5a78; }
+    .footer a { color: #22223e; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hi ${escapeHtml(name)},</h1>
+
+    <p>This is a friendly reminder to verify your signature on the rebuild letter.</p>
+
+    <p>We noticed you signed the letter but haven't verified your email yet. Your signature won't appear publicly until you click the verification link below.</p>
+
+    <a href="${verifyUrl}" class="button">Verify Your Signature</a>
+
+    <p>Or copy and paste this link into your browser:<br>
+    ${verifyUrl}</p>
+
+    <div class="footer">
+      <p><strong>This link expires in 7 days.</strong></p>
+      <p>If you didn't sign the rebuild letter, you can safely ignore this email.</p>
+      <p><strong>Need to remove your signature?</strong><br>
+      Visit <a href="${SITE_URL}">letter.rebuild.net</a> and use the deletion form at the bottom of the page.</p>
+    </div>
+  </div>
+</body>
+</html>
+      `,
+    });
+
+    console.log("Verification reminder sent:", result.id);
+    return result;
+  } catch (err) {
+    console.error("Reminder email error:", err);
+    throw new Error("Failed to send verification reminder");
+  }
+}
+
+/**
  * Generate deletion confirmation token (expires in 24h)
  */
 function generateDeletionToken(email) {
@@ -239,6 +300,7 @@ module.exports = {
   generateVerificationToken,
   verifyToken,
   sendVerificationEmail,
+  sendVerificationReminder,
   sendDeletionEmail,
   generateDeletionToken,
 };

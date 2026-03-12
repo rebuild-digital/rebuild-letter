@@ -11,10 +11,10 @@ const sql = neon(process.env.DATABASE_URL);
 /**
  * Insert a new signature (unverified)
  */
-async function insertSignature({ id, name, email, blobUrl, verificationToken }) {
+async function insertSignature({ id, name, email, country, blobUrl, verificationToken }) {
   const result = await sql`
-    INSERT INTO signatures (id, name, email, signature_blob_url, verification_token, verified_at, consented)
-    VALUES (${id}, ${name}, ${email}, ${blobUrl}, ${verificationToken}, NULL, TRUE)
+    INSERT INTO signatures (id, name, email, country, signature_blob_url, verification_token, verified_at, consented)
+    VALUES (${id}, ${name}, ${email}, ${country}, ${blobUrl}, ${verificationToken}, NULL, TRUE)
     RETURNING id, name, email, created_at
   `;
   return result[0];

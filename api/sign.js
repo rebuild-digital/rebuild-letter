@@ -90,10 +90,10 @@ module.exports = async function handler(req, res) {
     return res.status(429).json({ error: 'Too many requests. Please wait a moment.' });
   }
 
-  const { name, email, consent } = req.body;
+  const { name, email, country, consent } = req.body;
 
   // Validation - all fields required
-  if (!name || !email || !consent) {
+  if (!name || !email || !country || !consent) {
     return res.status(400).json({ error: 'All fields are required' });
   }
 
@@ -102,12 +102,17 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Please enter a valid email address' });
   }
 
-  // Sanitize name and email
+  // Sanitize name, email, and country
   const cleanName = name.trim().slice(0, 120);
   const cleanEmail = email.trim().toLowerCase().slice(0, 254);
+  const cleanCountry = country.trim().slice(0, 100);
 
   if (!cleanName) {
     return res.status(400).json({ error: 'Please enter your name' });
+  }
+
+  if (!cleanCountry) {
+    return res.status(400).json({ error: 'Please select your country' });
   }
 
   // Validate name format
@@ -146,6 +151,7 @@ module.exports = async function handler(req, res) {
       id,
       name: cleanName,
       email: cleanEmail,
+      country: cleanCountry,
       blobUrl: url,
       verificationToken
     });
