@@ -77,15 +77,35 @@ async function getSignatureById(id) {
 
 /**
  * Verify signature by token
+ * Idempotent - returns success even if already verified (handles email client prefetching)
  */
 async function verifySignature(token) {
+  // Check if signature exists with this token
+  const existing = await sql`
+    SELECT id, name, email, verified_at
+    FROM signatures
+    WHERE verification_token = ${token}
+    LIMIT 1
+  `;
+
+  if (!existing[0]) {
+    return null; // Token doesn't exist
+  }
+
+  // If already verified, return success anyway (handles prefetch)
+  if (existing[0].verified_at) {
+    return existing[0];
+  }
+
+  // Not yet verified - mark as verified
   const result = await sql`
     UPDATE signatures
     SET verified_at = NOW()
     WHERE verification_token = ${token} AND verified_at IS NULL
     RETURNING id, name, email
   `;
-  return result[0] || null;
+
+  return result[0] || existing[0];
 }
 
 /**
