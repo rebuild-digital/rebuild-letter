@@ -10,11 +10,11 @@ const JWT_SECRET = process.env.JWT_SECRET;
 const SITE_URL = process.env.SITE_URL || "https://letter.rebuild.net";
 
 /**
- * Generate JWT verification token (expires in 48h)
+ * Generate JWT verification token (expires in 7 days)
  */
 function generateVerificationToken(signatureId, email) {
   return jwt.sign({ signatureId, email, type: "verify" }, JWT_SECRET, {
-    expiresIn: "48h",
+    expiresIn: "7d",
   });
 }
 
@@ -104,7 +104,7 @@ async function sendVerificationEmail(name, email, token) {
     <a href="${verifyUrl}" class="link-text">${verifyUrl}</a></p>
 
     <div class="footer">
-      <p><strong>This link expires in 48 hours.</strong></p>
+      <p><strong>This link expires in 7 days.</strong></p>
       <p>If you didn't sign the rebuild letter, you can safely ignore this email.</p>
       <p><strong>Need to remove your signature?</strong><br>
       To request deletion of your data and signature, simply reply to this email with your request and we'll process it promptly.</p>
