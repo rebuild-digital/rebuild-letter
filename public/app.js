@@ -214,49 +214,7 @@
   }
 
   // -------------------------------------------------------
-  // 5. Verification banner (check URL params on load)
-  // -------------------------------------------------------
-  const urlParams = new URLSearchParams(window.location.search);
-
-  // Email verification status
-  const verified = urlParams.get('verified');
-  if (verified === 'success') {
-    showBanner('✓ Your signature has been verified and is now public!', 'success');
-    // Refresh wall to show new signature
-    resetWall();
-    loadSignatures(0);
-  } else if (verified === 'expired' || verified === 'invalid') {
-    showBanner('This verification link is invalid or expired.', 'error');
-  } else if (verified === 'error') {
-    showBanner('An error occurred during verification. Please try again.', 'error');
-  }
-
-  // Deletion status
-  const deleted = urlParams.get('deleted');
-  if (deleted === 'success') {
-    showBanner('✓ Your data has been successfully deleted.', 'success');
-    resetWall();
-    loadSignatures(0);
-  } else if (deleted === 'invalid' || deleted === 'notfound') {
-    showBanner('This deletion link is invalid or expired.', 'error');
-  } else if (deleted === 'error') {
-    showBanner('An error occurred during deletion. Please try again.', 'error');
-  }
-
-  function showBanner(message, type) {
-    const banner = document.getElementById('banner');
-    banner.textContent = message;
-    banner.className = `banner banner-${type}`;
-    banner.hidden = false;
-
-    // Auto-hide after 8 seconds
-    setTimeout(() => {
-      banner.hidden = true;
-    }, 8000);
-  }
-
-  // -------------------------------------------------------
-  // 6. Signatures wall
+  // 5. Signatures wall
   // -------------------------------------------------------
   const sigCountEl = document.getElementById('sig-count');
   const sigLabelEl = document.getElementById('sig-label');
@@ -366,5 +324,47 @@
 
   // Load on page init
   loadSignatures(0);
+
+  // -------------------------------------------------------
+  // 6. Verification banner (check URL params on load)
+  // -------------------------------------------------------
+  const urlParams = new URLSearchParams(window.location.search);
+
+  // Email verification status
+  const verified = urlParams.get('verified');
+  if (verified === 'success') {
+    showBanner('✓ Your signature has been verified and is now public!', 'success');
+    // Refresh wall to show new signature
+    resetWall();
+    loadSignatures(0);
+  } else if (verified === 'expired' || verified === 'invalid') {
+    showBanner('This verification link is invalid or expired.', 'error');
+  } else if (verified === 'error') {
+    showBanner('An error occurred during verification. Please try again.', 'error');
+  }
+
+  // Deletion status
+  const deleted = urlParams.get('deleted');
+  if (deleted === 'success') {
+    showBanner('✓ Your data has been successfully deleted.', 'success');
+    resetWall();
+    loadSignatures(0);
+  } else if (deleted === 'invalid' || deleted === 'notfound') {
+    showBanner('This deletion link is invalid or expired.', 'error');
+  } else if (deleted === 'error') {
+    showBanner('An error occurred during deletion. Please try again.', 'error');
+  }
+
+  function showBanner(message, type) {
+    const banner = document.getElementById('banner');
+    banner.textContent = message;
+    banner.className = `banner banner-${type}`;
+    banner.hidden = false;
+
+    // Auto-hide after 8 seconds
+    setTimeout(() => {
+      banner.hidden = true;
+    }, 8000);
+  }
 
 })();
