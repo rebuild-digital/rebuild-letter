@@ -3,6 +3,8 @@
  * Usage: node scripts/run-migration.js migrations/add-display-order.sql
  */
 
+try { require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') }); } catch {}
+
 const { neon } = require('@neondatabase/serverless');
 const fs = require('fs');
 const path = require('path');

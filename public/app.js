@@ -18,6 +18,44 @@
   const SITE_URL = 'https://letter.rebuild.net';
   const API_BASE = '/api';
 
+  const NAME_FUNCTION_WORDS = new Set([
+    'the', 'a', 'an', 'is', 'are', 'was', 'were', 'am',
+    'i', 'we', 'you', 'they', 'he', 'she', 'it',
+    'my', 'your', 'our', 'this', 'that',
+    'for', 'and', 'but', 'or', 'not',
+    'do', 'does', 'did', 'have', 'has', 'will', 'can',
+    'should', 'must', 'would', 'could',
+    'please', 'stop', 'help', 'need', 'want',
+    'let', 'make', 'take', 'give',
+  ]);
+
+  function validateName(name) {
+    if (name.length < 2) {
+      return 'The name you\'ve entered must be at least 2 characters.';
+    }
+    if (name.length > 60) {
+      return 'The name you\'re using must be 60 characters or fewer. Your first name on its own works too.';
+    }
+    if (!/^[\p{L}\s'.-]+$/u.test(name)) {
+      return 'The name you\'ve entered can only contain letters, spaces, hyphens, apostrophes, and dots.';
+    }
+    if (/(.)\1{3,}/.test(name)) {
+      return 'The name you\'ve entered doesn\'t look quite right. Try using just your first or last name.';
+    }
+    const words = name.split(/\s+/);
+    if (words.length > 8) {
+      return 'The name you\'ve entered has too many words. Your first name on its own works too.';
+    }
+    if (words.some(function (w) { return w.length > 20; })) {
+      return 'The name you\'ve entered doesn\'t look quite right. Try using just your first or last name.';
+    }
+    var count = words.filter(function (w) { return NAME_FUNCTION_WORDS.has(w.toLowerCase()); }).length;
+    if (count >= 2) {
+      return 'It looks like you\'ve entered a message rather than a name. Your first name on its own works too.';
+    }
+    return null;
+  }
+
   // -------------------------------------------------------
   // 1. Deep-linkable anchors — copy link on icon click
   // -------------------------------------------------------
@@ -84,14 +122,9 @@
         return;
       }
 
-      // Validate name format (letters, spaces, hyphens, apostrophes, dots)
-      if (!/^[\p{L}\s'.-]+$/u.test(name)) {
-        showError('Please enter a valid name (letters, spaces, hyphens, apostrophes, and dots only).');
-        return;
-      }
-
-      if (name.length < 2) {
-        showError('Name must be at least 2 characters.');
+      const nameError = validateName(name);
+      if (nameError) {
+        showError(nameError);
         return;
       }
 

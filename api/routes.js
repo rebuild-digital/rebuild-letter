@@ -21,6 +21,7 @@ const {
   getPublicSignatures,
   deleteByEmail,
 } = require('./db');
+const { isValidName, getModerationStatus } = require('./lib/validate-name');
 
 const router = express.Router();
 
@@ -98,6 +99,13 @@ router.post('/sign', (req, res) => {
     return res.status(400).json({ error: 'Please enter a valid email address.' });
   }
 
+  if (cleanName) {
+    const nameCheck = isValidName(cleanName);
+    if (!nameCheck.valid) {
+      return res.status(400).json({ error: nameCheck.reason });
+    }
+  }
+
   // Handle signature image
   let hasDrawnSig = false;
   const id = generateId();
@@ -122,6 +130,8 @@ router.post('/sign', (req, res) => {
     }
   }
 
+  const moderation = cleanName ? getModerationStatus(cleanName) : null;
+
   try {
     const sig = insertSignature({
       id,
@@ -129,6 +139,7 @@ router.post('/sign', (req, res) => {
       organisation: cleanOrg,
       email: cleanEmail,
       hasDrawnSig,
+      moderationStatus: moderation ? moderation.status : 'auto_approved',
     });
 
     return res.status(201).json({
