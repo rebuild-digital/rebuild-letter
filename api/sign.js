@@ -19,6 +19,7 @@ const {
 const {
   addSubscriber
 } = require('./lib/mailerlite');
+const { isValidName, getModerationStatus, MAX_LENGTH } = require('./lib/validate-name');
 
 // Rate limiting store (in-memory, resets on cold start)
 const rateLimitStore = new Map();
@@ -62,21 +63,6 @@ function isValidEmail(email) {
   return true;
 }
 
-function isValidName(name) {
-  // Allow letters (including accented), spaces, hyphens, apostrophes, dots
-  // Block numbers, special characters, emojis
-  const nameRegex = /^[\p{L}\s'.-]+$/u;
-
-  if (!nameRegex.test(name)) return false;
-
-  // Must be at least 2 characters
-  if (name.trim().length < 2) return false;
-
-  // No more than 3 consecutive same characters
-  if (/(.)\1{3,}/.test(name)) return false;
-
-  return true;
-}
 
 module.exports = async function handler(req, res) {
   // Only POST allowed
@@ -103,18 +89,16 @@ module.exports = async function handler(req, res) {
   }
 
   // Sanitize name and email
-  const cleanName = name.trim().slice(0, 120);
+  const cleanName = name.trim().slice(0, MAX_LENGTH);
   const cleanEmail = email.trim().toLowerCase().slice(0, 254);
 
   if (!cleanName) {
     return res.status(400).json({ error: 'Please enter your name' });
   }
 
-  // Validate name format
-  if (!isValidName(cleanName)) {
-    return res.status(400).json({
-      error: 'Please enter a valid name (letters, spaces, hyphens, apostrophes, and dots only)'
-    });
+  const nameCheck = isValidName(cleanName);
+  if (!nameCheck.valid) {
+    return res.status(400).json({ error: nameCheck.reason });
   }
 
   try {
@@ -141,13 +125,17 @@ module.exports = async function handler(req, res) {
     // Generate verification token
     const verificationToken = generateVerificationToken(id, cleanEmail);
 
+    // Compute moderation status based on suspicion scoring
+    const moderation = getModerationStatus(cleanName);
+
     // Insert into database (unverified)
     await insertSignature({
       id,
       name: cleanName,
       email: cleanEmail,
       blobUrl: url,
-      verificationToken
+      verificationToken,
+      moderationStatus: moderation.status,
     });
 
     // Send verification email

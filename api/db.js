@@ -33,6 +33,7 @@ db.exec(`
     name        TEXT,             -- NULL if signer chose to be anonymous
     organisation TEXT,
     has_drawn_sig INTEGER DEFAULT 0,
+    moderation_status TEXT DEFAULT NULL,
     created_at  TEXT DEFAULT (datetime('now')),
     consented   INTEGER DEFAULT 1
   );
@@ -62,12 +63,12 @@ db.exec(`
  * @param {string|null} opts.email
  * @param {boolean} opts.hasDrawnSig  — only stored if name is present
  */
-function insertSignature({ id, name, organisation, email, hasDrawnSig }) {
+function insertSignature({ id, name, organisation, email, hasDrawnSig, moderationStatus }) {
   const storeDrawnSig = hasDrawnSig && !!name;
 
   const insert = db.prepare(`
-    INSERT INTO signatures (id, name, organisation, has_drawn_sig)
-    VALUES (?, ?, ?, ?)
+    INSERT INTO signatures (id, name, organisation, has_drawn_sig, moderation_status)
+    VALUES (?, ?, ?, ?, ?)
   `);
 
   const insertEmail = db.prepare(`
@@ -75,7 +76,7 @@ function insertSignature({ id, name, organisation, email, hasDrawnSig }) {
   `);
 
   const run = db.transaction(() => {
-    insert.run(id, name || null, organisation || null, storeDrawnSig ? 1 : 0);
+    insert.run(id, name || null, organisation || null, storeDrawnSig ? 1 : 0, moderationStatus || null);
     if (email) {
       insertEmail.run(id, email.toLowerCase().trim());
     }
@@ -115,6 +116,7 @@ function getPublicSignatures(limit = 20, offset = 0) {
     SELECT id, name, organisation, has_drawn_sig, created_at
     FROM signatures
     WHERE name IS NOT NULL AND name != ''
+      AND (moderation_status IN ('auto_approved', 'approved') OR moderation_status IS NULL)
     ORDER BY created_at DESC
     LIMIT ? OFFSET ?
   `).all(limit, offset);
@@ -127,6 +129,7 @@ function getNamedCount() {
   const row = db.prepare(`
     SELECT COUNT(*) AS count FROM signatures
     WHERE name IS NOT NULL AND name != ''
+      AND (moderation_status IN ('auto_approved', 'approved') OR moderation_status IS NULL)
   `).get();
   return row.count;
 }

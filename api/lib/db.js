@@ -11,10 +11,10 @@ const sql = neon(process.env.DATABASE_URL);
 /**
  * Insert a new signature (unverified)
  */
-async function insertSignature({ id, name, email, blobUrl, verificationToken }) {
+async function insertSignature({ id, name, email, blobUrl, verificationToken, moderationStatus }) {
   const result = await sql`
-    INSERT INTO signatures (id, name, email, signature_blob_url, verification_token, verified_at, consented)
-    VALUES (${id}, ${name}, ${email}, ${blobUrl}, ${verificationToken}, NULL, TRUE)
+    INSERT INTO signatures (id, name, email, signature_blob_url, verification_token, verified_at, consented, moderation_status)
+    VALUES (${id}, ${name}, ${email}, ${blobUrl}, ${verificationToken}, NULL, TRUE, ${moderationStatus || 'auto_approved'})
     RETURNING id, name, email, created_at
   `;
   return result[0];
@@ -43,6 +43,7 @@ async function getVerifiedSignatures(limit = 20, offset = 0) {
       created_at
     FROM signatures
     WHERE verified_at IS NOT NULL
+      AND (moderation_status IN ('auto_approved', 'approved') OR moderation_status IS NULL)
     ORDER BY
       CASE WHEN display_order IS NOT NULL THEN 0 ELSE 1 END,
       display_order ASC NULLS LAST,
@@ -57,7 +58,9 @@ async function getVerifiedSignatures(limit = 20, offset = 0) {
  */
 async function getVerifiedCount() {
   const result = await sql`
-    SELECT COUNT(*) as count FROM signatures WHERE verified_at IS NOT NULL
+    SELECT COUNT(*) as count FROM signatures
+    WHERE verified_at IS NOT NULL
+      AND (moderation_status IN ('auto_approved', 'approved') OR moderation_status IS NULL)
   `;
   return parseInt(result[0].count, 10);
 }
@@ -147,6 +150,25 @@ async function deleteByEmail(email) {
   return result;
 }
 
+async function getPendingSignatures() {
+  return await sql`
+    SELECT id, name, email, moderation_status, created_at, verified_at
+    FROM signatures
+    WHERE moderation_status = 'pending_review'
+    ORDER BY created_at DESC
+  `;
+}
+
+async function updateModerationStatus(id, status) {
+  const result = await sql`
+    UPDATE signatures
+    SET moderation_status = ${status}
+    WHERE id = ${id}
+    RETURNING id, name, moderation_status
+  `;
+  return result[0] || null;
+}
+
 module.exports = {
   insertSignature,
   emailExists,
@@ -156,5 +178,7 @@ module.exports = {
   verifySignature,
   getSignatureByEmail,
   updateVerificationToken,
-  deleteByEmail
+  deleteByEmail,
+  getPendingSignatures,
+  updateModerationStatus,
 };
