@@ -366,9 +366,8 @@ body {
   display: inline-block;
 }
 
-/* Letter body — constrained width for readability */
+/* Letter body */
 .letter-body {
-  max-width: var(--letter-max);
 }
 
 /* Section headings */
@@ -411,13 +410,25 @@ body {
 /* Paragraph text */
 .letter-body p {
   font-family: var(--font-mono);
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--text-primary);
-  margin-bottom: 1.25em;
+  margin-bottom: 1.75em;
 }
 .letter-body p:last-child {
   margin-bottom: 0;
+}
+
+@media (min-width: 600px) {
+  .letter-body p {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .letter-body p {
+    font-size: 1.375rem;
+  }
 }
 
 /* Strong/bold text in letter */
