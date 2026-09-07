@@ -89,136 +89,87 @@ body {
 }
 
 /* ---------------------------------------------------------
-   Rebuild.net header and footer styling fixes
+   Rebuild.net header
+
+   rebuild.net's main.css uses Tailwind v4 @layer utilities.
+   Our un-layered * reset (padding/margin: 0) wins over every
+   layered Tailwind utility, so mx-auto, px-sm, py-xs etc. all
+   stop working. We restore them explicitly here, and force the
+   dark header style (rebuild.net's default is white — there is
+   no built-in dark state, so we set it ourselves).
    --------------------------------------------------------- */
-#rebuild-header-placeholder,
-#rebuild-footer-placeholder {
-  width: 100%;
-  /* Ensure rebuild.net Tailwind classes work */
+
+/* Match closed header top padding to open mobile menu (pt-md/@layer not applying) */
+body > header {
+  padding-top: var(--spacing-lg) !important;
 }
 
-/* Add padding to header on desktop to match rebuild.net */
-@media (min-width: 768px) {
-  #rebuild-header-placeholder header {
-    padding-top: 24px !important;
-  }
-
-  /* Apply bottom padding to the inner div with border to push border down */
-  #rebuild-header-placeholder header .container > div {
-    padding-bottom: 24px !important;
-  }
+/* Center + constrain container to letter site width */
+body > header .container {
+  max-width: var(--page-max) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--spacing-md) !important;
 }
 
-/* Ensure rebuild.net Tailwind utilities apply correctly */
-#rebuild-header-placeholder .px-sm {
-  padding-left: var(--spacing-sm) !important;
-  padding-right: var(--spacing-sm) !important;
-}
-
-#rebuild-header-placeholder .pl-0 {
-  padding-left: 0 !important;
-}
-
-#rebuild-header-placeholder .last\:pl-0:last-child {
-  padding-left: 0 !important;
-}
-
-#rebuild-header-placeholder .py-xs {
-  padding-top: var(--spacing-xs) !important;
-  padding-bottom: var(--spacing-xs) !important;
-}
-
-/* Header centering - the inner container should center */
-#rebuild-header-placeholder header .container {
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 1.5rem !important;
-  padding-right: 1.5rem !important;
-}
-
-/* Footer centering - footer element needs auto margins */
-#rebuild-footer-placeholder footer {
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
-/* Footer inner container padding */
-#rebuild-footer-placeholder footer > div {
-  padding-left: 1.5rem !important;
-  padding-right: 1.5rem !important;
-}
-
-/* Footer Tailwind utility classes */
-#rebuild-footer-placeholder .px-md {
-  padding-left: var(--spacing-md) !important;
-  padding-right: var(--spacing-md) !important;
-}
-
-#rebuild-footer-placeholder .pb-md {
+/* Restore padding-bottom on the inner flex row (pb-md) */
+body > header .container > div {
   padding-bottom: var(--spacing-md) !important;
 }
 
-#rebuild-footer-placeholder .pt-md {
-  padding-top: var(--spacing-md) !important;
+/* Mobile menu — used at all breakpoints on the letter site */
+#mobile-menu .container {
+  max-width: var(--page-max) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--spacing-md) !important;
+  padding-top: var(--spacing-lg) !important;
+  padding-bottom: var(--spacing-lg) !important;
 }
 
-#rebuild-footer-placeholder .px-sm {
-  padding-left: var(--spacing-sm) !important;
-  padding-right: var(--spacing-sm) !important;
+#mobile-menu .container > div:first-child {
+  padding-bottom: var(--spacing-md) !important;
+  margin-bottom: var(--spacing-lg) !important;
 }
 
-#rebuild-footer-placeholder .py-xs {
-  padding-top: var(--spacing-xs) !important;
-  padding-bottom: var(--spacing-xs) !important;
-}
-
-#rebuild-footer-placeholder .p-xs {
-  padding: var(--spacing-xs) !important;
-}
-
-#rebuild-footer-placeholder .mt-lg {
-  margin-top: var(--spacing-lg) !important;
-}
-
-#rebuild-footer-placeholder .mb-xs {
-  margin-bottom: var(--spacing-xs) !important;
-}
-
-#rebuild-footer-placeholder .mb-md {
-  margin-bottom: var(--spacing-md) !important;
-}
-
-#rebuild-footer-placeholder .mt-xl {
+#mobile-menu nav:first-of-type {
   margin-top: var(--spacing-xl) !important;
 }
 
-#rebuild-footer-placeholder .gap-xs {
-  gap: var(--spacing-xs) !important;
-}
-
-#rebuild-footer-placeholder .gap-sm {
-  gap: var(--spacing-sm) !important;
-}
-
-#rebuild-footer-placeholder .gap-md {
+#mobile-menu nav:first-of-type ul {
   gap: var(--spacing-md) !important;
 }
 
-#rebuild-footer-placeholder .gap-xl {
-  gap: var(--spacing-xl) !important;
+#mobile-menu nav:first-of-type a {
+  font-size: 2.25rem !important;
 }
 
-/* Mobile adjustments */
-@media (max-width: 767px) {
-  #rebuild-header-placeholder header .container {
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
-  }
+#mobile-menu nav:last-of-type {
+  margin-top: var(--spacing-xl) !important;
+  padding-top: var(--spacing-lg) !important;
+  padding-bottom: var(--spacing-lg) !important;
+}
 
-  #rebuild-footer-placeholder footer > div {
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
-  }
+#mobile-menu nav:last-of-type ul {
+  gap: var(--spacing-lg) !important;
+}
+
+#mobile-menu nav:last-of-type a {
+  font-size: 1.25rem !important;
+}
+
+/* ---------------------------------------------------------
+   Rebuild.net footer
+
+   Same @layer issue — restore mx-auto and padding.
+   --------------------------------------------------------- */
+body > footer {
+  max-width: var(--page-max) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--spacing-md) !important;
+  padding-bottom: var(--spacing-md) !important;
+}
+
+body > footer > div {
+  padding-top: var(--spacing-md) !important;
 }
 
 /* ---------------------------------------------------------
@@ -232,7 +183,7 @@ body {
 
 @media (min-width: 768px) {
   .page-wrapper {
-    padding-top: 8rem;
+    padding-top: 12rem;
   }
 }
 
@@ -321,6 +272,7 @@ body {
   max-width: 100%;
   margin-bottom: 0;
   padding: 2.5rem 0;
+  padding-top: 6rem;
 }
 
 @media (min-width: 600px) {
@@ -355,7 +307,7 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
-  padding-bottom: 3rem;
+  padding-bottom: 6rem;
 }
 
 .letter-title {
@@ -548,6 +500,15 @@ input[type="email"]:focus {
 }
 
 /* Inline button (privacy toggle) */
+/* Privacy policy inline link in consent text */
+.privacy-link {
+  color: inherit;
+  text-decoration: none;
+}
+.privacy-link:hover {
+  text-decoration: underline;
+}
+
 .inline-button {
   background: none;
   border: none;
@@ -826,12 +787,13 @@ input[type="email"]:focus {
 
 @media (min-width: 600px) {
   .signatures-wall {
-    padding: 3rem 3rem 1rem;
+    padding: 3rem 0 1rem;
   }
 }
 
 .wall-header {
-  margin-bottom: 1.75rem;
+  margin-bottom: 3rem;
+  text-align: center;
 }
 
 .wall-title {
@@ -839,42 +801,45 @@ input[type="email"]:focus {
   font-size: 1.5rem;
   color: var(--text-primary);
   font-weight: 400;
+  text-align: center;
 }
 
 .signatures-list {
   list-style: none;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0;
+  gap: 1.5rem;
 }
 
 @media (min-width: 500px) {
   .signatures-list {
     grid-template-columns: 1fr 1fr;
+    gap: 2rem;
   }
 }
 
 @media (min-width: 800px) {
   .signatures-list {
     grid-template-columns: 1fr 1fr 1fr;
+    gap: 4rem;
   }
 }
 
 .signature-item {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--border-light);
+  padding: 0;
   display: flex;
   flex-direction: column;
   min-height: 2.5rem;
+  align-items: center;
+  text-align: center;
 }
 
 .sig-name {
-  font-size: 0.8125rem;
+  font-size: 1rem;
   font-weight: 400;
   color: var(--text-primary);
   line-height: 1.3;
   margin: 0;
-  margin-top: auto;
 }
 
 .sig-org {
@@ -974,7 +939,7 @@ input[type="email"]:focus {
   display: inline-block;
   padding: 0.125rem 0.375rem;
   background: #6BA1CC;
-  color: #22223E;
+  color: #f7f8f9;
   font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -983,10 +948,11 @@ input[type="email"]:focus {
   margin-bottom: 0.375rem;
 }
 
-/* Badge in signatures list (block display, left-aligned) */
+/* Badge in signatures list */
 .signature-item .co-creator-badge {
   display: block;
   width: fit-content;
+  margin-inline: auto;
 }
 
 /* ---------------------------------------------------------

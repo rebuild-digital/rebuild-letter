@@ -25,7 +25,7 @@
     <a href="#letter" class="skip-link">Skip to content</a>
 
     <!-- Rebuild.net Header -->
-    <header class="fixed z-50 w-full top-0 left-0 pt-md transparent">
+    <header class="fixed z-50 w-full top-0 left-0 pt-md">
       <div class="container max-w-[1400px] mx-auto px-md">
         <div class="h-16 flex justify-between items-center gap-lg md:gap-sm border-b-2 pb-md">
           <div class="flex gap-sm">
@@ -34,44 +34,16 @@
             </div>
           </div>
 
-          <nav aria-label="Main navigation" class="hidden lg:block">
-            <ul class="flex gap-md list-none md:flex-wrap md:justify-center md:gap-sm">
-              <li class="relative group">
-                <a href="https://www.rebuild.net/gatherings/" class="no-underline hover:underline px-sm last:pl-0 py-xs transition-fast" aria-haspopup="true" aria-expanded="false">
-                  Gatherings
-                </a>
-                <ul role="menu" class="desktop-submenu absolute top-full left-1/2 -translate-x-1/2 mt-1.5 bg-white border-2 border-dark py-sm px-md mx-auto min-w-40 list-none hidden group-hover:block focus-within:block z-50">
-                  <li role="none" class="py-xs text-center">
-                    <span class="block whitespace-nowrap cursor-default line-through text-dark/50">Rebuild 1</span>
-                  </li>
-                  <li role="none" class="py-xs text-center">
-                    <a href="https://www.rebuild.net/gatherings/rebuild-2/" role="menuitem" class="no-underline hover:underline block whitespace-nowrap">Rebuild 2</a>
-                  </li>
-                  <li role="none" class="py-xs text-center">
-                    <a href="https://www.rebuild.net/gatherings/rebuild-3/" role="menuitem" class="no-underline hover:underline block whitespace-nowrap">Rebuild 3</a>
-                  </li>
-                </ul>
-              </li>
-              <li class="relative"><a href="https://www.rebuild.net/directory/" class="no-underline hover:underline px-sm last:pl-0 py-xs transition-fast">Directory</a></li>
-              <li class="relative"><a href="https://www.rebuild.net/tools/" class="no-underline hover:underline px-sm last:pl-0 py-xs transition-fast">Tools</a></li>
-              <li class="relative"><a href="https://www.rebuild.net/data/" class="no-underline hover:underline px-sm last:pl-0 py-xs transition-fast">Data</a></li>
-              <li class="relative"><a href="https://www.rebuild.net/insights/" class="no-underline hover:underline px-sm last:pl-0 py-xs transition-fast">Insights</a></li>
-              <li class="relative"><a href="https://www.rebuild.net/people/" class="no-underline hover:underline px-sm last:pl-0 py-xs transition-fast">People</a></li>
-              <li class="relative"><a href="https://www.rebuild.net/about/" class="no-underline hover:underline px-sm last:pl-0 py-xs transition-fast">About</a></li>
-              <li class="relative"><a href="https://www.rebuild.net/get-in-touch/" class="no-underline hover:underline px-sm last:pl-0 py-xs transition-fast">Get in touch</a></li>
-            </ul>
-          </nav>
-
-          <button id="mobile-menu-toggle" class="lg:hidden text-dark flex items-center gap-xs text-lg font-normal bg-transparent border-none cursor-pointer p-0" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+          <button id="mobile-menu-toggle" class="text-dark flex items-center gap-xs text-lg font-normal bg-transparent border-none cursor-pointer p-0" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
             <span id="menu-text">Menu</span>
             <span id="menu-icon" class="text-2xl leading-none align-top pb-1" aria-hidden="true">+</span>
           </button>
         </div>
       </div>
 
-      <div id="mobile-menu" class="fixed inset-0 bg-white z-50 hidden lg:hidden" aria-hidden="true">
+      <div id="mobile-menu" class="fixed inset-0 bg-white z-50 hidden" aria-hidden="true">
         <div class="container max-w-[1400px] mx-auto px-md py-lg">
-          <div class="flex h-16 justify-between items-center border-b-2 border-dark pb-md mb-lg translate-y-[-8px]">
+          <div class="flex h-16 justify-between items-center border-b-2 border-dark pb-md mb-lg">
             <a href="https://www.rebuild.net/"><img class="h-6 w-auto" src="https://www.rebuild.net/assets/images/logo.svg" alt="Rebuild logo."></a>
             <button id="mobile-menu-close" class="text-dark flex items-center gap-xs text-lg font-normal bg-transparent border-none cursor-pointer p-0" aria-label="Close navigation menu">
               <span>Close</span>
@@ -218,10 +190,7 @@
               <div class="field-group consent-group">
                 <label class="checkbox-label">
                   <input type="checkbox" id="field-consent" name="consent" required>
-                  <span class="checkbox-text">By signing this letter I give Rebuild consent to store my name, email and signature, that my name and signature are visible as a signee for the rebuild letter and that I will be kept up to date with Rebuild.
-                    <br>
-                    <a href="https://www.rebuild.net/privacy/" target="_blank" rel="noopener">Privacy policy</a>
-                  </span>
+                  <span class="checkbox-text">By signing this letter I give Rebuild consent to store my name, email and signature, that my name and signature are visible as a signee for the rebuild letter and that I will be kept up to date with Rebuild. (<a href="https://www.rebuild.net/privacy/" target="_blank" rel="noopener" class="privacy-link">Privacy policy</a>)</span>
                 </label>
               </div>
 

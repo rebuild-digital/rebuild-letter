@@ -1,7 +1,6 @@
 {
   "version": 2,
   "buildCommand": "npm install",
-  "devCommand": "vercel dev",
   "installCommand": "npm install",
   "framework": null,
   "outputDirectory": "public",
