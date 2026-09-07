@@ -257,7 +257,7 @@
   const wallLoading = document.getElementById('wall-loading');
 
   let wallOffset = 0;
-  const WALL_LIMIT = 20;
+  const WALL_LIMIT = 50;
   let totalCount = 0;
 
   function resetWall() {

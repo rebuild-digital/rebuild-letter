@@ -25,7 +25,55 @@
     <a href="#letter" class="skip-link">Skip to content</a>
 
     <!-- Rebuild.net Header -->
-    <div id="rebuild-header-placeholder"></div>
+    <header class="fixed z-50 w-full top-0 left-0 pt-md">
+      <div class="container max-w-[1400px] mx-auto px-md">
+        <div class="h-16 flex justify-between items-center gap-lg md:gap-sm border-b-2 pb-md">
+          <div class="flex gap-sm">
+            <div class="w-auto self-center">
+              <a href="https://www.rebuild.net/"><img class="h-6 w-auto" src="https://www.rebuild.net/assets/images/logo.svg" alt="Rebuild logo." width="120" height="24"></a>
+            </div>
+          </div>
+
+          <button id="mobile-menu-toggle" class="text-dark flex items-center gap-xs text-lg font-normal bg-transparent border-none cursor-pointer p-0" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+            <span id="menu-text">Menu</span>
+            <span id="menu-icon" class="text-2xl leading-none align-top pb-1" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="fixed inset-0 bg-white z-50 hidden" aria-hidden="true">
+        <div class="container max-w-[1400px] mx-auto px-md py-lg">
+          <div class="flex h-16 justify-between items-center border-b-2 border-dark pb-md mb-lg">
+            <a href="https://www.rebuild.net/"><img class="h-6 w-auto" src="https://www.rebuild.net/assets/images/logo.svg" alt="Rebuild logo."></a>
+            <button id="mobile-menu-close" class="text-dark flex items-center gap-xs text-lg font-normal bg-transparent border-none cursor-pointer p-0" aria-label="Close navigation menu">
+              <span>Close</span>
+              <span class="text-2xl leading-none" aria-hidden="true">×</span>
+            </button>
+          </div>
+
+          <nav aria-label="Mobile navigation" class="mt-3xl">
+            <ul class="list-none flex flex-col gap-md">
+              <li><a href="https://www.rebuild.net/gatherings/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Gatherings</a></li>
+              <li><a href="https://www.rebuild.net/directory/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Directory</a></li>
+              <li><a href="https://www.rebuild.net/tools/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Tools</a></li>
+              <li><a href="https://www.rebuild.net/data/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Data</a></li>
+              <li><a href="https://www.rebuild.net/insights/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Insights</a></li>
+              <li><a href="https://www.rebuild.net/people/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">People</a></li>
+              <li><a href="https://www.rebuild.net/about/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">About</a></li>
+              <li><a href="https://www.rebuild.net/get-in-touch/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Get in touch</a></li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Secondary navigation" class="mt-2xl pt-lg border-b-2 border-dark pb-lg">
+            <ul class="list-none flex gap-lg flex-wrap">
+              <li><a href="https://www.rebuild.net/open-positions/" class="text-dark text-xl no-underline transition-fast hover:text-blue focus:text-blue">Open positions</a></li>
+              <li><a href="https://www.rebuild.net/privacy/" class="text-dark text-xl no-underline transition-fast hover:text-blue focus:text-blue">Privacy</a></li>
+              <li><a href="https://www.rebuild.net/changelog/" class="text-dark text-xl no-underline transition-fast hover:text-blue focus:text-blue">Changelog</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
 
     <!-- Verification/Deletion Banner (hidden by default, shown via JS) -->
     <div id="banner" class="banner" hidden role="alert" aria-live="assertive"></div>
@@ -79,7 +127,7 @@
 
             <section id="outro" class="letter-section">
               <p>To the builders of the critical social platforms where we connect, forge friendships, share resources, knowledge and hope, you are building more than products. You are building for our culture. Our values. Our democracies. You are building for Europe, and our collective self-confidence. Change has never been more needed. But we know change is possible.</p>
-              <p>Now let’s build it.</p>
+              <p>Now let's build it.</p>
             </section>
 
           </div>
@@ -119,7 +167,7 @@
                 placeholder="your@email.com"
                 required
               >
-                <p class="field-hint gdpr-note">We’ll send you an email verify your identity. Your email is never displayed publicly. <button type="button" class="inline-button" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-details">Details</button>
+                <p class="field-hint gdpr-note">We'll send you an email verify your identity. Your email is never displayed publicly. <button type="button" class="inline-button" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-details">Details</button>
                 </p>
               </div>
 
@@ -142,10 +190,7 @@
               <div class="field-group consent-group">
                 <label class="checkbox-label">
                   <input type="checkbox" id="field-consent" name="consent" required>
-                  <span class="checkbox-text">By signing this letter I give Rebuild consent to store my name, email and signature, that my name and signature are visible as a signee for the rebuild letter and that I will be kept up to date with Rebuild.
-                    <br>
-                    <a href="https://www.rebuild.net/privacy/" target="_blank" rel="noopener">Privacy policy</a>
-                  </span>
+                  <span class="checkbox-text">By signing this letter I give Rebuild consent to store my name, email and signature, that my name and signature are visible as a signee for the rebuild letter and that I will be kept up to date with Rebuild. (<a href="https://www.rebuild.net/privacy/" target="_blank" rel="noopener" class="privacy-link">Privacy policy</a>)</span>
                 </label>
               </div>
 
@@ -225,10 +270,71 @@
     <!-- /.page-wrapper -->
 
     <!-- Rebuild.net Footer -->
-    <div id="rebuild-footer-placeholder"></div>
+    <footer class="max-w-[800px] md:max-w-full lg:max-w-[1400px] mx-auto px-md pb-md">
+      <div class="mx-auto pt-md">
+        <div class="flex flex-col lg:flex-row justify-between">
+          <div class="flex flex-col">
+            <div class="py-2 h-12">
+              <img class="h-6 w-auto" src="https://www.rebuild.net/assets/images/logo.svg" alt="Rebuild logo.">
+            </div>
+            <p class="text-sm">A sprint for European social platforms</p>
+          </div>
 
-    <script src="/includes.js"></script>
+          <nav class="flex text-sm flex-row gap-xl mt-xl lg:mt-0" aria-label="Footer Navigation">
+            <ul class="flex flex-col gap-sm md:gap-md list-none md:flex-wrap md:justify-top">
+              <li><a href="https://www.rebuild.net/gatherings/" class="text-dark hover:underline transition-fast hover:text-blue focus:text-blue">Gatherings</a></li>
+              <li><a href="https://www.rebuild.net/directory/" class="text-dark hover:underline transition-fast hover:text-blue focus:text-blue">Directory</a></li>
+              <li><a href="https://www.rebuild.net/tools/" class="text-dark hover:underline transition-fast hover:text-blue focus:text-blue">Tools</a></li>
+              <li><a href="https://www.rebuild.net/data/" class="text-dark hover:underline transition-fast hover:text-blue focus:text-blue">Data</a></li>
+              <li><a href="https://www.rebuild.net/insights/" class="text-dark hover:underline transition-fast hover:text-blue focus:text-blue">Insights</a></li>
+              <li><a href="https://www.rebuild.net/people/" class="text-dark hover:underline transition-fast hover:text-blue focus:text-blue">People</a></li>
+              <li><a href="https://www.rebuild.net/about/" class="text-dark hover:underline transition-fast hover:text-blue focus:text-blue">About</a></li>
+              <li><a href="https://www.rebuild.net/get-in-touch/" class="text-dark hover:underline transition-fast hover:text-blue focus:text-blue">Get in touch</a></li>
+            </ul>
+            <ul class="flex text-xs flex-col gap-sm list-none md:flex-wrap md:justify-top">
+              <li><span class="text-darker cursor-not-allowed" aria-disabled="true">Open positions</span></li>
+              <li><a href="https://www.rebuild.net/privacy/" class="hover:underline transition-fast hover:text-blue focus:text-blue">Privacy</a></li>
+              <li><a href="https://www.rebuild.net/changelog/" class="hover:underline transition-fast hover:text-blue focus:text-blue">Changelog</a></li>
+            </ul>
+          </nav>
+        </div>
+        <p class="text-dark text-xs mt-xl">
+          © <span id="footer-year">2026</span>
+          Rebuild All rights reserved.
+        </p>
+      </div>
+    </footer>
+
     <script src="/footer-newsletter.js"></script>
     <script src="/app.js"></script>
+    <script>
+      // Mobile menu
+      (function () {
+        const toggle = document.getElementById('mobile-menu-toggle');
+        const close = document.getElementById('mobile-menu-close');
+        const menu = document.getElementById('mobile-menu');
+        if (!toggle || !close || !menu) return;
+        toggle.addEventListener('click', () => {
+          menu.classList.remove('hidden');
+          menu.setAttribute('aria-hidden', 'false');
+          toggle.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        });
+        close.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          menu.setAttribute('aria-hidden', 'true');
+          toggle.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+            menu.classList.add('hidden');
+            menu.setAttribute('aria-hidden', 'true');
+            toggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
