@@ -1051,7 +1051,7 @@ input[type="email"]:focus {
 
 @media (min-width: 768px) {
   .explorer-grid {
-    gap: 4rem;
+    gap: 2rem;
   }
 }
 
