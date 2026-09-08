@@ -475,13 +475,13 @@ body > footer > div {
   color: var(--text-primary);
   border-radius: 0 0 var(--radius) var(--radius);
   max-width: var(--page-max);
-  margin: 0 auto 3rem;
-  padding: 2.5rem 0;
+  margin: 0 auto 4rem;
+  padding: 3.5rem 0;
 }
 
 @media (min-width: 600px) {
   .signing-area {
-    padding: 3rem;
+    padding: 4rem 3rem;
   }
 }
 
@@ -953,7 +953,7 @@ input[type="email"]:focus {
 
 .share-header {
   border-top: 1px solid var(--border);
-  padding: 2rem 0 2.5rem;
+  padding: 3rem 0 3rem;
 }
 
 .share-header-row {
