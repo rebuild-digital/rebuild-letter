@@ -43,8 +43,8 @@
         <div class="hero-visual hero-visual-left" aria-hidden="true">
           <canvas class="signal-field"
             data-signal-field
-            data-cols="13" data-rows="13"
-            data-seed="2025"></canvas>
+            data-rows="3" data-direction="ltr"
+            data-speed="0.15" data-seed="2025"></canvas>
         </div>
         <div class="hero-content">
           <h1 class="hero-headline">Social media has become critical infrastructure.</h1>
@@ -57,14 +57,14 @@
         <div class="hero-visual hero-visual-right" aria-hidden="true">
           <canvas class="signal-field"
             data-signal-field
-            data-cols="13" data-rows="13"
-            data-seed="7777"></canvas>
+            data-rows="3" data-direction="rtl"
+            data-speed="0.15" data-seed="7777"></canvas>
         </div>
         <div class="hero-visual-mobile" aria-hidden="true">
           <canvas class="signal-field"
             data-signal-field
-            data-cols="13" data-rows="7"
-            data-seed="2025"></canvas>
+            data-rows="3" data-direction="ltr"
+            data-speed="0.15" data-seed="2025"></canvas>
         </div>
       </div>
     </section>
@@ -77,7 +77,11 @@
       <!-- Letter -->
       <main>
         <article class="letter" id="letter">
-          <hr class="letter-rule">
+          <div class="letter-marker">
+            <span class="letter-marker-line"></span>
+            <span class="letter-marker-label">Letter start</span>
+            <span class="letter-marker-line"></span>
+          </div>
           <div class="letter-body">
 
             <section id="intro" class="letter-section">
@@ -122,6 +126,11 @@
 
           </div>
 
+          <div class="letter-marker">
+            <span class="letter-marker-line"></span>
+            <span class="letter-marker-label">Letter end</span>
+            <span class="letter-marker-line"></span>
+          </div>
         </article>
 
         <!-- Signature Form -->

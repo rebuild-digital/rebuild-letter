@@ -110,12 +110,13 @@ body {
   color: var(--text-primary);
   white-space: nowrap;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 0.5rem;
+  line-height: 1;
 }
 
 .nav-logo {
-  height: 1rem;
+  height: 1.125rem;
   width: auto;
   display: block;
 }
@@ -211,11 +212,11 @@ body {
 .hero-visual-mobile canvas {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
-.hero-visual-mobile canvas {
-  aspect-ratio: 13 / 7;
+.hero-visual-mobile {
+  height: 60px;
 }
 
 @media (min-width: 768px) {
@@ -243,12 +244,8 @@ body {
 
   .hero-visual {
     display: block;
-    align-self: stretch;
-  }
-
-  .hero-visual canvas {
-    width: 100%;
-    height: 100%;
+    align-self: center;
+    height: 80px;
   }
 
   .hero-visual-mobile {
@@ -339,10 +336,29 @@ body > footer > div {
   }
 }
 
-.letter-rule {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 0 0 3rem;
+.letter-marker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.letter-marker:last-child {
+  margin-bottom: 0;
+  margin-top: 3rem;
+}
+
+.letter-marker-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.letter-marker-label {
+  font-size: 0.6875rem;
+  color: var(--text-faint);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 /* Letter body */
@@ -435,7 +451,6 @@ body > footer > div {
 .signing-area {
   background: var(--bg-card);
   color: var(--text-primary);
-  border-top: 1px solid var(--border);
   border-radius: 0 0 var(--radius) var(--radius);
   padding: 2.5rem 0;
   margin-bottom: 3rem;

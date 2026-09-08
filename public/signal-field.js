@@ -1,11 +1,13 @@
 /**
  * signal-field.js
  * ------------------------------------------------------------------
- * Matrix-style dot field with a strict grid.
- * Dots are binary: either "off" (ambient muted) or "on" (signal).
- * No gradient tails — a signal stream lights dots fully on, then off.
+ * Horizontal streaming dot field. Dots are binary on/off.
+ * Streams spawn on random rows and travel across columns.
+ * Direction controlled via data-direction="ltr" or "rtl".
+ * Columns auto-calculated from container width if not specified.
  *
- * Adapted from rebuild.net/data with dark signal colour.
+ * Adapted from rebuild.net/data with dark signal colour
+ * and horizontal orientation.
  */
 (function () {
   'use strict';
@@ -20,12 +22,13 @@
 
     var container = canvas.parentElement || canvas;
 
-    var gridCols = parseInt(canvas.dataset.cols, 10) || 13;
-    var gridRows = parseInt(canvas.dataset.rows, 10) || 13;
+    var gridRows = parseInt(canvas.dataset.rows, 10) || 3;
+    var fixedCols = canvas.dataset.cols ? parseInt(canvas.dataset.cols, 10) : 0;
     var dotGap = parseFloat(canvas.dataset.dotGap) || 0.35;
     var speedMul = parseFloat(canvas.dataset.speed) || 1;
     var frequency = parseFloat(canvas.dataset.frequency) || 1;
     var seed = canvas.dataset.seed ? parseInt(canvas.dataset.seed, 10) : 2025;
+    var direction = canvas.dataset.direction || 'ltr';
 
     var prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -45,6 +48,7 @@
     }
 
     var width = 0, height = 0, dpr = 1;
+    var gridCols = fixedCols;
     var cellSize = 0, dotRadius = 0;
     var offsetX = 0, offsetY = 0;
 
@@ -63,32 +67,44 @@
       canvas.style.height = height + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      cellSize = Math.min(width / gridCols, height / gridRows);
+      if (fixedCols) {
+        cellSize = Math.min(width / gridCols, height / gridRows);
+      } else {
+        cellSize = height / gridRows;
+        gridCols = Math.max(1, Math.floor(width / cellSize));
+      }
       dotRadius = cellSize * (0.5 - dotGap / 2);
       offsetX = (width - cellSize * gridCols) / 2;
       offsetY = (height - cellSize * gridRows) / 2;
     }
 
     function spawnStream() {
-      var col = Math.floor(rand() * gridCols);
+      var row = Math.floor(rand() * gridRows);
       streams.push({
-        col: col,
-        head: -(2 + rand() * 4),
+        row: row,
+        head: direction === 'rtl'
+          ? gridCols + (2 + rand() * 4)
+          : -(2 + rand() * 4),
         speed: (2.5 + rand() * 3) * speedMul,
-        length: 2 + Math.floor(rand() * 5)
+        length: 1 + Math.floor(rand() * 3)
       });
     }
 
     function stepStreams(dt, now) {
-      var baseRate = (gridCols / 13) * frequency;
+      var baseRate = (gridRows / 6) * frequency;
       if (now - lastSpawn > 1000 / Math.max(baseRate, 0.05)) {
         spawnStream();
         lastSpawn = now;
       }
       for (var i = streams.length - 1; i >= 0; i--) {
         var s = streams[i];
-        s.head += s.speed * dt;
-        if (s.head - s.length > gridRows + 2) streams.splice(i, 1);
+        if (direction === 'rtl') {
+          s.head -= s.speed * dt;
+          if (s.head + s.length < -2) streams.splice(i, 1);
+        } else {
+          s.head += s.speed * dt;
+          if (s.head - s.length > gridCols + 2) streams.splice(i, 1);
+        }
       }
     }
 
@@ -99,9 +115,11 @@
       for (var si = 0; si < streams.length; si++) {
         var s = streams[si];
         for (var o = 0; o < s.length; o++) {
-          var row = Math.floor(s.head - o);
-          if (row < 0 || row >= gridRows) continue;
-          active[s.col + ',' + row] = true;
+          var col = direction === 'rtl'
+            ? Math.floor(s.head + o)
+            : Math.floor(s.head - o);
+          if (col < 0 || col >= gridCols) continue;
+          active[col + ',' + s.row] = true;
         }
       }
 
