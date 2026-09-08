@@ -897,8 +897,14 @@ input[type="email"]:focus {
   max-width: var(--page-max);
   margin-left: auto;
   margin-right: auto;
-  padding: 3rem 0 2rem;
+  padding: 2.5rem 0;
   border-top: 1px solid var(--border);
+}
+
+@media (min-width: 600px) {
+  .share-section {
+    padding: 3rem;
+  }
 }
 
 .share-tracker {
