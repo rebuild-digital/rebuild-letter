@@ -5,24 +5,24 @@
   var STORAGE_KEY = 'rebuild-share-sent-v1';
 
   var BANDS = [
-    { id: 'personal', label: 'Start with the people who know you', sub: 'The letter travels furthest through someone who already trusts you.', color: '#BF6E36' },
+    { id: 'personal', label: 'Start with people you know', sub: 'The letter travels furthest through someone who already trusts you.', color: '#BF6E36' },
     { id: 'public', label: 'The public sector', sub: 'The letter asks institutions for resources, adoption and backing.', color: '#AC1D24' },
     { id: 'research', label: 'Research and capital', sub: 'The people who can turn the argument into work and into funding.', color: '#669E67' }
   ];
 
   var RECIPIENTS = [
     {
-      id: 'mother', label: 'Your mother', band: 'personal', lever: 'SHARE',
-      headline: 'She won\'t read it as policy — she\'ll read it as something you\'re part of.',
+      id: 'family', label: 'A family member', band: 'personal', lever: 'SHARE',
+      headline: 'They won\'t read it as policy — they\'ll read it as something you\'re part of.',
       arguments: [
         { number: '01', label: 'TRUST', text: 'The letter travels furthest through people who already trust you. Family is where that starts.' },
-        { number: '02', label: 'REACH', text: 'She\'ll tell her friends. Word of mouth through personal networks is how movements grow beyond the usual circles.' },
-        { number: '03', label: 'STAKE', text: 'The platforms her grandchildren grow up on are shaped by the choices made now. This is personal.' }
+        { number: '02', label: 'REACH', text: 'They\'ll tell their friends. Word of mouth through personal networks is how movements grow beyond the usual circles.' },
+        { number: '03', label: 'STAKE', text: 'The platforms the next generation grows up on are shaped by the choices made now. This is personal.' }
       ],
       subject: 'Will you sign something for me?',
-      message: 'Hi [Mum],\n\nI recently met a bunch of great new friends, and we are building a really cool project. We wrote a letter about the social platforms everyone uses every day. You know the ones that keep us scrolling, split people into camps and are hard on kids. It says Europe should build better ones, because legislation is not enough by itself.\n\nWe are working to get as many people as possible to sign this, so it becomes a collective commitment, and what better place to start than with you, [Mum]. And tell [Dad] and your friends to sign it too.\n\nIt\'s here: letter.rebuild.net\n\nHugs,\n[your name]',
-      tip: 'Swap this: the one thing she has actually said to you about phones, the news or her grandchildren.',
-      shareText: 'I signed the Rebuild Letter because social media can be better than what we have today. My mum signed it too. letter.rebuild.net'
+      message: 'Hi [name],\n\nI wanted to share something I\'ve signed and believe in: the Rebuild Letter. It\'s a call for Europe to build better social platforms — the ones we all use every day to stay in touch, follow the news and share what matters to us.\n\nThe letter argues that these platforms have become critical infrastructure, and that regulation alone isn\'t enough — Europe needs to build its own alternatives, designed around people rather than attention extraction. It was signed by 200 people at a gathering in Copenhagen this March, and the goal is to turn it into a broad collective commitment.\n\nIt\'s a short read, and I think you\'ll recognise the problems it describes. You can read and sign it at letter.rebuild.net — and if it resonates, I\'d love for you to share it with others too.\n\nAll the best,\n[your name]',
+      tip: 'Swap this: the one thing they have actually said to you about phones, the news or their children.',
+      shareText: 'I signed the Rebuild Letter because social media can be better than what we have today. letter.rebuild.net'
     },
     {
       id: 'journalist', label: 'A journalist', band: 'personal', lever: 'AMPLIFY',
@@ -38,16 +38,16 @@
       shareText: 'Nearly 600 European social platforms are already being built. The Rebuild Letter makes the case for why that matters. letter.rebuild.net'
     },
     {
-      id: 'workplace', label: 'My workplace', band: 'personal', lever: 'ADOPT',
-      headline: 'Your organisation depends on social infrastructure it doesn\'t control.',
+      id: 'colleague', label: 'A senior colleague', band: 'personal', lever: 'ADOPT',
+      headline: 'The people who shape your organisation\'s tools shape its future.',
       arguments: [
         { number: '01', label: 'INFRASTRUCTURE', text: 'The places organisations communicate, recruit, organise communities and reach people increasingly function as infrastructure.' },
         { number: '02', label: 'ADOPTION', text: 'The shift only happens when companies and public organisations nurture and adopt European platforms.' },
         { number: '03', label: 'DEMAND', text: 'Hundreds of European platforms already exist. Choosing them creates the demand required for the ecosystem to mature.' }
       ],
       subject: 'The Rebuild Letter — what our organisation uses matters',
-      message: 'Hi [name],\n\nI wanted to share something I\'ve signed and believe in: the Rebuild Letter. It\'s a call for Europe to build better social platforms — the places where we communicate, organise and do business every day.\n\nThe argument that resonates with me professionally: the platforms our organisation depends on for communication, recruiting and community are infrastructure we don\'t control. Every European company and institution that adopts European alternatives creates the demand this ecosystem needs to mature.\n\nIt\'s a two-minute read and sign at letter.rebuild.net. I\'d love for [our company] to be part of this — even starting with one team trying one European tool.\n\nBest,\n[your name]',
-      tip: 'Swap this: name the specific platform or tool your workplace uses that could be replaced.',
+      message: 'Hi [name],\n\nI wanted to share something I\'ve signed and believe in: the Rebuild Letter. It\'s a call for Europe to build better social platforms — the places where we communicate, organise and do business every day.\n\nThe argument that resonates with me professionally: the platforms our organisation depends on for communication, recruiting and community are infrastructure we don\'t control. Every European company and institution that adopts European alternatives creates the demand this ecosystem needs to mature.\n\nIt\'s a two-minute read and sign at letter.rebuild.net. I think we could be part of this — even starting with one team trying one European tool.\n\nBest,\n[your name]',
+      tip: 'Swap this: name the specific platform or tool your organisation uses that could be replaced.',
       shareText: 'Social platforms have become critical infrastructure. Organisations can help change the system simply through what they choose to use. I signed the Rebuild Letter, here\'s why.'
     },
     {
@@ -61,19 +61,6 @@
       subject: 'The Rebuild Letter — digital infrastructure for the city',
       message: 'Dear Mayor [Name],\n\nYour city already knows what it means to build shared infrastructure for citizens — roads, libraries, public transit. The Rebuild Letter, signed in Copenhagen this March by 200 people working on European social platforms, makes the case that digital infrastructure belongs in that same category: not a private product, but the space where communities organize, connect, and govern themselves.\n\nRight now, that space is owned elsewhere, optimized for engagement rather than for the wellbeing of the people who use it — including our children. The letter calls for a different model: platforms built at every scale, including the scale of a neighbourhood or a city, designed for belonging rather than just reach.\n\nI\'m writing because [your city] could be a genuine testbed for this — a place where a local, public-interest platform is piloted, resourced, or simply publicly backed. The letter is at letter.rebuild.net, and I\'d welcome the chance to walk you through it and discuss what a first step might look like for the city.\n\nSincerely,\n[Your name]',
       tip: 'Swap this: a specific local service or community that would use it. Vague pilots never get scheduled.',
-      shareText: 'Europe has spent years regulating social platforms. The Rebuild Letter makes the case that the next challenge is building and supporting alternatives.'
-    },
-    {
-      id: 'pm-office', label: 'PM\'s permanent secretary', band: 'public', lever: 'ENABLE',
-      headline: 'Regulation was step one. Building is step two.',
-      arguments: [
-        { number: '01', label: 'SOVEREIGNTY', text: 'Who owns and governs the platforms citizens depend on is a question of national and European strategic interest.' },
-        { number: '02', label: 'REGULATION', text: 'Rules can constrain existing platforms. They cannot create the alternatives society still needs.' },
-        { number: '03', label: 'PUBLIC POWER', text: 'Governments, universities, public programmes and national innovation funds can direct resources and procurement toward European platforms.' }
-      ],
-      subject: 'The Rebuild Letter — digital sovereignty after regulation',
-      message: 'Dear [Name],\n\nI\'m forwarding the Rebuild Letter, signed by 200 people at a Copenhagen gathering this March, because it speaks directly to a question of national and European strategic interest: who owns and governs the platforms our citizens depend on to communicate, organize, and participate in democratic life.\n\nThe letter argues that after a decade of necessary regulation, the next phase has to be building — mobilizing public and private resources toward European alternatives, and treating this as core digital sovereignty and industrial policy, not a niche tech issue.\n\nIt can be read in full at letter.rebuild.net. I believe this deserves a place on the government\'s digital and industrial agenda, and I\'d welcome the opportunity to brief your office on the letter and the coalition behind it, and to discuss what government backing — political, regulatory, or financial — could look like.\n\nRespectfully,\n[Your name]',
-      tip: 'Swap this: the government priority it attaches to — sovereignty, competitiveness, or child safety.',
       shareText: 'Europe has spent years regulating social platforms. The Rebuild Letter makes the case that the next challenge is building and supporting alternatives.'
     },
     {
@@ -103,7 +90,7 @@
       shareText: 'European social platforms are an open, underfunded category. The Rebuild Letter argues it\'s time for capital to move.'
     },
     {
-      id: 'tech-faculty', label: 'Technical dept. head', band: 'research', lever: 'RESEARCH',
+      id: 'tech-faculty', label: 'A technical professor', band: 'research', lever: 'RESEARCH',
       headline: 'This is an engineering agenda, not only a policy one.',
       arguments: [
         { number: '01', label: 'ENGINEERING', text: 'Rebuilding social infrastructure is a serious research challenge — spanning distributed systems, trust and safety design, and human-centred computing.' },
@@ -111,7 +98,7 @@
         { number: '03', label: 'PIPELINE', text: 'A research stream, a student project pipeline, a formal collaboration — concrete ways to contribute to a growth industry.' }
       ],
       subject: 'The Rebuild Letter — an engineering agenda, not only a policy one',
-      message: 'Dear Professor [Name],\n\nThe Rebuild Letter, from the March 2026 Copenhagen gathering of 200 people committed to European social platforms, makes a direct claim on institutions like ours: that rebuilding this infrastructure is a serious engineering and research challenge, not just a policy one — spanning distributed systems, trust and safety design, and human-centred computing.\n\nOur department has the talent and the research agenda to help define what "platforms that put people first" actually look like in practice — from architecture to interface. The letter calls on universities to direct research capacity toward this as a growth industry for Europe, not a side project.\n\nIt is at letter.rebuild.net. I\'d like to explore what this could mean concretely for us: a research stream, a student project pipeline, or a formal collaboration with the Rebuild initiative. Could we find twenty minutes to discuss?\n\nBest regards,\n[Your name]',
+      message: 'Dear Professor [Name],\n\nThe Rebuild Letter, from the March 2026 Copenhagen gathering of 200 people committed to European social platforms, makes a direct claim on institutions like yours: that rebuilding this infrastructure is a serious engineering and research challenge, not just a policy one — spanning distributed systems, trust and safety design, and human-centred computing.\n\nYour department has the talent and the research agenda to help define what "platforms that put people first" actually look like in practice — from architecture to interface. The letter calls on universities to direct research capacity toward this as a growth industry for Europe, not a side project.\n\nIt is at letter.rebuild.net. I\'d like to explore what this could mean concretely: a research stream, a student project pipeline, or a formal collaboration with the Rebuild initiative. Could we find twenty minutes to discuss?\n\nBest regards,\n[Your name]',
       tip: 'Swap this: a research group or course this maps onto.',
       shareText: 'Rebuilding social infrastructure is a serious engineering challenge. The Rebuild Letter argues it needs university research, not just policy.'
     },
@@ -129,17 +116,17 @@
       shareText: 'Europe doesn\'t need to start building social platforms from zero. Hundreds already exist. The Rebuild Letter argues that the next step is giving the ecosystem the capital and momentum to scale.'
     },
     {
-      id: 'school', label: 'A school or parent', band: 'research', lever: 'PROTECT',
-      headline: 'The digital spaces children grow up in were not designed around their needs.',
+      id: 'school', label: 'An educational institution', band: 'research', lever: 'PROTECT',
+      headline: 'The digital spaces students grow up in were not designed around their needs.',
       arguments: [
         { number: '01', label: 'CHILDREN', text: 'The Rebuild Letter explicitly identifies harm to children as one consequence of today\'s platform environment.' },
         { number: '02', label: 'ATTENTION', text: 'Platforms can reward people\'s time through meaningful relationships instead of designing primarily for addictive engagement.' },
         { number: '03', label: 'BELONGING', text: 'Better social products can be designed around belonging, safety and stronger communities.' }
       ],
-      subject: 'The Rebuild Letter — platforms our children deserve',
-      message: 'Dear [Name],\n\nI\'m writing to share the Rebuild Letter with you. It\'s a call, signed by 200 people in Copenhagen this March, for Europe to build better social platforms — and it speaks directly to what we deal with every day: the impact of these platforms on children and young people.\n\nThe letter argues that the platforms children grow up inside were not designed around their needs. They reward attention extraction over meaningful relationships, and their effects on mental health, social development and community are well documented. But the answer isn\'t only regulation — it\'s building alternatives designed around belonging, safety and stronger communities from the start.\n\nYou can read and sign it at letter.rebuild.net. I think this matters for [our school/our children], and I\'d value your support in sharing it with other parents and educators in your network.\n\nWarm regards,\n[your name]',
-      tip: 'Swap this: a specific incident or concern from your school community that makes this concrete.',
-      shareText: 'The platforms children grow up inside shape their relationships and communities. The Rebuild Letter argues that we can design social technology around belonging rather than attention extraction.'
+      subject: 'The Rebuild Letter — platforms our students deserve',
+      message: 'Dear [Name],\n\nI\'m writing to share the Rebuild Letter with you. It\'s a call, signed by 200 people in Copenhagen this March, for Europe to build better social platforms — and it speaks directly to what educational institutions deal with every day: the impact of these platforms on children and young people.\n\nThe letter argues that the platforms students grow up inside were not designed around their needs. They reward attention extraction over meaningful relationships, and their effects on mental health, social development and community are well documented. But the answer isn\'t only regulation — it\'s building alternatives designed around belonging, safety and stronger communities from the start.\n\nYou can read and sign it at letter.rebuild.net. I think this matters for your institution and the students it serves, and I\'d value your support in sharing it with other educators in your network.\n\nWarm regards,\n[your name]',
+      tip: 'Swap this: a specific concern from your educational community that makes this concrete.',
+      shareText: 'The platforms students grow up inside shape their relationships and communities. The Rebuild Letter argues that we can design social technology around belonging rather than attention extraction.'
     }
   ];
 
@@ -203,8 +190,7 @@
         btn.setAttribute('role', 'tab');
         btn.setAttribute('aria-selected', r.id === selected ? 'true' : 'false');
         btn.setAttribute('data-id', r.id);
-        btn.innerHTML = '<span class="recipient-label">' + r.label + '</span>' +
-          '<span class="recipient-lever" style="color:' + band.color + '">' + r.lever + '</span>';
+        btn.innerHTML = '<span class="recipient-label">' + r.label + '</span>';
         btn.addEventListener('click', function () {
           selected = r.id;
           renderRecipientList();
@@ -227,7 +213,7 @@
     // Argument panel
     var argPanel = document.getElementById('argument-panel');
     var argsHtml = '<div class="arg-tag" style="color:' + band.color + '">' +
-      r.label.toUpperCase() + ' · ' + r.lever + '</div>' +
+      r.label.toUpperCase() + '</div>' +
       '<h3 class="arg-headline">' + r.headline + '</h3>' +
       '<ol class="arg-list">';
     r.arguments.forEach(function (a) {
@@ -277,10 +263,8 @@
   function renderTracker() {
     var count = Object.keys(sentState).length;
     var total = RECIPIENTS.length;
-    var countEl = document.getElementById('share-count');
-    var fillEl = document.getElementById('share-fill');
-    if (countEl) countEl.textContent = count + ' of ' + total + ' shared';
-    if (fillEl) fillEl.style.width = (count / total * 100) + '%';
+    var countEl = document.getElementById('share-sent-counter');
+    if (countEl) countEl.textContent = 'Sent: ' + count + '/' + total;
   }
 
   // --- Render composer ---

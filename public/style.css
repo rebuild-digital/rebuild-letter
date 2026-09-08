@@ -45,6 +45,8 @@
   --border-dark: #22223e;
   --error: #b00020;
   --page-max: 960px;
+  --page-content: 1200px;
+  --page-wide: 1400px;
   --letter-max: 75ch;
   --radius: 2px;
 
@@ -96,7 +98,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: var(--page-max);
+  max-width: var(--page-wide);
   margin: 0 auto;
   padding: 0.75rem 1.25rem;
   gap: 1rem;
@@ -168,7 +170,7 @@ body {
 }
 
 .hero-inner {
-  max-width: var(--page-max);
+  max-width: var(--page-wide);
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr;
@@ -178,7 +180,7 @@ body {
 
 .hero-headline {
   font-family: var(--font-mono);
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
   font-weight: 700;
   line-height: 1.15;
   color: var(--text-primary);
@@ -191,7 +193,7 @@ body {
   line-height: 1.6;
   color: var(--text-muted);
   margin-bottom: 1.5rem;
-  max-width: 50ch;
+  max-width: 65ch;
 }
 
 .hero-cta-intro {
@@ -200,7 +202,7 @@ body {
   line-height: 1.6;
   color: var(--text-muted);
   margin-bottom: 1.5rem;
-  max-width: 50ch;
+  max-width: 65ch;
 }
 
 .hero-ctas {
@@ -231,17 +233,24 @@ body {
     padding: 6rem 1.25rem 4rem;
   }
 
-  .hero-inner {
-    grid-template-columns: 1fr auto 1fr;
-    gap: 2rem;
-  }
-
   .hero-content {
     text-align: center;
-    max-width: 480px;
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+
+  .hero-visual-mobile {
+    height: 160px;
+    max-width: var(--page-max);
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: 160px 1fr 160px;
+    gap: 2rem;
   }
 
   .hero-visual {
@@ -261,8 +270,18 @@ body {
 
    Same @layer issue — restore mx-auto and padding.
    --------------------------------------------------------- */
+body > footer nav {
+  margin-top: 2rem !important;
+}
+
+@media (min-width: 1024px) {
+  body > footer nav {
+    margin-top: 0 !important;
+  }
+}
+
 body > footer {
-  max-width: var(--page-max) !important;
+  max-width: var(--page-wide) !important;
   margin-inline: auto !important;
   padding-inline: var(--spacing-md) !important;
   padding-bottom: var(--spacing-md) !important;
@@ -276,7 +295,7 @@ body > footer > div {
    Page wrapper
    --------------------------------------------------------- */
 .page-wrapper {
-  max-width: var(--page-max);
+  max-width: var(--page-wide);
   margin: 0 auto;
   padding: 0 1.25rem 4rem;
 }
@@ -328,8 +347,8 @@ body > footer > div {
   background: var(--bg-card);
   color: var(--text-primary);
   border-radius: var(--radius);
-  max-width: 100%;
-  margin-bottom: 0;
+  max-width: var(--page-max);
+  margin: 0 auto;
   padding: 2.5rem 0;
 }
 
@@ -455,8 +474,9 @@ body > footer > div {
   background: var(--bg-card);
   color: var(--text-primary);
   border-radius: 0 0 var(--radius) var(--radius);
+  max-width: var(--page-max);
+  margin: 0 auto 3rem;
   padding: 2.5rem 0;
-  margin-bottom: 3rem;
 }
 
 @media (min-width: 600px) {
@@ -474,7 +494,7 @@ body > footer > div {
 
 .signing-title {
   font-family: var(--font-mono);
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
   font-weight: 700;
   line-height: 1.15;
   margin-bottom: 0.5rem;
@@ -490,6 +510,27 @@ body > footer > div {
 /* ---------------------------------------------------------
    Form fields
    --------------------------------------------------------- */
+.field-row {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .field-row {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .field-row .field-group {
+    flex: 1;
+  }
+
+  .field-row input[type="text"],
+  .field-row input[type="email"] {
+    max-width: none;
+  }
+}
+
 .field-group {
   margin-bottom: 1.5rem;
 }
@@ -605,6 +646,11 @@ input[type="email"]:focus {
   color: var(--accent);
 }
 
+.privacy-panel-link {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+}
+
 /* ---------------------------------------------------------
    Signature preview (text-based)
    --------------------------------------------------------- */
@@ -654,16 +700,38 @@ input[type="email"]:focus {
 }
 
 .checkbox-label input[type="checkbox"] {
-  margin-top: 0.2rem;
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--accent);
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: 0.1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--text-faint);
+  border-radius: var(--radius);
+  background: #fff;
   flex-shrink: 0;
   cursor: pointer;
+  display: grid;
+  place-content: center;
+}
+
+.checkbox-label input[type="checkbox"]::after {
+  content: '\2715';
+  font-size: 0.875rem;
+  color: var(--accent);
+  display: none;
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+  background: #fff;
+  border-color: var(--accent);
+}
+
+.checkbox-label input[type="checkbox"]:checked::after {
+  display: block;
 }
 
 .checkbox-text {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   line-height: 1.5;
 }
@@ -826,6 +894,9 @@ input[type="email"]:focus {
    Share section
    --------------------------------------------------------- */
 .share-section {
+  max-width: var(--page-content);
+  margin-left: auto;
+  margin-right: auto;
   padding: 3rem 0 2rem;
   border-top: 1px solid var(--border);
 }
@@ -876,12 +947,27 @@ input[type="email"]:focus {
 }
 
 .share-header {
-  padding: 2rem 0 1.5rem;
+  padding: 2rem 0 2.5rem;
+}
+
+.share-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.share-sent-counter {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .share-title {
   font-family: var(--font-mono);
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
   font-weight: 700;
   line-height: 1.15;
   color: var(--text-primary);
@@ -957,6 +1043,12 @@ input[type="email"]:focus {
   margin-bottom: 2.5rem;
 }
 
+@media (min-width: 768px) {
+  .explorer-grid {
+    gap: 4rem;
+  }
+}
+
 @media (max-width: 768px) {
   .explorer-grid {
     grid-template-columns: 1fr;
@@ -977,8 +1069,9 @@ input[type="email"]:focus {
 }
 
 .band-bar {
-  width: 18px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   display: inline-block;
   flex-shrink: 0;
 }
@@ -1187,16 +1280,31 @@ input[type="email"]:focus {
 .sent-check {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  font-size: 0.75rem;
-  color: var(--text-faint);
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
   cursor: pointer;
   margin-left: auto;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.sent-check:hover {
+  border-color: var(--text-muted);
+  background: #E7ECF0;
+}
+
+.sent-check:has(input:checked) {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .sent-check input {
-  width: 0.8125rem;
-  height: 0.8125rem;
+  width: 0.875rem;
+  height: 0.875rem;
   accent-color: var(--accent);
   cursor: pointer;
 }
@@ -1297,6 +1405,9 @@ input[type="email"]:focus {
    Signatures wall
    --------------------------------------------------------- */
 .signatures-wall {
+  max-width: var(--page-content);
+  margin-left: auto;
+  margin-right: auto;
   color: var(--text-primary);
   padding: 2.5rem 0 1rem;
   border-top: 1px solid var(--border);
@@ -1401,6 +1512,9 @@ input[type="email"]:focus {
    Proof / Live Stats
    --------------------------------------------------------- */
 .proof {
+  max-width: var(--page-content);
+  margin-left: auto;
+  margin-right: auto;
   border-top: 1px solid var(--border);
   padding: 3rem 0 2rem;
 }
@@ -1441,6 +1555,7 @@ input[type="email"]:focus {
 
 .proof-context {
   max-width: 60ch;
+  margin-top: 1.5rem;
 }
 
 .proof-context p {
@@ -1475,6 +1590,7 @@ input[type="email"]:focus {
 .site-footer p {
   font-size: 0.75rem;
   color: var(--text-faint);
+  max-width: 360px;
 }
 
 .site-footer a {

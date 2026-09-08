@@ -48,8 +48,8 @@
             data-seed="2025"></canvas>
         </div>
         <div class="hero-content">
-          <h1 class="hero-headline">Social platforms are critical infrastructure.</h1>
-          <p class="hero-sub">The platforms where we communicate, organise, laugh, learn and govern ourselves shape our democracies, communities and identities. We know how to regulate them. We have done so. Now it's time to build.</p>
+          <h1 class="hero-headline">Social platforms are<br>critical infrastructure</h1>
+          <p class="hero-sub">The platforms where we communicate, organise, learn and govern ourselves shape our democracies, communities and identities. We know how to regulate them. Now it's time to build.</p>
           <p class="hero-cta-intro">Read, then sign, the rebuild letter painting the vision of how and why we must build European social platforms.</p>
           <div class="hero-ctas">
             <a href="#sign" class="cta-button cta-primary">Sign the letter</a>
@@ -146,35 +146,40 @@
 
             <form id="signature-form" novalidate>
 
-              <div class="field-group">
-                <label for="field-name">Name</label>
-                <input
-                type="text"
-                id="field-name"
-                name="name"
-                autocomplete="name"
-                placeholder="Marie Curie"
-                maxlength="60"
-                required
-              >
-                <p class="field-hint">Your full name, or just your first name. It will appear in the public signatures list after verification.</p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="field-name">Name</label>
+                  <input
+                  type="text"
+                  id="field-name"
+                  name="name"
+                  autocomplete="name"
+                  placeholder="Marie Curie"
+                  maxlength="60"
+                  required
+                >
+                </div>
+
+                <div class="field-group">
+                  <label for="field-email">Email</label>
+                  <input
+                  type="email"
+                  id="field-email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="your@email.com"
+                  required
+                >
+                </div>
               </div>
 
-              <div class="field-group">
-                <label for="field-email">Email</label>
-                <input
-                type="email"
-                id="field-email"
-                name="email"
-                autocomplete="email"
-                placeholder="your@email.com"
-                required
-              >
-                <p class="field-hint gdpr-note">We'll send you an email verify your identity. Your email is never displayed publicly. <button type="button" class="inline-button" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-details">Details</button>
-                </p>
+              <div class="field-group consent-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="field-consent" name="consent" required>
+                  <span class="checkbox-text">By signing this letter I give Rebuild consent to store my name and email, that my name will be visible as a signee for the rebuild letter and that I will be kept up to date with Rebuild.<br>(<a href="https://www.rebuild.net/privacy/" target="_blank" rel="noopener" class="privacy-link">Privacy policy</a>, <button type="button" class="inline-button" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-details">details</button>)</span>
+                </label>
               </div>
 
-              <!-- Privacy expandable -->
               <div id="privacy-details" class="privacy-panel" hidden aria-hidden="true">
                 <h3>What we store and why</h3>
                 <ul>
@@ -188,13 +193,7 @@
                     <strong>No cookies</strong>, no tracking, no third-party analytics.</li>
                   <li>To delete your data, send an email to data@rebuild.net with your request.</li>
                 </ul>
-              </div>
-
-              <div class="field-group consent-group">
-                <label class="checkbox-label">
-                  <input type="checkbox" id="field-consent" name="consent" required>
-                  <span class="checkbox-text">By signing this letter I give Rebuild consent to store my name, email and signature, that my name and signature are visible as a signee for the rebuild letter and that I will be kept up to date with Rebuild. (<a href="https://www.rebuild.net/privacy/" target="_blank" rel="noopener" class="privacy-link">Privacy policy</a>)</span>
-                </label>
+                <p class="privacy-panel-link"><a href="https://www.rebuild.net/privacy/" target="_blank" rel="noopener" class="privacy-link">Full privacy policy</a></p>
               </div>
 
               <div class="form-actions">
@@ -246,33 +245,12 @@
         <!-- Share Section -->
         <section class="share-section" id="share" aria-label="Share the letter">
 
-          <div class="share-tracker" id="share-tracker">
-            <span id="share-count">0 of 10 shared</span>
-            <div class="share-bar"><span id="share-fill"></span></div>
-            <button id="share-reset" type="button">Reset</button>
-          </div>
-
           <div class="share-header">
-            <h2 class="share-title">The letter is signed. Now it has to travel.</h2>
+            <div class="share-header-row">
+              <h2 class="share-title">The letter is signed. Now it has to travel.</h2>
+              <span class="share-sent-counter" id="share-sent-counter">Sent: 0/9</span>
+            </div>
             <p class="share-intro">Pick who you want to reach. We've prepared the argument and the message — personalise one line, send it where they answer, ask for one forward.</p>
-          </div>
-
-          <div class="share-method">
-            <div class="share-step">
-              <span class="share-step-n">01</span>
-              <strong>Personalise one line</strong>
-              <p>The bracketed bits are the point. A message that could have gone to anyone gets treated like it did.</p>
-            </div>
-            <div class="share-step">
-              <span class="share-step-n">02</span>
-              <strong>Send it where they answer</strong>
-              <p>Email for the institutions, WhatsApp or Signal for the people you know.</p>
-            </div>
-            <div class="share-step">
-              <span class="share-step-n">03</span>
-              <strong>Ask for one forward</strong>
-              <p>Every template ends with an ask. That's what carries the letter past your own address book.</p>
-            </div>
           </div>
 
           <div class="explorer-grid">
@@ -281,22 +259,6 @@
               <div class="argument-panel" id="argument-panel"></div>
               <div class="message-panel" id="message-panel"></div>
             </div>
-          </div>
-
-          <div class="share-composer" id="share-composer">
-            <h3 class="composer-title">Quick share</h3>
-            <p class="composer-sub">Copy a short message for social media or messaging apps.</p>
-            <textarea id="share-textarea" rows="4" aria-label="Share message"></textarea>
-            <div class="composer-actions">
-              <span id="share-chars" class="char-count">0 characters</span>
-              <button id="copy-share-msg" class="copy-btn" type="button">Copy message</button>
-              <button id="copy-share-link" class="copy-btn copy-btn-outline" type="button">Copy link</button>
-            </div>
-          </div>
-
-          <div class="platform-strip" id="platform-strip">
-            <h3 class="strip-title">Share on a European platform</h3>
-            <div class="platform-list" id="platform-list"></div>
           </div>
 
         </section>
@@ -327,23 +289,23 @@
             <div class="proof-stat">
               <span class="stat-number" id="platform-count">500+</span>
               <span class="stat-label">European social platforms mapped so far.</span>
+              <div class="proof-context">
+                <p>Hundreds of teams are already building alternatives — social platforms designed around belonging, not attention extraction. The ecosystem exists. What it needs now is adoption, capital and political will.</p>
+                <a href="https://www.rebuild.net/directory/" class="proof-link" target="_blank" rel="noopener">Explore the directory &#8599;</a>
+              </div>
             </div>
             <div class="proof-stat">
-              <span class="stat-number" id="proof-sig-count">0</span>
-              <span class="stat-label">People have signed the letter.</span>
+              <span class="stat-number">200+</span>
+              <span class="stat-label">Co-creators of the Rebuild Letter</span>
+              <div class="proof-context">
+                <p>During Rebuild1 in Copenhagen, all participants had a say in the content, values and emphasis of the rebuild letter during the draft phase. The final version is truly a product of pan-European collaboration.</p>
+              </div>
             </div>
-          </div>
-          <div class="proof-context">
-            <p>Hundreds of teams are already building alternatives — social platforms designed around belonging, not attention extraction. The ecosystem exists. What it needs now is adoption, capital and political will.</p>
-            <a href="https://www.rebuild.net/directory/" class="proof-link" target="_blank" rel="noopener">Explore the directory &#8599;</a>
           </div>
         </section>
 
       </main>
 
-      <footer class="site-footer">
-        <p>200 people collaborated to create the rebuild letter during rebuild1, the first rebuild gathering to rebuild European social platforms in Copenhagen 1-3 of March. Go to <a href="https://rebuild.net" rel="noopener">rebuild.net</a> to learn more.</p>
-      </footer>
 
     </div>
     <!-- /.page-wrapper -->
