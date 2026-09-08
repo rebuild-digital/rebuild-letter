@@ -286,6 +286,10 @@
         sigLabelEl.textContent = 'Signatures';
       }
 
+      // Update proof section count
+      var proofCount = document.getElementById('proof-sig-count');
+      if (proofCount) proofCount.textContent = totalCount.toLocaleString('en-GB');
+
       const sigs = data.signatures || [];
 
       if (offset === 0 && sigs.length === 0) {
