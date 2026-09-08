@@ -27,7 +27,7 @@
     <!-- Letter Navigation -->
     <header class="letter-nav" id="letter-nav">
       <div class="letter-nav-inner">
-        <span class="letter-nav-id">The Rebuild Letter</span>
+        <span class="letter-nav-id"><img src="https://www.rebuild.net/assets/images/logo.svg" alt="Rebuild" class="nav-logo">Letter</span>
         <nav class="letter-nav-links" aria-label="Page sections">
           <a href="#letter">Read</a>
           <a href="#sign">Sign</a>
@@ -40,28 +40,31 @@
     <!-- Hero -->
     <section class="hero" id="hero">
       <div class="hero-inner">
+        <div class="hero-visual hero-visual-left" aria-hidden="true">
+          <canvas class="signal-field"
+            data-signal-field
+            data-cols="13" data-rows="13"
+            data-seed="2025"></canvas>
+        </div>
         <div class="hero-content">
           <h1 class="hero-headline">Social media has become critical infrastructure.</h1>
           <p class="hero-sub">The platforms where we communicate, organise and govern ourselves shape our democracies, communities and children. Europe has regulated them. Now we need to build better ones.</p>
           <div class="hero-ctas">
-            <a href="#letter" class="cta-button">Read the letter</a>
-            <a href="#sign" class="cta-button">Sign the letter</a>
+            <a href="#sign" class="cta-button cta-primary">Sign the letter</a>
             <a href="#share" class="cta-button">Share the letter</a>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
+        <div class="hero-visual hero-visual-right" aria-hidden="true">
           <canvas class="signal-field"
             data-signal-field
             data-cols="13" data-rows="13"
-            data-dot-gap="0.35" data-speed="0.6"
-            data-frequency="0.8" data-seed="2025"></canvas>
+            data-seed="7777"></canvas>
         </div>
         <div class="hero-visual-mobile" aria-hidden="true">
           <canvas class="signal-field"
             data-signal-field
             data-cols="13" data-rows="7"
-            data-dot-gap="0.35" data-speed="0.6"
-            data-frequency="0.8" data-seed="2025"></canvas>
+            data-seed="2025"></canvas>
         </div>
       </div>
     </section>
@@ -74,11 +77,7 @@
       <!-- Letter -->
       <main>
         <article class="letter" id="letter">
-          <header class="letter-header">
-            <h1 class="letter-title">the rebuild letter</h1>
-            <a href="#sign" class="cta-button cta-button-mobile">Sign the letter</a>
-          </header>
-
+          <hr class="letter-rule">
           <div class="letter-body">
 
             <section id="intro" class="letter-section">
@@ -135,13 +134,13 @@
             <form id="signature-form" novalidate>
 
               <div class="field-group">
-                <label for="field-name">Full name</label>
+                <label for="field-name">Name</label>
                 <input
                 type="text"
                 id="field-name"
                 name="name"
                 autocomplete="name"
-                placeholder="Your name"
+                placeholder="Marie Curie"
                 maxlength="60"
                 required
               >
@@ -174,7 +173,7 @@
                     <strong>Signature</strong>: displayed publicly and available for download as a shareable image.</li>
                   <li>
                     <strong>No cookies</strong>, no tracking, no third-party analytics.</li>
-                  <li>To delete your data, use the deletion form at the bottom of this page.</li>
+                  <li>To delete your data, send an email to data@rebuild.net with your request.</li>
                 </ul>
               </div>
 
@@ -186,7 +185,7 @@
               </div>
 
               <div class="form-actions">
-                <button type="submit" id="submit-btn" class="submit-btn">Sign the letter</button>
+                <button type="submit" id="submit-btn" class="submit-btn" disabled>Sign the letter</button>
                 <p class="form-error" id="form-error" role="alert" aria-live="assertive" hidden></p>
               </div>
 

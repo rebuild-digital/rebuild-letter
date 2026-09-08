@@ -103,6 +103,22 @@
     formError.textContent = '';
   }
 
+  const fieldName = document.getElementById('field-name');
+  const fieldEmail = document.getElementById('field-email');
+  const fieldConsent = document.getElementById('field-consent');
+
+  function updateSubmitState() {
+    if (!submitBtn) return;
+    const filled = fieldName && fieldName.value.trim().length > 0
+      && fieldEmail && fieldEmail.value.trim().length > 0
+      && fieldConsent && fieldConsent.checked;
+    submitBtn.disabled = !filled;
+  }
+
+  if (fieldName) fieldName.addEventListener('input', updateSubmitState);
+  if (fieldEmail) fieldEmail.addEventListener('input', updateSubmitState);
+  if (fieldConsent) fieldConsent.addEventListener('change', updateSubmitState);
+
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
