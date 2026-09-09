@@ -150,6 +150,19 @@
     return SITE_URL + (recipientId ? '?for=' + encodeURIComponent(recipientId) : '');
   }
 
+  function copyText(text, btn) {
+    var label = btn.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      }).catch(function () {
+        btn.textContent = 'Failed';
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      });
+    }
+  }
+
   // --- Render recipient list ---
   function renderRecipientList() {
     var list = document.getElementById('recipient-list');
