@@ -118,6 +118,7 @@
   if (fieldName) fieldName.addEventListener('input', updateSubmitState);
   if (fieldEmail) fieldEmail.addEventListener('input', updateSubmitState);
   if (fieldConsent) fieldConsent.addEventListener('change', updateSubmitState);
+  updateSubmitState();
 
   if (form) {
     form.addEventListener('submit', async (e) => {
@@ -302,9 +303,6 @@
         sigLabelEl.textContent = 'Signatures';
       }
 
-      // Update proof section count
-      var proofCount = document.getElementById('proof-sig-count');
-      if (proofCount) proofCount.textContent = totalCount.toLocaleString('en-GB');
 
       const sigs = data.signatures || [];
 

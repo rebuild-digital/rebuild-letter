@@ -155,7 +155,15 @@
       }
     }
 
+    function isVisible() {
+      return canvas.offsetParent !== null;
+    }
+
     function loop(now) {
+      if (!isVisible()) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
       if (prevTime == null) prevTime = now;
       var dt = Math.min((now - prevTime) / 1000, 0.05);
       prevTime = now;

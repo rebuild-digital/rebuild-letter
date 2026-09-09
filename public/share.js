@@ -12,7 +12,7 @@
 
   var RECIPIENTS = [
     {
-      id: 'family', label: 'A family member', band: 'personal', lever: 'SHARE',
+      id: 'family', label: 'A family member', band: 'personal',
       headline: 'They won\'t read it as policy — they\'ll read it as something you\'re part of.',
       arguments: [
         { number: '01', label: 'TRUST', text: 'The letter travels furthest through people who already trust you. Family is where that starts.' },
@@ -25,7 +25,7 @@
       shareText: 'I signed the Rebuild Letter because social media can be better than what we have today. letter.rebuild.net'
     },
     {
-      id: 'journalist', label: 'A journalist', band: 'personal', lever: 'AMPLIFY',
+      id: 'journalist', label: 'A journalist', band: 'personal',
       headline: 'The story is the real ask — the signature is a bonus.',
       arguments: [
         { number: '01', label: 'NARRATIVE', text: 'Journalists shape public understanding. A story about European platform-building reaches more people than a hundred signatures.' },
@@ -38,7 +38,7 @@
       shareText: 'Nearly 600 European social platforms are already being built. The Rebuild Letter makes the case for why that matters. letter.rebuild.net'
     },
     {
-      id: 'colleague', label: 'A senior colleague', band: 'personal', lever: 'ADOPT',
+      id: 'colleague', label: 'A senior colleague', band: 'personal',
       headline: 'The people who shape your organisation\'s tools shape its future.',
       arguments: [
         { number: '01', label: 'INFRASTRUCTURE', text: 'The places organisations communicate, recruit, organise communities and reach people increasingly function as infrastructure.' },
@@ -51,7 +51,7 @@
       shareText: 'Social platforms have become critical infrastructure. Organisations can help change the system simply through what they choose to use. I signed the Rebuild Letter, here\'s why.'
     },
     {
-      id: 'mayor', label: 'Your local mayor', band: 'public', lever: 'PILOT',
+      id: 'mayor', label: 'Your local mayor', band: 'public',
       headline: 'A city pilot is the most concrete thing the letter asks for.',
       arguments: [
         { number: '01', label: 'PRECEDENT', text: 'Cities already build shared infrastructure for citizens — roads, libraries, transit. Digital infrastructure belongs in that category.' },
@@ -64,7 +64,7 @@
       shareText: 'Europe has spent years regulating social platforms. The Rebuild Letter makes the case that the next challenge is building and supporting alternatives.'
     },
     {
-      id: 'culture-ministry', label: 'Ministry of Culture', band: 'public', lever: 'FUND',
+      id: 'culture-ministry', label: 'Ministry of Culture', band: 'public',
       headline: 'Social platforms are cultural infrastructure — and this ministry holds the levers.',
       arguments: [
         { number: '01', label: 'CULTURE', text: 'Social platforms are where creativity, community and national culture increasingly live — cultural infrastructure by another name.' },
@@ -77,7 +77,7 @@
       shareText: 'Social platforms are cultural infrastructure. The Rebuild Letter argues that Europe needs to build them, not just regulate them.'
     },
     {
-      id: 'innovation-fund', label: 'Innovation fund', band: 'public', lever: 'FUND',
+      id: 'innovation-fund', label: 'Innovation fund', band: 'public',
       headline: 'A European growth industry going unbuilt.',
       arguments: [
         { number: '01', label: 'CATEGORY', text: 'European social platforms represent a major growth industry currently going unbuilt.' },
@@ -90,7 +90,7 @@
       shareText: 'European social platforms are an open, underfunded category. The Rebuild Letter argues it\'s time for capital to move.'
     },
     {
-      id: 'tech-faculty', label: 'A technical professor', band: 'research', lever: 'RESEARCH',
+      id: 'tech-faculty', label: 'A technical professor', band: 'research',
       headline: 'This is an engineering agenda, not only a policy one.',
       arguments: [
         { number: '01', label: 'ENGINEERING', text: 'Rebuilding social infrastructure is a serious research challenge — spanning distributed systems, trust and safety design, and human-centred computing.' },
@@ -103,7 +103,7 @@
       shareText: 'Rebuilding social infrastructure is a serious engineering challenge. The Rebuild Letter argues it needs university research, not just policy.'
     },
     {
-      id: 'investor', label: 'An investor', band: 'research', lever: 'FUND',
+      id: 'investor', label: 'An investor', band: 'research',
       headline: 'A new European social-platform industry is already being built.',
       arguments: [
         { number: '01', label: 'EXISTENCE', text: 'Hundreds of European social platforms have already been identified.' },
@@ -116,7 +116,7 @@
       shareText: 'Europe doesn\'t need to start building social platforms from zero. Hundreds already exist. The Rebuild Letter argues that the next step is giving the ecosystem the capital and momentum to scale.'
     },
     {
-      id: 'school', label: 'An educational institution', band: 'research', lever: 'PROTECT',
+      id: 'school', label: 'An educational institution', band: 'research',
       headline: 'The digital spaces students grow up in were not designed around their needs.',
       arguments: [
         { number: '01', label: 'CHILDREN', text: 'The Rebuild Letter explicitly identifies harm to children as one consequence of today\'s platform environment.' },
@@ -128,24 +128,6 @@
       tip: 'Swap this: a specific concern from your educational community that makes this concrete.',
       shareText: 'The platforms students grow up inside shape their relationships and communities. The Rebuild Letter argues that we can design social technology around belonging rather than attention extraction.'
     }
-  ];
-
-  var PLATFORMS = [
-    { name: 'Mastodon', url: 'https://mastodon.social', country: 'DE' },
-    { name: 'Bluesky', url: 'https://bsky.app', country: 'US' },
-    { name: 'Pixelfed', url: 'https://pixelfed.org', country: 'CA' },
-    { name: 'Matrix', url: 'https://app.element.io', country: 'UK' },
-    { name: 'Signal', url: 'https://signal.org', country: 'US' },
-    { name: 'PeerTube', url: 'https://joinpeertube.org', country: 'FR' },
-    { name: 'Lemmy', url: 'https://join-lemmy.org', country: 'DE' },
-    { name: 'Mobilizon', url: 'https://joinmobilizon.org', country: 'FR' },
-    { name: 'Friendica', url: 'https://friendi.ca', country: 'DE' },
-    { name: 'BookWyrm', url: 'https://bookwyrm.social', country: 'US' },
-    { name: 'Bonfire', url: 'https://bonfire.cafe', country: 'EU' },
-    { name: 'Funkwhale', url: 'https://funkwhale.audio', country: 'FR' },
-    { name: 'Diaspora', url: 'https://diasporafoundation.org', country: 'DE' },
-    { name: 'Nextcloud', url: 'https://nextcloud.com', country: 'DE' },
-    { name: 'Threema', url: 'https://threema.ch', country: 'CH' }
   ];
 
   // --- State ---
@@ -267,53 +249,6 @@
     if (countEl) countEl.textContent = 'Sent: ' + count + '/' + total;
   }
 
-  // --- Render composer ---
-  function renderComposer() {
-    var r = RECIPIENTS.find(function (x) { return x.id === selected; });
-    if (!r) return;
-    var textarea = document.getElementById('share-textarea');
-    if (textarea) {
-      textarea.value = r.shareText + ' ' + shareUrl(r.id);
-      updateCharCount();
-    }
-  }
-
-  function updateCharCount() {
-    var textarea = document.getElementById('share-textarea');
-    var chars = document.getElementById('share-chars');
-    if (textarea && chars) chars.textContent = textarea.value.length + ' characters';
-  }
-
-  // --- Render platform strip ---
-  function renderPlatforms() {
-    var list = document.getElementById('platform-list');
-    if (!list) return;
-    list.innerHTML = '';
-    PLATFORMS.forEach(function (p) {
-      var a = document.createElement('a');
-      a.className = 'platform-chip';
-      a.href = p.url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = p.name;
-      list.appendChild(a);
-    });
-  }
-
-  // --- Copy helper ---
-  function copyText(text, btn) {
-    var label = btn.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        btn.textContent = 'Copied';
-        setTimeout(function () { btn.textContent = label; }, 1600);
-      }).catch(function () {
-        btn.textContent = 'Failed';
-        setTimeout(function () { btn.textContent = label; }, 1600);
-      });
-    }
-  }
-
   // --- Deep linking: ?for=investor ---
   function handleDeepLink() {
     var params = new URLSearchParams(window.location.search);
@@ -322,6 +257,10 @@
       var match = RECIPIENTS.find(function (r) { return r.id === forParam; });
       if (match) {
         selected = match.id;
+        setTimeout(function () {
+          var el = document.getElementById('share');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 500);
       }
     }
   }
@@ -331,46 +270,5 @@
   renderRecipientList();
   renderPanels();
   renderTracker();
-  renderComposer();
-  renderPlatforms();
-
-  // Wire up composer
-  var textarea = document.getElementById('share-textarea');
-  if (textarea) textarea.addEventListener('input', updateCharCount);
-
-  var copyMsgBtn = document.getElementById('copy-share-msg');
-  if (copyMsgBtn) {
-    copyMsgBtn.addEventListener('click', function () {
-      copyText(document.getElementById('share-textarea').value, this);
-    });
-  }
-
-  var copyLinkBtn = document.getElementById('copy-share-link');
-  if (copyLinkBtn) {
-    copyLinkBtn.addEventListener('click', function () {
-      var r = RECIPIENTS.find(function (x) { return x.id === selected; });
-      copyText(shareUrl(r ? r.id : null), this);
-    });
-  }
-
-  var resetBtn = document.getElementById('share-reset');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function () {
-      sentState = {};
-      saveSent();
-      renderRecipientList();
-      renderPanels();
-      renderTracker();
-    });
-  }
-
-  // Scroll to share section if deep-linked
-  var params = new URLSearchParams(window.location.search);
-  if (params.get('for')) {
-    setTimeout(function () {
-      var el = document.getElementById('share');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 500);
-  }
 
 })();
