@@ -17,6 +17,7 @@
     <meta name="twitter:description" content="Sign the rebuild letter to serve and support European social platforms.">
     <meta name="twitter:image" content="https://letter.rebuild.net/og-image.png">
 
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="https://www.rebuild.net/styles/main.css">
     <link rel="stylesheet" href="/style.css">
   </head>
@@ -24,56 +25,54 @@
 
     <a href="#letter" class="skip-link">Skip to content</a>
 
-    <!-- Rebuild.net Header -->
-    <header class="fixed z-50 w-full top-0 left-0 pt-md">
-      <div class="container max-w-[1400px] mx-auto px-md">
-        <div class="h-16 flex justify-between items-center gap-lg md:gap-sm border-b-2 pb-md">
-          <div class="flex gap-sm">
-            <div class="w-auto self-center">
-              <a href="https://www.rebuild.net/"><img class="h-6 w-auto" src="https://www.rebuild.net/assets/images/logo.svg" alt="Rebuild logo." width="120" height="24"></a>
-            </div>
-          </div>
-
-          <button id="mobile-menu-toggle" class="text-dark flex items-center gap-xs text-lg font-normal bg-transparent border-none cursor-pointer p-0" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
-            <span id="menu-text">Menu</span>
-            <span id="menu-icon" class="text-2xl leading-none align-top pb-1" aria-hidden="true">+</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="mobile-menu" class="fixed inset-0 bg-white z-50 hidden" aria-hidden="true">
-        <div class="container max-w-[1400px] mx-auto px-md py-lg">
-          <div class="flex h-16 justify-between items-center border-b-2 border-dark pb-md mb-lg">
-            <a href="https://www.rebuild.net/"><img class="h-6 w-auto" src="https://www.rebuild.net/assets/images/logo.svg" alt="Rebuild logo."></a>
-            <button id="mobile-menu-close" class="text-dark flex items-center gap-xs text-lg font-normal bg-transparent border-none cursor-pointer p-0" aria-label="Close navigation menu">
-              <span>Close</span>
-              <span class="text-2xl leading-none" aria-hidden="true">×</span>
-            </button>
-          </div>
-
-          <nav aria-label="Mobile navigation" class="mt-3xl">
-            <ul class="list-none flex flex-col gap-md">
-              <li><a href="https://www.rebuild.net/gatherings/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Gatherings</a></li>
-              <li><a href="https://www.rebuild.net/directory/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Directory</a></li>
-              <li><a href="https://www.rebuild.net/tools/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Tools</a></li>
-              <li><a href="https://www.rebuild.net/data/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Data</a></li>
-              <li><a href="https://www.rebuild.net/insights/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Insights</a></li>
-              <li><a href="https://www.rebuild.net/people/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">People</a></li>
-              <li><a href="https://www.rebuild.net/about/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">About</a></li>
-              <li><a href="https://www.rebuild.net/get-in-touch/" class="text-dark text-4xl no-underline block transition-fast hover:text-blue focus:text-blue">Get in touch</a></li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Secondary navigation" class="mt-2xl pt-lg border-b-2 border-dark pb-lg">
-            <ul class="list-none flex gap-lg flex-wrap">
-              <li><a href="https://www.rebuild.net/open-positions/" class="text-dark text-xl no-underline transition-fast hover:text-blue focus:text-blue">Open positions</a></li>
-              <li><a href="https://www.rebuild.net/privacy/" class="text-dark text-xl no-underline transition-fast hover:text-blue focus:text-blue">Privacy</a></li>
-              <li><a href="https://www.rebuild.net/changelog/" class="text-dark text-xl no-underline transition-fast hover:text-blue focus:text-blue">Changelog</a></li>
-            </ul>
-          </nav>
-        </div>
+    <!-- Letter Navigation -->
+    <header class="letter-nav" id="letter-nav">
+      <div class="letter-nav-inner">
+        <span class="letter-nav-id"><img src="https://www.rebuild.net/assets/images/logo.svg" alt="Rebuild" class="nav-logo">Letter</span>
+        <nav class="letter-nav-links" aria-label="Page sections">
+          <a href="#letter">Read</a>
+          <a href="#sign">Sign</a>
+          <a href="#share">Share</a>
+        </nav>
+        <a class="letter-nav-ext" href="https://www.rebuild.net" target="_blank" rel="noopener">About Rebuild&nbsp;&#8599;</a>
       </div>
     </header>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-visual hero-visual-left" aria-hidden="true">
+          <canvas class="signal-field"
+            data-signal-field
+            data-rows="7" data-direction="ltr"
+            data-speed="0.4" data-frequency="0.6"
+            data-seed="2025"></canvas>
+        </div>
+        <div class="hero-content">
+          <h1 class="hero-headline">Social platforms are<br>critical infrastructure</h1>
+          <p class="hero-sub">The platforms where we communicate, organise, learn and govern ourselves shape our democracies, communities and identities. We know how to regulate them. Now it's time to build.</p>
+          <p class="hero-cta-intro">Read, then sign, the rebuild letter painting the vision of how and why we must build European social platforms.</p>
+          <div class="hero-ctas">
+            <a href="#sign" class="cta-button cta-primary">Sign the letter</a>
+            <a href="#share" class="cta-button">Share the letter</a>
+          </div>
+        </div>
+        <div class="hero-visual hero-visual-right" aria-hidden="true">
+          <canvas class="signal-field"
+            data-signal-field
+            data-rows="7" data-direction="rtl"
+            data-speed="0.4" data-frequency="0.6"
+            data-seed="7777"></canvas>
+        </div>
+        <div class="hero-visual-mobile" aria-hidden="true">
+          <canvas class="signal-field"
+            data-signal-field
+            data-rows="7" data-direction="ltr"
+            data-speed="0.4" data-frequency="0.6"
+            data-seed="2025"></canvas>
+        </div>
+      </div>
+    </section>
 
     <!-- Verification/Deletion Banner (hidden by default, shown via JS) -->
     <div id="banner" class="banner" hidden role="alert" aria-live="assertive"></div>
@@ -83,11 +82,11 @@
       <!-- Letter -->
       <main>
         <article class="letter" id="letter">
-          <header class="letter-header">
-            <h1 class="letter-title">the rebuild letter</h1>
-            <a href="#sign" class="cta-button cta-button-mobile">Sign the letter</a>
-          </header>
-
+          <div class="letter-marker">
+            <span class="letter-marker-line"></span>
+            <span class="letter-marker-label">Letter start</span>
+            <span class="letter-marker-line"></span>
+          </div>
           <div class="letter-body">
 
             <section id="intro" class="letter-section">
@@ -132,6 +131,11 @@
 
           </div>
 
+          <div class="letter-marker">
+            <span class="letter-marker-line"></span>
+            <span class="letter-marker-label">Letter end</span>
+            <span class="letter-marker-line"></span>
+          </div>
         </article>
 
         <!-- Signature Form -->
@@ -143,35 +147,40 @@
 
             <form id="signature-form" novalidate>
 
-              <div class="field-group">
-                <label for="field-name">Full name</label>
-                <input
-                type="text"
-                id="field-name"
-                name="name"
-                autocomplete="name"
-                placeholder="Your name"
-                maxlength="60"
-                required
-              >
-                <p class="field-hint">Your full name, or just your first name. It will appear in the public signatures list after verification.</p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="field-name">Name</label>
+                  <input
+                  type="text"
+                  id="field-name"
+                  name="name"
+                  autocomplete="name"
+                  placeholder="Marie Curie"
+                  maxlength="60"
+                  required
+                >
+                </div>
+
+                <div class="field-group">
+                  <label for="field-email">Email</label>
+                  <input
+                  type="email"
+                  id="field-email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="your@email.com"
+                  required
+                >
+                </div>
               </div>
 
-              <div class="field-group">
-                <label for="field-email">Email</label>
-                <input
-                type="email"
-                id="field-email"
-                name="email"
-                autocomplete="email"
-                placeholder="your@email.com"
-                required
-              >
-                <p class="field-hint gdpr-note">We'll send you an email verify your identity. Your email is never displayed publicly. <button type="button" class="inline-button" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-details">Details</button>
-                </p>
+              <div class="field-group consent-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="field-consent" name="consent" required>
+                  <span class="checkbox-text">By signing this letter I give Rebuild consent to store my name and email, that my name will be visible as a signee for the rebuild letter and that I will be kept up to date with Rebuild.<br>(<a href="https://www.rebuild.net/privacy/" target="_blank" rel="noopener" class="privacy-link">Privacy policy</a>, <button type="button" class="inline-button" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-details">details</button>)</span>
+                </label>
               </div>
 
-              <!-- Privacy expandable -->
               <div id="privacy-details" class="privacy-panel" hidden aria-hidden="true">
                 <h3>What we store and why</h3>
                 <ul>
@@ -183,19 +192,13 @@
                     <strong>Signature</strong>: displayed publicly and available for download as a shareable image.</li>
                   <li>
                     <strong>No cookies</strong>, no tracking, no third-party analytics.</li>
-                  <li>To delete your data, use the deletion form at the bottom of this page.</li>
+                  <li>To delete your data, send an email to data@rebuild.net with your request.</li>
                 </ul>
-              </div>
-
-              <div class="field-group consent-group">
-                <label class="checkbox-label">
-                  <input type="checkbox" id="field-consent" name="consent" required>
-                  <span class="checkbox-text">By signing this letter I give Rebuild consent to store my name, email and signature, that my name and signature are visible as a signee for the rebuild letter and that I will be kept up to date with Rebuild. (<a href="https://www.rebuild.net/privacy/" target="_blank" rel="noopener" class="privacy-link">Privacy policy</a>)</span>
-                </label>
+                <p class="privacy-panel-link"><a href="https://www.rebuild.net/privacy/" target="_blank" rel="noopener" class="privacy-link">Full privacy policy</a></p>
               </div>
 
               <div class="form-actions">
-                <button type="submit" id="submit-btn" class="submit-btn">Sign the letter</button>
+                <button type="submit" id="submit-btn" class="submit-btn" disabled>Sign the letter</button>
                 <p class="form-error" id="form-error" role="alert" aria-live="assertive" hidden></p>
               </div>
 
@@ -240,6 +243,27 @@
 
         </section>
 
+        <!-- Share Section -->
+        <section class="share-section" id="share" aria-label="Share the letter">
+
+          <div class="share-header">
+            <div class="share-header-row">
+              <h2 class="share-title">The letter is signed. Now it has to travel.</h2>
+              <span class="share-sent-counter" id="share-sent-counter">Sent: 0/9</span>
+            </div>
+            <p class="share-intro">Pick who you want to reach. We've prepared the argument and the message — personalise one line, send it where they answer, ask for one forward.</p>
+          </div>
+
+          <div class="explorer-grid">
+            <div class="recipient-list" id="recipient-list" role="tablist" aria-label="Recipients"></div>
+            <div class="explorer-panels" id="explorer-panels">
+              <div class="argument-panel" id="argument-panel"></div>
+              <div class="message-panel" id="message-panel"></div>
+            </div>
+          </div>
+
+        </section>
+
         <!-- Signatures Wall -->
         <section class="signatures-wall" id="signatures-wall" aria-label="Public signatories">
           <div class="wall-header">
@@ -247,6 +271,7 @@
               <span id="sig-count"></span>
               <span id="sig-label">Signatures</span>
             </h2>
+            <p class="wall-legend"><span class="wall-legend-dot"></span> Co-creators of the Rebuild Letter</p>
           </div>
 
           <ol class="signatures-list" id="signatures-list" aria-label="List of signatories">
@@ -260,11 +285,29 @@
           </div>
         </section>
 
+        <!-- Proof / Live Stats -->
+        <section class="proof" id="proof" aria-label="Evidence and stats">
+          <div class="proof-grid">
+            <div class="proof-stat">
+              <span class="stat-number" id="platform-count">500+</span>
+              <span class="stat-label">European social platforms mapped so far.</span>
+              <div class="proof-context">
+                <p>Hundreds of teams are already building alternatives — social platforms designed around belonging, not attention extraction. The ecosystem exists. What it needs now is adoption, capital and political will.</p>
+                <a href="https://www.rebuild.net/directory/" class="proof-link" target="_blank" rel="noopener">Explore the directory &#8599;</a>
+              </div>
+            </div>
+            <div class="proof-stat">
+              <span class="stat-number">200+</span>
+              <span class="stat-label">Co-creators of the Rebuild Letter</span>
+              <div class="proof-context">
+                <p>During Rebuild1 in Copenhagen, all participants had a say in the content, values and emphasis of the rebuild letter during the draft phase. The final version is truly a product of pan-European collaboration.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </main>
 
-      <footer class="site-footer">
-        <p>200 people collaborated to create the rebuild letter during rebuild1, the first rebuild gathering to rebuild European social platforms in Copenhagen 1-3 of March. Go to <a href="https://rebuild.net" rel="noopener">rebuild.net</a> to learn more.</p>
-      </footer>
 
     </div>
     <!-- /.page-wrapper -->
@@ -305,36 +348,8 @@
       </div>
     </footer>
 
-    <script src="/footer-newsletter.js"></script>
+    <script src="/share.js"></script>
     <script src="/app.js"></script>
-    <script>
-      // Mobile menu
-      (function () {
-        const toggle = document.getElementById('mobile-menu-toggle');
-        const close = document.getElementById('mobile-menu-close');
-        const menu = document.getElementById('mobile-menu');
-        if (!toggle || !close || !menu) return;
-        toggle.addEventListener('click', () => {
-          menu.classList.remove('hidden');
-          menu.setAttribute('aria-hidden', 'false');
-          toggle.setAttribute('aria-expanded', 'true');
-          document.body.style.overflow = 'hidden';
-        });
-        close.addEventListener('click', () => {
-          menu.classList.add('hidden');
-          menu.setAttribute('aria-hidden', 'true');
-          toggle.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
-            menu.classList.add('hidden');
-            menu.setAttribute('aria-hidden', 'true');
-            toggle.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
-          }
-        });
-      })();
-    </script>
+    <script src="/signal-field.js"></script>
   </body>
 </html>

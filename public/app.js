@@ -103,6 +103,23 @@
     formError.textContent = '';
   }
 
+  const fieldName = document.getElementById('field-name');
+  const fieldEmail = document.getElementById('field-email');
+  const fieldConsent = document.getElementById('field-consent');
+
+  function updateSubmitState() {
+    if (!submitBtn) return;
+    const filled = fieldName && fieldName.value.trim().length > 0
+      && fieldEmail && fieldEmail.value.trim().length > 0
+      && fieldConsent && fieldConsent.checked;
+    submitBtn.disabled = !filled;
+  }
+
+  if (fieldName) fieldName.addEventListener('input', updateSubmitState);
+  if (fieldEmail) fieldEmail.addEventListener('input', updateSubmitState);
+  if (fieldConsent) fieldConsent.addEventListener('change', updateSubmitState);
+  updateSubmitState();
+
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -286,6 +303,7 @@
         sigLabelEl.textContent = 'Signatures';
       }
 
+
       const sigs = data.signatures || [];
 
       if (offset === 0 && sigs.length === 0) {
@@ -312,19 +330,16 @@
           li.appendChild(sigImgWrap);
         }
 
-        // Co-creator badge (before name, if applicable)
-        if (sig.coCreator) {
-          const badge = document.createElement('span');
-          badge.className = 'co-creator-badge';
-          badge.textContent = 'Co-Creator';
-          badge.setAttribute('aria-label', 'Co-creator of The Rebuild Letter');
-          li.appendChild(badge);
-        }
-
-        // Name
+        // Name (co-creators get a blue dot)
         const nameEl = document.createElement('p');
         nameEl.className = 'sig-name';
-        nameEl.textContent = sig.name;
+        if (sig.coCreator) {
+          const dot = document.createElement('span');
+          dot.className = 'sig-co-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          nameEl.appendChild(dot);
+        }
+        nameEl.appendChild(document.createTextNode(sig.name));
         li.appendChild(nameEl);
 
         sigList.appendChild(li);
