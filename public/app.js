@@ -330,19 +330,16 @@
           li.appendChild(sigImgWrap);
         }
 
-        // Co-creator badge (before name, if applicable)
-        if (sig.coCreator) {
-          const badge = document.createElement('span');
-          badge.className = 'co-creator-badge';
-          badge.textContent = 'Co-Creator';
-          badge.setAttribute('aria-label', 'Co-creator of The Rebuild Letter');
-          li.appendChild(badge);
-        }
-
-        // Name
+        // Name (co-creators get a blue dot)
         const nameEl = document.createElement('p');
         nameEl.className = 'sig-name';
-        nameEl.textContent = sig.name;
+        if (sig.coCreator) {
+          const dot = document.createElement('span');
+          dot.className = 'sig-co-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          nameEl.appendChild(dot);
+        }
+        nameEl.appendChild(document.createTextNode(sig.name));
         li.appendChild(nameEl);
 
         sigList.appendChild(li);

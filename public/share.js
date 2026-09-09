@@ -235,7 +235,7 @@
       '<div class="msg-actions">' +
       '<button class="copy-btn" id="copy-msg-body" type="button">Copy message</button>' +
       '<button class="copy-btn copy-btn-outline" id="copy-msg-subject" type="button">Copy subject</button>' +
-      '<label class="sent-check"><input type="checkbox" id="sent-check"' + (sentState[r.id] ? ' checked' : '') + '> Sent</label>' +
+      '<label class="sent-check"><input type="checkbox" id="sent-check"' + (sentState[r.id] ? ' checked' : '') + '><span class="sent-label"> Sent</span></label>' +
       '</div>';
     msgPanel.innerHTML = msgHtml;
 

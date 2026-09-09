@@ -174,6 +174,7 @@
 
     function start() {
       resize();
+      for (var s = 0; s < Math.ceil(gridRows / 2); s++) spawnStream();
       if (prefersReducedMotion) {
         draw(0);
       } else {
