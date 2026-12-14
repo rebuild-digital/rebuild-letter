@@ -380,11 +380,12 @@
 
   // Email verification status
   const verified = urlParams.get('verified');
+  // The wall is already loaded once above, after verification completed,
+  // so it doesn't need reloading here (doing so rendered names twice).
   if (verified === 'success') {
     showBanner('✓ Your signature has been verified and is now public!', 'success');
-    // Refresh wall to show new signature
-    resetWall();
-    loadSignatures(0);
+  } else if (verified === 'pending') {
+    showBanner('✓ Your email is verified. Your signature will appear once it has been reviewed.', 'success');
   } else if (verified === 'expired' || verified === 'invalid') {
     showBanner('This verification link is invalid or expired.', 'error');
   } else if (verified === 'error') {
@@ -395,8 +396,6 @@
   const deleted = urlParams.get('deleted');
   if (deleted === 'success') {
     showBanner('✓ Your data has been successfully deleted.', 'success');
-    resetWall();
-    loadSignatures(0);
   } else if (deleted === 'invalid' || deleted === 'notfound') {
     showBanner('This deletion link is invalid or expired.', 'error');
   } else if (deleted === 'error') {

@@ -29,6 +29,11 @@ module.exports = async function handler(req, res) {
       return res.redirect('/?verified=expired');
     }
 
+    // Verified but held for moderation - don't claim it's public yet
+    if (result.moderation_status === 'pending_review') {
+      return res.redirect('/?verified=pending');
+    }
+
     // Success - redirect to homepage with success banner
     return res.redirect('/?verified=success');
   } catch (err) {

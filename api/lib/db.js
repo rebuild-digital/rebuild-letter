@@ -85,7 +85,7 @@ async function getSignatureById(id) {
 async function verifySignature(token) {
   // Check if signature exists with this token
   const existing = await sql`
-    SELECT id, name, email, verified_at
+    SELECT id, name, email, verified_at, moderation_status
     FROM signatures
     WHERE verification_token = ${token}
     LIMIT 1
@@ -105,7 +105,7 @@ async function verifySignature(token) {
     UPDATE signatures
     SET verified_at = NOW()
     WHERE verification_token = ${token} AND verified_at IS NULL
-    RETURNING id, name, email
+    RETURNING id, name, email, moderation_status
   `;
 
   return result[0] || existing[0];
