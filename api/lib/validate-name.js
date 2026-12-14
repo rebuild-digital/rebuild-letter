@@ -122,18 +122,9 @@ function getSuspicionScore(name) {
   let score = 0;
   const signals = [];
 
-  // No word starts with uppercase
-  const anyWordCapitalised = words.some(w => /^\p{Lu}/u.test(w));
-  if (!anyWordCapitalised) {
-    score += 3;
-    signals.push('no_word_capitalised');
-  }
-
-  // No uppercase letters anywhere
-  if (trimmed === trimmed.toLowerCase()) {
-    score += 2;
-    signals.push('all_lowercase');
-  }
+  // Capitalisation is deliberately not scored: many real people type their
+  // name in lowercase (e.g. "peter evans"), and penalising it held genuine
+  // signatures in review where nobody released them.
 
   // Contains exactly 1 function word (2+ is already hard-rejected)
   // Skip words that are also common names (e.g. "Will")
